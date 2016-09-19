@@ -1,6 +1,7 @@
 1. [Add Library](#add-library)
 2. [Simple Problem Solving](#simple-problem-solving)
 3. [Building PDDL4J](#building-pddl4j)
+4. [Tools](#tools)
 
 ##Add Library
 
@@ -101,3 +102,11 @@ To skip planning test:
 Or to include findbugs report:
 
     $ ./gradlew build -Pfindbug 
+
+##Tools
+
+For development process purpose and automated testing we are using Jenkins
+You can find it at [http://pddl4j.imag.fr/jenkins/](http://pddl4j.imag.fr/jenkins/)
+
+In order to keep the code quality higher as possible we are using SonarQube quality gate,
+You can find quality reports at [http://pddl4j.imag.fr/sonar/](http://pddl4j.imag.fr/sonar/)
