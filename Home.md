@@ -1,6 +1,6 @@
-1. [What Is ?](#What)
-2. [What Is For ?](#WhatFor)
-3. [Web Site](#Website)
+1. [What Is ?](#what-is-)
+2. [What Is For ?](#what-is-for-)
+3. [Web Site](#web-site)
 
 ### What Is PDDL4J ?
 
@@ -12,4 +12,21 @@ In order to solve planning problem, PDDL4J takes three inputs:
 * The list of all available actions
 
 With this inputs it is possible to extract a solution, i.e., an operational actions plan to reach the goal from the initial state.
+
+### What Is PDDL4J For ?
+
+PDDL4J can solve all problem where the solution can be resume as an actions sequence, its completely programmation free. It can be use in many industrial fields as an artifical intelligence.
+* Smart Home
+* Robotics
+* Smart Data
+* Smart City
+* Autonomous AI For Video Games
+* Automated Process Planning
+* Business Process Managment
+* Smart Industry
+
+
+
+
+
 
