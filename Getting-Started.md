@@ -71,5 +71,33 @@ The simplest use of ppddl4j is as follow:
     }
 
 
+You can directly search for a plan from source code with the following command line
+
+With **Gradle**:
+
+    gradle run -PArgs=-o,<DOMAIN FILE PATH>,-f,<PROBLEM FILE PATH>
+
+With **Java**:
+
+    java -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o <DOMAIN FILE PATH> -f <PROBLEM FILE PATH>
+
 
 ##Building PDDL4J
+
+To checkout the source and build:
+
+    $ git clone git@github.com/pellierd/pddl4j.git
+    $ cd pddl4j
+    $ ./gradlew build
+
+To do a clean build:
+
+    $ ./gradlew clean build
+
+To skip planning test:
+
+    $ ./gradlew build -DskipTests
+
+Or to include findbugs report:
+
+    $ ./gradlew build -Pfindbug 
