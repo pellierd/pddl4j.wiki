@@ -4,7 +4,7 @@
 
 ##Add Library
 
-The library is not avialble from maven repository. In order to include PDDL4J dependency to your project use the [JitPack](https://jitpack.io/) package repository for Git.
+The library is not available from maven repository. In order to include PDDL4J dependency to your project use the [JitPack](https://jitpack.io/) package repository for Git.
 
 With **Gradle**:
 
