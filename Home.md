@@ -1,5 +1,15 @@
-Welcome to the pddl4j wiki!
+1. [What Is ?](#What)
+2. [What Is For ?](#WhatFor)
+3. [Web Site](#Website)
 
-1. What Is ?
-2. What Is For ?
-3. Web Site
+### What Is PDDL4J ?
+
+PDDL4J is a software library embed innovating algorithms form artificial intelligence to automatically find a solution for scheduling problems, i.e., time organized tasks to fullfill in order to solve a dedicated problem. The main characteristic of planning is its temporal aspect. Usally represent as a todo list, it is implemented as a plan aswering concrete operational aspect like: **Who, What, Where, When and How**.
+
+In order to solve planning problem, PDDL4J takes three inputs:
+* Initial state description
+* Goal description
+* The list of all available actions
+
+With this inputs it is possible to extract a solution, i.e., an operational actions plan to reach the goal from the initial state.
+
