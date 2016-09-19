@@ -10,43 +10,44 @@ With **Gradle**:
 
 First add JitPack to your repositories
 
-`repositories {
-    maven { url "https://jitpack.io" }
-}`
+    repositories {
+        maven { url "https://jitpack.io" }
+    }
 
 And add pddl4j to your dependencies
 
-`dependencies {
-    compile("com.github.pellierd:pddl4j:v3.0.5")
-}`
+    dependencies {
+        compile("com.github.pellierd:pddl4j:v3.0.5")
+    }
 
 With **Maven**:
 
 First add JitPack to your repositories
 
-`  <repositories>
+    <repositories>
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
-    </repositories>`
+    </repositories>
 
-And add pddl4j to your dependencies
-'<dependencies>
-        <!-- JitPack dependency -->
-        <dependency>
-            <groupId>com.github.jitpack</groupId>
-            <artifactId>maven-simple</artifactId>
-            <version>1.1</version>
-        </dependency>
+Also JitPack and PDDL4J dependencies 
 
-        <!-- PDDL4J dependency -->
-        <dependency>
-            <groupId>com.github.pellierd</groupId>
-            <artifactId>pddl4j</artifactId>
-            <version>v3.5.0</version>
-        </dependency>
-</dependencies>`
+
+    <!--  JitPack dependency -->
+    <dependency>
+       <groupId>com.github.jitpack</groupId>
+       <artifactId>maven-simple</artifactId>
+       <version>1.1</version>
+    </dependency>
+
+    <!-- PDDL4J dependency -->
+    <dependency>
+       <groupId>com.github.pellierd</groupId>
+       <artifactId>pddl4j</artifactId>
+       <version>v3.5.0</version>
+    </dependency>
+
 
 ##Simple Problem Solving
 
