@@ -27,7 +27,7 @@ PDDL4J can solve all problem where the solution can be resume as an actions sequ
 
 ### Web site
 
-[Here](http://www.pddl4j.imag.fr) you can find the PDDL4J project landing page.
+[Here](http://pddl4j.imag.fr) you can find the PDDL4J project landing page.
 
 
 
