@@ -51,5 +51,25 @@ Also JitPack and PDDL4J dependencies
 
 ##Simple Problem Solving
 
+The simplest use of ppddl4j is as follow:
+
+    public static void main(String[] args) {
+          // Creates the planner
+          final HSP planner = new HSP();
+          // Creates the problem factory
+          final ProblemFactory factory = new ProblemFactory();
+
+          String domain = args[1];
+          String problem = args[2];
+
+          ErrorManager errorManager = factory.parseString(domain, problem);
+          if (errorManager.isEmpty()) {
+                final CodedProblem pb = factory.encode();
+                final Plan plan = planner.search(pb);
+                System.Out.Println(pb.toString(plan));
+          }
+    }
+
+
 
 ##Building PDDL4J
