@@ -6,7 +6,7 @@
 We have started to work on a simple web app to illustrate what pddl4j can do and how it is simple to use it.
 This application is develop entirely with Java based on Spring framework.
 
-Got to [PDDL4J application](pddl4j.imag.fr/remote/app)
+Got to [PDDL4J application](http://pddl4j.imag.fr/remote/app)
 
 ## Web Service
 
