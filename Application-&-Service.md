@@ -10,7 +10,7 @@ Got to [PDDL4j application](pddl4j.imag.fr/remote/app)
 
 ## Web Service
 
-To offert to every developer an access to pddl solving throuhg PDDL4J we have deploy pddl4j as web service. this service is also destributed from Spring framework. It is available from pddl4j.imag.fr/remote/service.
+To offert to every developer an access to pddl solving through PDDL4J we have deployed pddl4j as web service. This service is also destributed from Spring framework. It is available from pddl4j.imag.fr/remote/service.
 
 Here is the API you can use in order to drive your searching request:
 
