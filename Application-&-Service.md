@@ -58,7 +58,7 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
                 url: 'http://pddl4j.imag.fr/remote/service/search',
                 data: JSON.stringify({domain:domain, problem:problem})
              }).then(function successCallback(response) {
-                $('#id').val(response.data);
+                console.log(response.data);
              }, function errorCallback(response) {
                 alert("Some error occured: " + response.status);
              });
@@ -69,11 +69,9 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
                 url: 'http://pddl4j.imag.fr/remote/service/search/'+id,
              }).then(function successCallback(response) {
                 if(response.data.startsWith('0:') || response.data.startsWith('00:')) {
-                   $('#status').val("Success");
-                   $('#plan').val(response.data);
-                   $('#toggleType').removeClass('hide');
+                   console.log("plan: " + response.data);
                 } else {
-                   $('#status').val(response.data);
+                   console.log("status: " + response.data);
                 }                
              }, function errorCallback(response) {
                 alert("Some error occured: " + response.status);
@@ -85,10 +83,9 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
                 url: 'http://pddl4j.imag.fr/remote/service/search/json/'+id,
              }).then(function successCallback(response) {
                 if(response.data.status != undefined) {
-                   $('#status').val(response.data.status);
+                   console.log(response.data.status);
                 } else {
-                   $('#status').val("Success");
-                   $('#plan').val(JSON.stringify(response.data)); 
+                   console.log(response.data);
                 }                
              }, function errorCallback(response) {
                 alert("Some error occured: " + response.status);
@@ -99,11 +96,9 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
                 method: 'DELETE',
                 url: 'http://pddl4j.imag.fr/remote/service/search/'+id,
              }).then(function successCallback(response) {
-                $('#plan').val("");
                 if(response.data === 'true') {
-                   $('#status').val('Deleted');
+                   console.log("Searching n°" + id + " deleted");
                 } else {
-                   $('#status').val('error');
                    console.log(response.data);
                 }
              }, function errorCallback(response) {
