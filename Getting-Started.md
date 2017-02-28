@@ -73,7 +73,8 @@ The simplest use of pddl4j is as follow:
           // Encode and simplify the planning problem in a compact representation
           final CodedProblem pb = factory.encode();
           if (!pb.isSolvable()) {
-                System.out.println("goal can be simplified to FALSE. no search will solve it"));
+                System.out.println("goal can be simplified to FALSE. "
+                                + "no search will solve it"));
                 System.exit(0);
           }
 
