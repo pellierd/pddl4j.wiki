@@ -63,13 +63,28 @@ The simplest use of pddl4j is as follow:
           String domain = args[1];
           String problem = args[2];
 
+          // Parse the domain and the problem
           ErrorManager errorManager = factory.parseString(domain, problem);
-          if (errorManager.isEmpty()) {
-                final CodedProblem pb = factory.encode();
-                final Plan plan = planner.search(pb);
-                System.out.println(pb.toString(plan));
+          if (!errorManager.isEmpty()) {
+                errorManager.printAll();
+                System.exit(0);
+          }
+          
+          // Encode and simplify the planning problem in a compact representation
+          final CodedProblem pb = factory.encode();
+          if (!pb.isSolvable()) {
+                System.out.println("goal can be simplified to FALSE. no search will solve it"));
+                System.exit(0);
+          }
+
+          // Searche for a solution plan
+          final Plan plan = planner.search(pb);
+          if (plan != null) {
+                 System.out.println(String.format("%nfound plan as follows:%n%n"));
+                 System.out.println(pb.toString(plan));
           } else {
-                
+                 strb.append(String.format("%nno plan found%n%n"));
+          }
     }
 
 
