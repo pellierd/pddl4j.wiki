@@ -52,7 +52,7 @@ Also JitPack and PDDL4J dependencies
 
 ##Simple Problem Solving
 
-The simplest use of ppddl4j is as follow:
+The simplest use of pddl4j is as follow:
 
     public static void main(String[] args) {
           // Creates the planner
