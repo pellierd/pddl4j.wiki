@@ -67,8 +67,9 @@ The simplest use of pddl4j is as follow:
           if (errorManager.isEmpty()) {
                 final CodedProblem pb = factory.encode();
                 final Plan plan = planner.search(pb);
-                System.Out.Println(pb.toString(plan));
-          }
+                System.out.println(pb.toString(plan));
+          } else {
+                
     }
 
 
