@@ -64,7 +64,7 @@ The simplest use of pddl4j is as follow:
           String problem = args[2];
 
           // Parse the domain and the problem
-          ErrorManager errorManager = factory.parseString(domain, problem);
+          ErrorManager errorManager = factory.parse(domain, problem);
           if (!errorManager.isEmpty()) {
                 errorManager.printAll();
                 System.exit(0);
