@@ -93,7 +93,7 @@ You can directly search for a plan from source code with the following command l
 
 With **Gradle**:
 
-    gradle run -PArgs=-o,<DOMAIN FILE PATH>,-f,<PROBLEM FILE PATH>
+    gradlew run -PArgs=-o,<DOMAIN FILE PATH>,-f,<PROBLEM FILE PATH>
 
 With **Java**:
 
