@@ -104,7 +104,7 @@ With **Java**:
 
 To checkout the source and build:
 
-    $ git clone git@github.com/pellierd/pddl4j.git
+    $ git clone https://github.com/pellierd/pddl4j.git
     $ cd pddl4j
     $ ./gradlew build
 
