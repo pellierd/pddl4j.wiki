@@ -55,13 +55,13 @@ Also JitPack and PDDL4J dependencies
 The simplest use of pddl4j is as follow:
 
     public static void main(String[] args) {
-          // Creates the planner
-          final HSP planner = new HSP();
-          // Creates the problem factory
-          final ProblemFactory factory = new ProblemFactory();
+          
+          // Get the domain and the problem paths from the command line 
+          String domain = args[0];
+          String problem = args[1];
 
-          String domain = args[1];
-          String problem = args[2];
+          // Create the problem factory
+          final ProblemFactory factory = new ProblemFactory();
 
           // Parse the domain and the problem
           ErrorManager errorManager = factory.parse(domain, problem);
@@ -78,7 +78,10 @@ The simplest use of pddl4j is as follow:
                 System.exit(0);
           }
 
-          // Searche for a solution plan
+          // Create the planner
+          final HSP planner = new HSP();
+          
+          // Search for a solution plan
           final Plan plan = planner.search(pb);
           if (plan != null) {
                  System.out.println(String.format("%nfound plan as follows:%n%n"));
