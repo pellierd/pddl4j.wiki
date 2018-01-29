@@ -3,7 +3,7 @@
 3. [Building PDDL4J](#building-pddl4j)
 4. [Tools](#tools)
 
-#Add Library
+##Add Library
 
 The library is not available from maven repository. In order to include PDDL4J dependency to your project use the [JitPack](https://jitpack.io/) package repository for Git.
 
@@ -50,7 +50,7 @@ Also JitPack and PDDL4J dependencies
     </dependency>
 
 
-#Simple Problem Solving
+##Simple Problem Solving
 
 The simplest use of pddl4j is as follow:
 
