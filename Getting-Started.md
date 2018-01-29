@@ -50,7 +50,7 @@ Also JitPack and PDDL4J dependencies
     </dependency>
 
 
-##Simple Problem Solving
+#Simple Problem Solving
 
 The simplest use of pddl4j is as follow:
 
