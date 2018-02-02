@@ -55,40 +55,44 @@ Also JitPack and PDDL4J dependencies
 The simplest use of pddl4j is as follow:
 
     public static void main(String[] args) {
-          
-          // Get the domain and the problem paths from the command line 
-          String domain = args[0];
-          String problem = args[1];
 
-          // Create the problem factory
-          final ProblemFactory factory = new ProblemFactory();
+        // Get the domain and the problem paths from the command line
+        File domain = new File(args[0]);
+        File problem = new File(args[1]);
 
-          // Parse the domain and the problem
-          ErrorManager errorManager = factory.parse(domain, problem);
-          if (!errorManager.isEmpty()) {
+        // Create the problem factory
+        final ProblemFactory factory = new ProblemFactory();
+
+        // Parse the domain and the problem
+        try {
+            ErrorManager errorManager = factory.parse(domain, problem);
+            if (!errorManager.isEmpty()) {
                 errorManager.printAll();
                 System.exit(0);
-          }
-          
-          // Encode and simplify the planning problem in a compact representation
-          final CodedProblem pb = factory.encode();
-          if (!pb.isSolvable()) {
-                System.out.println("goal can be simplified to FALSE. "
-                                + "no search will solve it"));
-                System.exit(0);
-          }
+            }
 
-          // Create the planner
-          final HSP planner = new HSP();
-          
-          // Search for a solution plan
-          final Plan plan = planner.search(pb);
-          if (plan != null) {
-                 System.out.println(String.format("%nfound plan as follows:%n%n"));
-                 System.out.println(pb.toString(plan));
-          } else {
-                 strb.append(String.format("%nno plan found%n%n"));
-          }
+            // Encode and simplify the planning problem in a compact representation
+            final CodedProblem pb = factory.encode();
+            if (!pb.isSolvable()) {
+                System.out.println("goal can be simplified to FALSE. "
+                    + "no search will solve it");
+                System.exit(0);
+            }
+
+            // Create the planner
+            final HSP planner = new HSP();
+
+            // Search for a solution plan
+            final Plan plan = planner.search(pb);
+            if (plan != null) {
+                System.out.println("found plan as follows:");
+                System.out.println(pb.toString(plan));
+            } else {
+                System.out.println("no plan found");
+            }
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
+        }
     }
 
 
