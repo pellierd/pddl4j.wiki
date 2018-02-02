@@ -95,8 +95,16 @@ The simplest use of pddl4j is as follow:
         }
     }
 
+Using this code, the VM options are the following:
 
-You can directly search for a plan from source code with the following command line
+    -javaagent:build/libs/pddl4j-3.5.0.jar -server -Xms2048m -Xmx2048m
+
+and program arguments are the following:
+
+    pddl/gripper/domain.pddl pddl/gripper/problem.pddl
+
+
+You can also directly search for a plan from source code with the following command line
 
 With **Gradle**:
 
