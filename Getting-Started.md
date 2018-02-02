@@ -57,8 +57,8 @@ The simplest use of pddl4j is as follow:
     public static void main(String[] args) {
 
         // Get the domain and the problem paths from the command line
-        File domain = new File(args[0]);
-        File problem = new File(args[1]);
+        File domain = new File(args[0]); //String domain = args[0]
+        File problem = new File(args[1]); //String problem = args[1]
 
         // Create the problem factory
         final ProblemFactory factory = new ProblemFactory();
