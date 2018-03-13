@@ -101,7 +101,7 @@ Using this code, the VM options are the following:
 
 and program arguments are the following:
 
-    pddl/gripper/domain.pddl pddl/gripper/problem.pddl
+    -o pddl/gripper/domain.pddl -f pddl/gripper/problem.pddl
 
 
 You can also directly search for a plan from source code with the following command line
