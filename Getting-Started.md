@@ -3,7 +3,7 @@
 3. [Building PDDL4J](#building-pddl4j)
 4. [Tools](#tools)
 
-##Add Library
+## Add Library
 
 The library is not available from maven repository. In order to include PDDL4J dependency to your project use the [JitPack](https://jitpack.io/) package repository for Git.
 
@@ -50,7 +50,7 @@ Also JitPack and PDDL4J dependencies
     </dependency>
 
 
-##Simple Problem Solving
+## Simple Problem Solving
 
 The simplest use of pddl4j is as follow:
 
@@ -115,7 +115,7 @@ With **Java**:
     java -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o <DOMAIN FILE PATH> -f <PROBLEM FILE PATH>
 
 
-##Building PDDL4J
+## Building PDDL4J
 
 To checkout the source and build:
 
@@ -135,7 +135,7 @@ Or to include findbugs report:
 
     $ ./gradlew build -Pfindbug 
 
-##Tools
+## Tools
 
 For development process purpose and automated testing we are using Jenkins.
 You can find it at [http://pddl4j.imag.fr/jenkins/](http://pddl4j.imag.fr/jenkins/)
