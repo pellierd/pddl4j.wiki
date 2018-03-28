@@ -81,6 +81,8 @@ The simplest use of pddl4j is as follow:
 
             // Create the planner
             final HSP planner = new HSP();
+            //final FF planner = new FF();
+            //final EHC planner = new EHC();
 
             // Search for a solution plan
             final Plan plan = planner.search(pb);
@@ -97,7 +99,7 @@ The simplest use of pddl4j is as follow:
 
 Using this code, the VM options are the following:
 
-    -javaagent:build/libs/pddl4j-3.5.0.jar -server -Xms2048m -Xmx2048m
+    -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
 
 and program arguments are the following:
 
