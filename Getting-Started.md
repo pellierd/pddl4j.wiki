@@ -18,7 +18,7 @@ First add JitPack to your repositories
 And add pddl4j to your dependencies
 
     dependencies {
-        compile("com.github.pellierd:pddl4j:v3.0.5")
+        compile("com.github.pellierd:pddl4j:v3.5.0")
     }
 
 With **Maven**:
