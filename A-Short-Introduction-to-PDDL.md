@@ -14,3 +14,16 @@ The components of a PDDL planning task:
 A planning tasks specified in PDDL are separated into two files:
 1. A **domain file** for predicates and actions.
 2. A **problem file** for objects, initial state and goal specification.
+
+# Domain Files
+
+Domain files look like this:
+( define (domain <domain name>) 
+    <PDDL code for predicates> <PDDL code for first action>
+    [...]
+    <PDDL code for last action>
+)
+
+<domain name> is a string that identifies the planning domain. 
+
+Examples are available in redepository: Logistics, Depots, Gripper, Blocksworld, etc.
