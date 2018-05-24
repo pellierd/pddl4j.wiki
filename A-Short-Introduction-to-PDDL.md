@@ -18,12 +18,13 @@ A planning tasks specified in PDDL are separated into two files:
 # Domain Files
 
 Domain files look like this:
+```
 ( define (domain <domain name>) 
     <PDDL code for predicates> <PDDL code for first action>
     [...]
     <PDDL code for last action>
 )
-
+```
 <domain name> is a string that identifies the planning domain. 
 
 Examples are available in redepository: Logistics, Depots, Gripper, Blocksworld, etc.
