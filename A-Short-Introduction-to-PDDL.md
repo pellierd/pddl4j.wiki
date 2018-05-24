@@ -27,4 +27,4 @@ Domain files look like this:
 ```
 `<domain name>` is a string that identifies the planning domain. 
 
-Examples are available in redepository: Logistics, Depots, Gripper, Blocksworld, etc.
+Examples are available in redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics) [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper) [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld), etc.
