@@ -48,7 +48,7 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 
 There are one truck and one plane that can move packages between different airports and depots. Initially, the truck is located in Paris airport and the plane and two package are located in in London airport. Paris airport has two depots : south, north. We want the first package in the north and the second in the south.
 * **Objects:** One plane, one truck, two packages, two airports, four depots
-* **Predicates:** Is t a truck? Is a a plan? Is at t location l? [...]
-* **Initial state:** The truck is in Paris airport. The plane is London airport, [...]
+* **Predicates:** Is t a truck? Is a a plan? Is at t location l?, etc.
+* **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
 * **Goal specification:** The first packages have to be moved in the north and the second in the south
-* **Actions/Operators:** The truck can drive between locations, load or unload, [...]
+* **Actions/Operators:** The truck can drive between locations, load or unload, , etc.
