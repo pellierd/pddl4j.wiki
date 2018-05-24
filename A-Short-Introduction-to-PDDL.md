@@ -42,4 +42,4 @@ Problem files look like this :
 `<problem name>` is a string that identifies the planning task, e.g. gripper with 4 balls to move.
 `<domain name> must match the domain name in the corresponding domain file.
 
-Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/pb01.pddl) [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/pb01.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/pb01.pddl) [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/pb01.pddl), etc.
+Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/p01.pddl) [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/p01.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/p01.pddl) [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/p01.pddl), etc.
