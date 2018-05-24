@@ -15,7 +15,7 @@ A planning tasks specified in PDDL are separated into two files:
 1. A **domain file** for predicates and actions.
 2. A **problem file** for objects, initial state and goal specification.
 
-# Domain Files
+## Domain Files
 
 Domain files look like this:
 ```
@@ -27,4 +27,7 @@ Domain files look like this:
 ```
 `<domain name>` is a string that identifies the planning domain. 
 
-Examples are available in redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics) [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper) [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld), etc.
+Examples are available in redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/domain.pddl) [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/domain.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/domain.pddl) [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/domain.pddl), etc.
+
+## Problem Files
+
