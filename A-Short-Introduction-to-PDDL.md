@@ -43,3 +43,12 @@ Problem files look like this :
 `<domain name> must match the domain name in the corresponding domain file.
 
 Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/p01.pddl) [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/p01.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/p01.pddl) [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/p01.pddl), etc.
+
+# Running Example : Logistics
+
+There are one truck and one plane that can move packages between different airports and depots. Initially, the truck is located in Paris airport and the plane and two package are located in in London airport. Paris airport has two depots : south, north. We want the first package in the north and the second in the south.
+* **Objects:** One plane, one truck, two packages, two airports, four depots
+* **Predicates:** Is t a truck? Is a a plan? Is at t location l? [...]
+* **Initial state:** The truck is in Paris airport. The plane is London airport, [...]
+* **Goal specification:** The first packages have to be moved in the north and the second in the south
+* **Actions/Operators:** The truck can drive between locations, load or unload, [...]
