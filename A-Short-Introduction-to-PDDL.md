@@ -33,9 +33,10 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 
 Problem files look like this :
 ```
-(define (problem <problem name>) ( : domain <domain name>)
-<PDDL code for objects>
-<PDDL code for initial state> <PDDL code for goal specification >
+(define (problem <problem name>) 
+  ( : domain <domain name>)
+  <PDDL code for objects>
+  <PDDL code for initial state> <PDDL code for goal specification >
 )
 ```
 
