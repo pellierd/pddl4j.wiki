@@ -25,6 +25,6 @@ Domain files look like this:
     <PDDL code for last action>
 )
 ```
-<domain name> is a string that identifies the planning domain. 
+`<domain name>` is a string that identifies the planning domain. 
 
 Examples are available in redepository: Logistics, Depots, Gripper, Blocksworld, etc.
