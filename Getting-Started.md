@@ -53,7 +53,7 @@ Also JitPack and PDDL4J dependencies
 ## Simple Problem Solving
 
 The simplest use of pddl4j is as follow:
-
+```java
     public static void main(String[] args) {
 
         // Get the domain and the problem paths from the command line
@@ -96,6 +96,7 @@ The simplest use of pddl4j is as follow:
             ioe.printStackTrace();
         }
     }
+```
 
 Using this code, the VM options are the following:
 
