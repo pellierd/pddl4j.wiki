@@ -120,8 +120,7 @@ In PDDL :
 ```
 (:predicates (in−city ?p − place ?v − city)
              (at ?p − physobj ?p − place) 
-             (in ?p − physobj ?v − vehicle) 
-             
+             (in ?p − physobj ?v − vehicle)     
 )
 ```
 
@@ -163,16 +162,32 @@ In PDDL :
 ### Load Truck Operator
 
 Action/Operator :
-* **Description** : Load an object _o_ in a truck _t_ at a place _p_.
-* **Precondition** : _at(o, p)_ and _at(t, p)_ must be true.
-* **Effect** : _in(o, v)_ becomes true and _at(o,p)_ becomes false. Everything else doesn’t change.
+* **Description** : Load an package _p_ in a truck _v_ at a place _l_.
+* **Precondition** : _at(p, l)_ and _at(v, l)_ must be true.
+* **Effect** : _in(p, v)_ becomes true and _at(p, l)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
 (:action load-truck
-  :parameters (?o − package ?t − truck ?p − place) 
-  :precondition (and (at ?o ?p) (at ?t ?p))
-  :effect (and (in ?o ?v) (not (at ?o ?p)))
+  :parameters (?o − package ?v − truck ?l − place) 
+  :precondition (and (at ?p ?l) (at ?v ?l))
+  :effect (and (in ?p ?v) (not (at ?p ?l)))
+)
+```
+
+### Load Airplane Operator
+
+Action/Operator :
+* **Description** : Load an object _p_ in a airplane _v_ at a place _l_.
+* **Precondition** : _at(p, l)_ and _at(v, l)_ must be true.
+* **Effect** : _in(p, v)_ becomes true and _at(p, l)_ becomes false. Everything else doesn’t change.
+
+In PDDL :
+```
+(:action load-airplane
+  :parameters (?p − package ?v − airplane ?l − place) 
+  :precondition (and (at ?p ?l) (at ?v ?l))
+  :effect (and (in ?p ?v) (not (at ?p ?l)))
 )
 ```
 
