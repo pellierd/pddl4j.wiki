@@ -72,6 +72,21 @@ In PDDL :
 ```
 (:requirements :strips :typing)
 ```
+## Types
+
+Types :
+*  
+
+In PDDL :
+```
+(:types physobj - object
+        package vehicle - physobj
+        truck airplane - vehicle
+        airport location - place
+        city - place 
+)
+```
+
 
 ## Objects
 
