@@ -187,3 +187,18 @@ In PDDL :
   :effect (and (at ?t ?to) (not (at ?t ?from))
 )
 ```
+
+### A Note on Action Effects
+
+Action effects can be more complicated than seen so far. They can be universally quantified :
+```
+(forall (?v1 ... ?vn) <effect >)
+```
+They can be conditional : 
+```
+(when <condition > <effect >)
+```
+
+They can have cost.
+
+They can have duration and time constrainst, etc.
