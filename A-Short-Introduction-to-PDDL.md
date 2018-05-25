@@ -113,7 +113,7 @@ In PDDL :
 ## Logistics : Goal specification
 
 Goal specification :
-* _at(p1, north)_ and _at(p2, south)_ must be true. •
+* _at(p1, north)_ and _at(p2, south)_ must be true.
 * Everything else we don’t care about.
 
 In PDDL :
@@ -121,3 +121,18 @@ In PDDL :
 (:goal (and (at p1 north) 
             (at p2 south))))
 ```
+
+## Logistics : Load operator
+
+Action/Operator :
+* **Description** : Load an object _o_ in a vehicle _v_ at a location _l_.
+* **Precondition** : _at(o, l)_ and _at(v, l)_ must be true.
+* **Effect** : _in(o, v)_ becomes true and _at(v,l)_ becomes false. Everything else doesn’t change.
+
+In PDDL :
+```
+(: action load
+  :parameters (?o − object ?v − vehicle ?l − location) 
+  :precondition (and (at ?o ?l) (at ?v ?l))
+  :effect (and (in ?o ?v) (not (at ?o ?l)))
+)
