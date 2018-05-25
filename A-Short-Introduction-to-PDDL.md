@@ -171,3 +171,19 @@ In PDDL :
   :effect (and (at ?p ?to) (not (at ?p ?from))
 )
 ```
+
+### Drive-truck Operator
+
+Action/Operator :
+* **Description** : Drive truck _t_ from a location _from_ to a location _to_.
+* **Precondition** : _at(t, from)_ must be true.
+* **Effect** : _at(t,to)_ becomes true and _at(t, from)_ becomes false. Everything else doesn’t change.
+
+In PDDL :
+```
+(:action drive−truck
+  :parameters (?t − truck ?from ?to − airport) 
+  :precondition (and (at ?t ?from) )
+  :effect (and (at ?t ?to) (not (at ?t ?from))
+)
+```
