@@ -54,6 +54,7 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 # Running Example : Logistics
 
 There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
+
 * **Requirements:** This problem is a simple STRIPS typed planning problem.
 * **Types:** plane, one truck, two packages, two airports, four depots
 * **Objects:** One plane, one truck, two packages, two airports, four depots
@@ -61,6 +62,8 @@ There are one truck and one plane that can move packages between different airpo
 * **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
 * **Goal specification:** The first packages have to be moved in the north and the second in the south
 * **Actions/Operators:** The truck can drive between locations, load or unload, etc.
+
+To train, we invite you to create a file called ```domain.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
 
 ## Requirements
 
