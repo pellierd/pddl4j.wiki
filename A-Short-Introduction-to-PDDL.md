@@ -21,7 +21,7 @@ A planning tasks specified in PDDL are separated into two files:
 
 Domain files look like this:
 ```
-( define (domain <domain name>) 
+(define (domain <domain name>) 
     <PDDL code for requirements>
     <PDDL code for types>
     <PDDL code for predicates>
@@ -39,7 +39,7 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 Problem files look like this :
 ```
 (define (problem <problem name>) 
-  (: domain <domain name>)
+  (:domain <domain name>)
   <PDDL code for objects>
   <PDDL code for initial state> 
   <PDDL code for goal specification >
