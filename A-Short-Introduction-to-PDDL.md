@@ -79,11 +79,10 @@ Types :
 
 In PDDL :
 ```
-(:types physobj - object
+(:types place city physobj - object
         package vehicle - physobj
         truck airplane - vehicle
         airport location - place
-        city - place 
 )
 ```
 
@@ -99,26 +98,27 @@ Objects :
 
 In PDDL:
 ```
-(:objects p1 p2 − obj
+(:objects p1 p2 − package
           london paris − city
           truck − truck
           plane − airplane
-          north south − location 
+          north south − place
           lhr cdg − airport)
 ````
 
 ## Predicates
 
 Predicates :
-* _at(x, l)_ - true iff a physical object _x_ is at location _l_ 
-* _in(x, v)_ - true iff the a physical object _x_ is in a vehicle _v_ 
-* _in-city(l, c)_ - true iff a location _l_ is in city _c_
+* _in-city(p, c)_ - true iff a place _p_ is in the city _c_
+* _at(o, l)_ - true iff a physical object _o_ is at place _p_ 
+* _in(p, v)_ - true iff the a package _p_ is in a vehicle _v_ 
 
 In PDDL :
 ```
-(:predicates (at ?x − physobj ?l − location) 
-             (in ?x − object ?t − vehicle) 
-             (in−city ?l − location ?c − city)
+(:predicates (in−city ?p − place ?v − city)
+             (at ?p − physobj ?p − place) 
+             (in ?p − physobj ?v − vehicle) 
+             
 )
 ```
 
