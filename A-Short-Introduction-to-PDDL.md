@@ -53,3 +53,22 @@ There are one truck and one plane that can move packages between different airpo
 * **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
 * **Goal specification:** The first packages have to be moved in the north and the second in the south
 * **Actions/Operators:** The truck can drive between locations, load or unload, , etc.
+
+
+## Logistics: Objects
+
+Objects :
+* Vehicles : truck, airplan • Airports : cdg, lhr
+* Depots : north, south
+* Cities : london, paris
+* Packages : p1, p2 In PDDL :
+
+In PDDL:
+```
+(:objects p1 p2 − obj
+          london paris − city
+          truck − truck
+          plane − airplane
+          north south − location 
+          lhr cdg − airport)
+````
