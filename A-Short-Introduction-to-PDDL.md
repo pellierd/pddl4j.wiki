@@ -87,3 +87,24 @@ In PDDL :
              (in ?x − object ?t − vehicle) 
              (in−city ?l − location ?c − city)
 )
+
+## Logistics : Initial state
+
+Initial state :
+* _in-city(cdg, paris)_ and _in-city(lhr, london)_ are true. 
+* _in-city(north, paris)_ and _in-city(south, paris)_ are true.
+* _at(plane, lhr)_, _at(truck, cdg)_ are true.
+* _at(p1, lhr)_, _at(p2, lhr)_ are true.
+* Everything else is false.
+
+In PDDL :
+```
+(:init (in−city cdg paris) 
+       (in−city lhr london) 
+       (in−city north paris ) 
+       (in−city south paris) 
+       (at plane lhr) 
+       (at truck cdg)
+       (at p1 lhr)
+       (at p2 lhr))
+```
