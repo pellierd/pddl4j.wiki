@@ -3,7 +3,7 @@
 PDDL (Planning Domain Description Language) is a standard encoding language for “classical” planning tasks.
 
 The components of a PDDL planning task:
-* **Requirements:** The 
+* **Requirements:** The requirements defines the types of planning problem. In the reste of the short introduction we will consider the simple planning problem called STRIPS.
 * **Types:** The types of the things in the world that interest us.
 * **Objects:** Things in the world that interest us.
 * **Predicates:** Properties of objects that we are interested in; can be true or false.
