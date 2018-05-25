@@ -109,3 +109,15 @@ In PDDL :
        (at p1 lhr)
        (at p2 lhr))
 ```
+
+## Logistics : Goal specification
+
+Goal specification :
+* _at(p1, north)_ and _at(p2, south)_ must be true. •
+* Everything else we don’t care about.
+
+In PDDL :
+```
+(:goal (and (at p1 north) 
+            (at p2 south))))
+```
