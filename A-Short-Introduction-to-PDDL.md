@@ -191,19 +191,35 @@ In PDDL :
 )
 ```
 
-### Unload Operator
+### Unload Truck Operator
 
 Action/Operator :
-* **Description** : Unload an object _o_ in a vehicle _v_ at a location _l_.
-* **Precondition** : _in(o, v)_ and _at(v, l)_ must be true.
-* **Effect** : _at(o,l)_ becomes true _in(o, v)_ becomes false. Everything else doesn’t change.
+* **Description** : Unload a package _p_ in a truck _v_ at a place _l_.
+* **Precondition** : _in(p, v)_ and _at(v, l)_ must be true.
+* **Effect** : _at(p, l)_ becomes true _in(p, v)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
-(:action unload
-  :parameters (?o − object ?v − vehicle ?l − location) 
-  :precondition (and (in ?o ?v) (at ?v ?l))
-  :effect (and (not (in ?o ?v)))
+(:action unload-truck
+  :parameters (?p − package ?v − truck ?l − place) 
+  :precondition (and (in ?p ?v) (at ?v ?l))
+  :effect (and (not (in ?p ?v) (at ?p ?l))
+)
+```
+
+### Unload Airplane Operator
+
+Action/Operator :
+* **Description** : Unload a package _p_ in a airplane _v_ at a place _l_.
+* **Precondition** : _in(p, v)_ and _at(v, l)_ must be true.
+* **Effect** : _at(p, l)_ becomes true _in(p, v)_ becomes false. Everything else doesn’t change.
+
+In PDDL :
+```
+(:action unload-airplane
+  :parameters (?p − package ?v − airplane ?l − place) 
+  :precondition (and (in ?p ?v) (at ?v ?l))
+  :effect (and (not (in ?p ?v) (at ?p ?l))
 )
 ```
 
