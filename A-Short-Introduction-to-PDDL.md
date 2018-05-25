@@ -42,7 +42,7 @@ Problem files look like this :
   (:domain <domain name>)
   <PDDL code for objects>
   <PDDL code for initial state> 
-  <PDDL code for goal specification >
+  <PDDL code for goal specification>
 )
 ```
 
@@ -109,7 +109,8 @@ In PDDL:
           truck − truck
           plane − airplane
           north south − place
-          lhr cdg − airport)
+          lhr cdg − airport
+)
 ````
 
 ## Predicates
@@ -145,7 +146,8 @@ In PDDL :
        (at plane lhr) 
        (at truck cdg)
        (at p1 lhr)
-       (at p2 lhr))
+       (at p2 lhr)
+)
 ```
 
 ## Goal specification
@@ -157,7 +159,7 @@ Goal specification :
 In PDDL :
 ```
 (:goal (and (at p1 north) 
-            (at p2 south))))
+            (at p2 south)))
 ```
 
 ## Operators
