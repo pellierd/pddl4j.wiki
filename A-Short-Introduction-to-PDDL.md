@@ -87,6 +87,7 @@ In PDDL :
              (in ?x − object ?t − vehicle) 
              (in−city ?l − location ?c − city)
 )
+```
 
 ## Logistics : Initial state
 
