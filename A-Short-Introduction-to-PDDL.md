@@ -133,8 +133,25 @@ Action/Operator :
 
 In PDDL :
 ```
-(: action load
+(:action load
   :parameters (?o − object ?v − vehicle ?l − location) 
   :precondition (and (at ?o ?l) (at ?v ?l))
   :effect (and (in ?o ?v) (not (at ?o ?l)))
 )
+```
+
+### Unload Operator
+
+Action/Operator :
+* **Description** : Unload an object _o_ in a vehicle _v_ at a location _l_.
+* **Precondition** : _in(o, v)_ and _at(v, l)_ must be true.
+* **Effect** : _at(o,l)_ becomes true _in(o, v)_ becomes false. Everything else doesn’t change.
+
+In PDDL :
+```
+(:action unload
+  :parameters (?o − object ?v − vehicle ?l − location) 
+  :precondition (and (in ?o ?v) (at ?v ?l))
+  :effect (and (not (in ?o ?v)))
+)
+```
