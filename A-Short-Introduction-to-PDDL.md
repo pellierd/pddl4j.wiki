@@ -55,7 +55,7 @@ There are one truck and one plane that can move packages between different airpo
 * **Actions/Operators:** The truck can drive between locations, load or unload, etc.
 
 
-## Logistics: Objects
+## Objects
 
 Objects :
 * Vehicles : _truck_, _airplan_ 
@@ -74,7 +74,7 @@ In PDDL:
           lhr cdg − airport)
 ````
 
-## Logistics : Predicates
+## Predicates
 
 Predicates :
 * _at(x, l)_ - true iff a physical object _x_ is at location _l_ 
@@ -89,7 +89,7 @@ In PDDL :
 )
 ```
 
-## Logistics : Initial state
+## Initial state
 
 Initial state :
 * _in-city(cdg, paris)_ and _in-city(lhr, london)_ are true. 
@@ -110,7 +110,7 @@ In PDDL :
        (at p2 lhr))
 ```
 
-## Logistics : Goal specification
+## Goal specification
 
 Goal specification :
 * _at(p1, north)_ and _at(p2, south)_ must be true.
@@ -122,7 +122,9 @@ In PDDL :
             (at p2 south))))
 ```
 
-## Logistics : Load operator
+## Operators
+
+### Load Operator
 
 Action/Operator :
 * **Description** : Load an object _o_ in a vehicle _v_ at a location _l_.
