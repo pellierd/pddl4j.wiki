@@ -22,8 +22,10 @@ A planning tasks specified in PDDL are separated into two files:
 Domain files look like this:
 ```
 ( define (domain <domain name>) 
-    (:requirements 
-    <PDDL code for predicates> <PDDL code for first action>
+    <PDDL code for requirements>
+    <PDDL code for types>
+    <PDDL code for predicates>
+    <PDDL code for first action>
     [...]
     <PDDL code for last action>
 )
