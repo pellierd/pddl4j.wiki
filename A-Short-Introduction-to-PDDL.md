@@ -53,7 +53,7 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 
 # Running Example : Logistics
 
-There are one truck and one plane that can move packages between different airports and depots. Initially, the truck is located in Paris airport and the plane and two package are located in in London airport. Paris airport has two depots : south, north. We want the first package in the north and the second in the south.
+There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
 * **Requirements:** This problem is a simple STRIPS typed planning problem.
 * **Types:** plane, one truck, two packages, two airports, four depots
 * **Objects:** One plane, one truck, two packages, two airports, four depots
