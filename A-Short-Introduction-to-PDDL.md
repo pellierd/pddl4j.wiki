@@ -52,7 +52,7 @@ There are one truck and one plane that can move packages between different airpo
 * **Predicates:** Is t a truck? Is a a plan? Is at t location l?, etc.
 * **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
 * **Goal specification:** The first packages have to be moved in the north and the second in the south
-* **Actions/Operators:** The truck can drive between locations, load or unload, , etc.
+* **Actions/Operators:** The truck can drive between locations, load or unload, etc.
 
 
 ## Logistics: Objects
