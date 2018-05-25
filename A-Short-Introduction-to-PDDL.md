@@ -160,19 +160,19 @@ In PDDL :
 
 ## Operators
 
-### Load Operator
+### Load Truck Operator
 
 Action/Operator :
-* **Description** : Load an object _o_ in a vehicle _v_ at a location _l_.
-* **Precondition** : _at(o, l)_ and _at(v, l)_ must be true.
-* **Effect** : _in(o, v)_ becomes true and _at(v,l)_ becomes false. Everything else doesn’t change.
+* **Description** : Load an object _o_ in a truck _t_ at a place _p_.
+* **Precondition** : _at(o, p)_ and _at(t, p)_ must be true.
+* **Effect** : _in(o, v)_ becomes true and _at(o,p)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
-(:action load
-  :parameters (?o − object ?v − vehicle ?l − location) 
-  :precondition (and (at ?o ?l) (at ?v ?l))
-  :effect (and (in ?o ?v) (not (at ?o ?l)))
+(:action load-truck
+  :parameters (?o − package ?t − truck ?p − place) 
+  :precondition (and (at ?o ?p) (at ?t ?p))
+  :effect (and (in ?o ?v) (not (at ?o ?p)))
 )
 ```
 
