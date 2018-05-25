@@ -72,3 +72,17 @@ In PDDL:
           north south − location 
           lhr cdg − airport)
 ````
+
+## Logistics : Predicates
+
+Predicates :
+* at(x, y) - true iff a physical object x is at location l 
+* in(x, v) - true iff the a physical object x is in a vehicle v 
+* in-city(l, c) - true iff a location l is in city c
+
+In PDDL :
+```
+(:predicates (at ?x − physobj ?l − location) 
+             (in ?x − object ?t − vehicle) 
+             (in−city ?l − location ?c − city)
+)
