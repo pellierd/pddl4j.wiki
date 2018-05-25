@@ -3,7 +3,7 @@
 PDDL (Planning Domain Description Language) is a standard encoding language for “classical” planning tasks.
 
 The components of a PDDL planning task:
-* **Requirements:** The requirements defines the types of planning problem. In the reste of the short introduction we will consider the simple planning problem called STRIPS.
+* **Requirements:** The requirements defines the types of planning problem, e.g., STRIPS, temporal, etc.
 * **Types:** The types of the things in the world that interest us.
 * **Objects:** Things in the world that interest us.
 * **Predicates:** Properties of objects that we are interested in; can be true or false.
@@ -41,7 +41,8 @@ Problem files look like this :
 (define (problem <problem name>) 
   (: domain <domain name>)
   <PDDL code for objects>
-  <PDDL code for initial state> <PDDL code for goal specification >
+  <PDDL code for initial state> 
+  <PDDL code for goal specification >
 )
 ```
 
@@ -53,12 +54,24 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 # Running Example : Logistics
 
 There are one truck and one plane that can move packages between different airports and depots. Initially, the truck is located in Paris airport and the plane and two package are located in in London airport. Paris airport has two depots : south, north. We want the first package in the north and the second in the south.
+* **Requirements:** This problem is a simple STRIPS typed planning problem.
+* **Types:** plane, one truck, two packages, two airports, four depots
 * **Objects:** One plane, one truck, two packages, two airports, four depots
 * **Predicates:** Is t a truck? Is a a plan? Is at t location l?, etc.
 * **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
 * **Goal specification:** The first packages have to be moved in the north and the second in the south
 * **Actions/Operators:** The truck can drive between locations, load or unload, etc.
 
+## Requirements
+
+Requirements :
+* STRIPS : operators description used only positive preconditions and can have positive and negative effects. Everything else is not allowed.
+* typing : Things of the world can be typed.
+
+In PDDL :
+```
+(:requirements :strips :typing)
+```
 
 ## Objects
 
