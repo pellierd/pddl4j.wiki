@@ -14,7 +14,7 @@ The components of a PDDL planning task:
 # How to Put the Pieces Together
 
 A planning tasks specified in PDDL are separated into two files:
-1. A **domain file** for predicates and actions.
+1. A **domain file** for requirements, types, predicates and actions.
 2. A **problem file** for objects, initial state and goal specification.
 
 ## Domain Files
@@ -22,6 +22,7 @@ A planning tasks specified in PDDL are separated into two files:
 Domain files look like this:
 ```
 ( define (domain <domain name>) 
+    (:requirements 
     <PDDL code for predicates> <PDDL code for first action>
     [...]
     <PDDL code for last action>
