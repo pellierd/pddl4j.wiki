@@ -203,4 +203,4 @@ They can have cost.
 
 They can have duration and time constrainst, etc.
 
-A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](https://pddl4j.imag.fr/redepository/wiki/BNF-PDDL-3.1.pddl)
+A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j.imag.fr/redepository/wiki/BNF-PDDL-3.1.pddl)
