@@ -75,7 +75,10 @@ In PDDL :
 ## Types
 
 Types :
-*  
+* Places, cities and physical object are considered as objects
+* Packages and vehicle are physical objects.
+* Trucks and airplanes are considered as vehicles
+* Airports and locations are considered as places.
 
 In PDDL :
 ```
@@ -86,13 +89,13 @@ In PDDL :
 )
 ```
 
-
 ## Objects
 
 Objects :
-* Vehicles : _truck_, _airplan_ 
+* Truck : _truck_
+* Airplane: _airplane_ 
 * Airports : _cdg_, _lhr_
-* Depots : _north_, _south_
+* Place : _north_, _south_
 * Cities : _london_, _paris_
 * Packages : _p1_, _p2_ 
 
