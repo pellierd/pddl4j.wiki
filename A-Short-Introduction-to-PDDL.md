@@ -155,3 +155,19 @@ In PDDL :
   :effect (and (not (in ?o ?v)))
 )
 ```
+
+### Fly-airplane Operator
+
+Action/Operator :
+* **Description** : Fly airplane _p_ from a location _from_ to a location _to_.
+* **Precondition** : _at(p, from)_ must be true.
+* **Effect** : _at(p,to)_ becomes true and _at(p, from)_ becomes false. Everything else doesn’t change.
+
+In PDDL :
+```
+(:action fly−airplane
+  :parameters (?p − airplane ?from ?to − airport ) 
+  :precondition (and (at ?p ?from) )
+  :effect (and (at ?p ?to) (not (at ?p ?from))
+)
+```
