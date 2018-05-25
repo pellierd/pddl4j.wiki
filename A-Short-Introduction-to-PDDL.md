@@ -58,10 +58,11 @@ There are one truck and one plane that can move packages between different airpo
 ## Logistics: Objects
 
 Objects :
-* Vehicles : truck, airplan • Airports : cdg, lhr
-* Depots : north, south
-* Cities : london, paris
-* Packages : p1, p2 In PDDL :
+* Vehicles : _truck_, _airplan_ 
+* Airports : _cdg_, _lhr_
+* Depots : _north_, _south_
+* Cities : _london_, _paris_
+* Packages : _p1_, _p2_ 
 
 In PDDL:
 ```
@@ -76,9 +77,9 @@ In PDDL:
 ## Logistics : Predicates
 
 Predicates :
-* at(x, y) - true iff a physical object x is at location l 
-* in(x, v) - true iff the a physical object x is in a vehicle v 
-* in-city(l, c) - true iff a location l is in city c
+* _at(x, l)_ - true iff a physical object _x_ is at location _l_ 
+* _in(x, v)_ - true iff the a physical object _x_ is in a vehicle _v_ 
+* _in-city(l, c)_ - true iff a location _l_ is in city _c_
 
 In PDDL :
 ```
