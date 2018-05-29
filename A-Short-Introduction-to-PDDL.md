@@ -104,13 +104,12 @@ Objects :
 
 In PDDL:
 ```
-(:objects p1 p2 − package
-          london paris − city
-          truck − truck
-          plane − airplane
-          north south − place
-          lhr cdg − airport
-)
+(:objects plane - airplane
+          truck - truck
+          cdg lhr - airport
+          south north - location
+          paris london - city
+          p1 p2 - package)
 ````
 
 ## Predicates
@@ -122,10 +121,9 @@ Predicates :
 
 In PDDL :
 ```
-(:predicates (in−city ?p − place ?v − city)
-             (at ?p − physobj ?p − place) 
-             (in ?p − physobj ?v − vehicle)     
-)
+(:predicates (in-city ?loc - place ?city - city)
+	     (at ?obj - physobj ?loc - place)
+	     (in ?pkg - package ?veh - vehicle))
 ```
 
 ## Initial state
@@ -139,15 +137,15 @@ Initial state :
 
 In PDDL :
 ```
-(:init (in−city cdg paris) 
-       (in−city lhr london) 
-       (in−city north paris ) 
-       (in−city south paris) 
-       (at plane lhr) 
+(:init (in-city cdg paris)
+       (in-city lhr london)
+       (in-city north paris)
+       (in-city south paris)
+       (at plane lhr)
        (at truck cdg)
        (at p1 lhr)
        (at p2 lhr)
-)
+  )
 ```
 
 ## Goal specification
@@ -159,7 +157,8 @@ Goal specification :
 In PDDL :
 ```
 (:goal (and (at p1 north) 
-            (at p2 south)))
+            (at p2 south))
+)
 ```
 
 ## Operators
@@ -174,9 +173,9 @@ Action/Operator :
 In PDDL :
 ```
 (:action load-truck
-  :parameters (?o − package ?v − truck ?l − place) 
-  :precondition (and (at ?p ?l) (at ?v ?l))
-  :effect (and (in ?p ?v) (not (at ?p ?l)))
+    :parameters (?pkg - package ?truck - truck ?loc - place)
+    :precondition (and (at ?truck ?loc) (at ?pkg ?loc))
+    :effect (and (not (at ?pkg ?loc)) (in ?pkg ?truck))
 )
 ```
 
@@ -189,10 +188,10 @@ Action/Operator :
 
 In PDDL :
 ```
-(:action load-airplane
-  :parameters (?p − package ?v − airplane ?l − place) 
-  :precondition (and (at ?p ?l) (at ?v ?l))
-  :effect (and (in ?p ?v) (not (at ?p ?l)))
+(:action loadd-airplane
+   :parameters (?pkg - package ?airplane - airplane ?loc - place)
+   :precondition (and (at ?pkg ?loc) (at ?airplane ?loc))
+   :effect (and (not (at ?pkg ?loc)) (in ?pkg ?airplane))
 )
 ```
 
@@ -206,9 +205,9 @@ Action/Operator :
 In PDDL :
 ```
 (:action unload-truck
-  :parameters (?p − package ?v − truck ?l − place) 
-  :precondition (and (in ?p ?v) (at ?v ?l))
-  :effect (and (not (in ?p ?v) (at ?p ?l))
+   :parameters (?pkg - package ?truck - truck ?loc - place)
+   :precondition (and (at ?truck ?loc) (in ?pkg ?truck))
+   :effect (and (not (in ?pkg ?truck)) (at ?pkg ?loc))
 )
 ```
 
@@ -221,11 +220,11 @@ Action/Operator :
 
 In PDDL :
 ```
-(:action unload-airplane
-  :parameters (?p − package ?v − airplane ?l − place) 
-  :precondition (and (in ?p ?v) (at ?v ?l))
-  :effect (and (not (in ?p ?v) (at ?p ?l))
-)
+ (:action unload-airplane
+  :parameters (?pkg - package ?airplane - airplane ?loc - place)
+  :precondition (and (in ?pkg ?airplane) (at ?airplane ?loc))
+  :effect (and (not (in ?pkg ?airplane)) (at ?pkg ?loc))
+ )
 ```
 
 ### Fly-airplane Operator
@@ -237,11 +236,11 @@ Action/Operator :
 
 In PDDL :
 ```
-(:action fly−airplane
-  :parameters (?p − airplane ?from ?to − airport ) 
-  :precondition (and (at ?p ?from) )
-  :effect (and (at ?p ?to) (not (at ?p ?from))
-)
+(:action fly-airplane
+    :parameters (?airplane - airplane ?loc-from - airport ?loc-to - airport)
+    :precondition (at ?airplane ?loc-from)
+    :effect (and (not (at ?airplane ?loc-from)) (at ?airplane ?loc-to))
+ )
 ```
 
 ### Drive-truck Operator
@@ -253,11 +252,11 @@ Action/Operator :
 
 In PDDL :
 ```
-(:action drive−truck
-  :parameters (?t − truck ?from ?to − airport) 
-  :precondition (and (at ?t ?from) )
-  :effect (and (at ?t ?to) (not (at ?t ?from))
-)
+(:action drive-truck
+    :parameters (?truck - truck ?loc-from - place ?loc-to - place ?city - city)
+    :precondition (and (at ?truck ?loc-from) (in-city ?loc-from ?city) (in-city ?loc-to ?city))
+    :effect (and (not (at ?truck ?loc-from)) (at ?truck ?loc-to))
+ )
 ```
 
 ### A Note on Action Effects
