@@ -82,7 +82,6 @@ The simplest use of pddl4j is as follow:
             // Create the planner
             final HSP planner = new HSP();
             //final FF planner = new FF();
-            //final EHC planner = new EHC();
 
             // Search for a solution plan
             final Plan plan = planner.search(pb);
