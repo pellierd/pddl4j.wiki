@@ -98,7 +98,7 @@ Objects :
 * Truck : _truck_
 * Airplane: _airplane_ 
 * Airports : _cdg_, _lhr_
-* Place : _north_, _south_
+* Places : _north_, _south_
 * Cities : _london_, _paris_
 * Packages : _p1_, _p2_ 
 
@@ -115,9 +115,9 @@ In PDDL:
 ## Predicates
 
 Predicates :
-* _in-city(p, c)_ - true iff a place _p_ is in the city _c_
-* _at(o, l)_ - true iff a physical object _o_ is at place _p_ 
-* _in(p, v)_ - true iff the a package _p_ is in a vehicle _v_ 
+* _in-city(loc, city)_ - true iff a place _loc_ is in the city _city_
+* _at(obj, loc)_ - true iff a physical object _obj_ is at place _loc_ 
+* _in(pkg, veh)_ - true iff the a package _pkg_ is in a vehicle _veh_ 
 
 In PDDL :
 ```
@@ -166,9 +166,9 @@ In PDDL :
 ### Load Truck Operator
 
 Action/Operator :
-* **Description** : Load an package _p_ in a truck _v_ at a place _l_.
-* **Precondition** : _at(p, l)_ and _at(v, l)_ must be true.
-* **Effect** : _in(p, v)_ becomes true and _at(p, l)_ becomes false. Everything else doesn’t change.
+* **Description** : Load an package _kg_ in a truck _truck_ at a place _loc_.
+* **Precondition** : _at(pkg, loc)_ and _at(truck, loc)_ must be true.
+* **Effect** : _in(pkg, truck)_ becomes true and _at(pkg, loc)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
@@ -182,9 +182,9 @@ In PDDL :
 ### Load Airplane Operator
 
 Action/Operator :
-* **Description** : Load an object _p_ in a airplane _v_ at a place _l_.
-* **Precondition** : _at(p, l)_ and _at(v, l)_ must be true.
-* **Effect** : _in(p, v)_ becomes true and _at(p, l)_ becomes false. Everything else doesn’t change.
+* **Description** : Load an object _pkg_ in a airplane _airplane_ at a place _loc_.
+* **Precondition** : _at(pkg, loc)_ and _at(airplane, loc)_ must be true.
+* **Effect** : _in(pkg, airplane)_ becomes true and _at(airplane, loc)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
@@ -198,9 +198,9 @@ In PDDL :
 ### Unload Truck Operator
 
 Action/Operator :
-* **Description** : Unload a package _p_ in a truck _v_ at a place _l_.
-* **Precondition** : _in(p, v)_ and _at(v, l)_ must be true.
-* **Effect** : _at(p, l)_ becomes true _in(p, v)_ becomes false. Everything else doesn’t change.
+* **Description** : Unload a package _pkg_ in a truck _truck_ at a place _loc_.
+* **Precondition** : _in(pkg, truck)_ and _at(truc, loc)_ must be true.
+* **Effect** : _at(pkg, loc)_ becomes true _in(pkg, truck)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
@@ -214,9 +214,9 @@ In PDDL :
 ### Unload Airplane Operator
 
 Action/Operator :
-* **Description** : Unload a package _p_ in a airplane _v_ at a place _l_.
-* **Precondition** : _in(p, v)_ and _at(v, l)_ must be true.
-* **Effect** : _at(p, l)_ becomes true _in(p, v)_ becomes false. Everything else doesn’t change.
+* **Description** : Unload a package _pkg_ in a airplane _airplane_ at a place _loc_.
+* **Precondition** : _in(pkg, airplane)_ and _at(airplane, loc)_ must be true.
+* **Effect** : _at(pkg, loc)_ becomes true _in(pkg, airplane)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
@@ -230,9 +230,9 @@ In PDDL :
 ### Fly-airplane Operator
 
 Action/Operator :
-* **Description** : Fly airplane _p_ from a location _from_ to a location _to_.
-* **Precondition** : _at(p, from)_ must be true.
-* **Effect** : _at(p,to)_ becomes true and _at(p, from)_ becomes false. Everything else doesn’t change.
+* **Description** : Fly airplane _pkg_ from a location _loc-from_ to a location _loc-to_.
+* **Precondition** : _at(pkg, loc-from)_ must be true.
+* **Effect** : _at(pkg, loc-to)_ becomes true and _at(p, loc-from)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
@@ -246,9 +246,9 @@ In PDDL :
 ### Drive-truck Operator
 
 Action/Operator :
-* **Description** : Drive truck _t_ from a location _from_ to a location _to_.
-* **Precondition** : _at(t, from)_ must be true.
-* **Effect** : _at(t,to)_ becomes true and _at(t, from)_ becomes false. Everything else doesn’t change.
+* **Description** : Drive truck _truck_ from a location _loc-from_ to a location _loc-to_.
+* **Precondition** : _at(truck, loc-from)_ must be true.
+* **Effect** : _at(truck, loc-to)_ becomes true and _at(truck, loc-from)_ becomes false. Everything else doesn’t change.
 
 In PDDL :
 ```
