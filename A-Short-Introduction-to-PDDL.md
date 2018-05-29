@@ -85,11 +85,11 @@ Types :
 
 In PDDL :
 ```
-(:types place city physobj - object
-        package vehicle - physobj
-        truck airplane - vehicle
-        airport location - place
-)
+(:types city place physobj - object
+          package vehicle - physobj
+          truck airplane - vehicle
+          airport location - place
+  )
 ```
 
 ## Objects
