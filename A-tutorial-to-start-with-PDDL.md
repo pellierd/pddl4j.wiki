@@ -1,3 +1,7 @@
+1. [What is PDDL ?](#)
+
+
+
 # What is PDDL ?
 
 PDDL (Planning Domain Description Language) is a standard encoding language for “classical” planning tasks.
