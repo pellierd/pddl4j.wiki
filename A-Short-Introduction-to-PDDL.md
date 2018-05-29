@@ -285,5 +285,6 @@ To test your running example, you can use the [PDDL4J web application](http://pd
   - click on the button _Find solution_
  
 The domain file and the problem file of the logistic running exemple are available for downloading for those who do not progressively copy paste the running example. 
-  - 
+  -
+ 
 ***
