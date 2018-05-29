@@ -63,7 +63,7 @@ There are one truck and one plane that can move packages between different airpo
 * **Goal specification:** The first packages have to be moved in the north and the second in the south
 * **Actions/Operators:** The truck can drive between locations, load or unload, etc.
 
-***
+*** **TO DO**
 To train, we invite you to create a file called ```domain.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
 ***
 
