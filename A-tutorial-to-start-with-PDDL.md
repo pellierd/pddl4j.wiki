@@ -1,5 +1,5 @@
-1. [What is PDDL ?](#what-is-pddl)
-2. [How to Put the Pieces Together ?](#how-to-put-the-pieces-together-?)
+1. [What is PDDL?](#what-is-pddl)
+2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together-?)
 3. [Running Example : Logistics](#running-example)
 4. [Problem Files](#)
 
@@ -18,7 +18,7 @@ The components of a PDDL planning task:
 * **Goal specification:** Things that we want to be true.
 * **Actions/Operators:** Ways of changing the state of the world.
 
-# How to Put the Pieces Together ?
+# How to Put the Pieces Together?
 
 A planning tasks specified in PDDL are separated into two files:
 1. A **domain file** for requirements, types, predicates and actions.
