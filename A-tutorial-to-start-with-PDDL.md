@@ -1,4 +1,7 @@
-1. [What is PDDL ?](#)
+1. [What is PDDL ?](#what-is-pddl-?)
+2. [How to Put the Pieces Together ?](#)
+3. [Domain Files](#domain-Files)
+4. [Problem Files](#)
 
 
 
