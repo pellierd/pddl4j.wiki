@@ -1,6 +1,6 @@
 1. [What is PDDL?](#what-is-pddl)
 2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together)
-3. [Running Example : Logistics](#running-example-:-logistics)
+3. [A running Example](#a-running-example)
 4. [Problem Files](#)
 
 
@@ -58,8 +58,8 @@ Problem files look like this :
 
 Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/p01.pddl), [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/p01.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/p01.pddl), [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/p01.pddl), etc.
 
-# Running Example : Logistics
-
+# A Running Example
+#### Logistics Domain
 There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
 
 * **Requirements:** This problem is a simple STRIPS typed planning problem.
