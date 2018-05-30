@@ -4,3 +4,4 @@
   * [A first running example](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
   * [A real insdutrial use case](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
 * [Application & Service](https://github.com/pellierd/pddl4j/wiki/Application-&-Service)
+* [FAQ](https://github.com/pellierd/pddl4j/wiki/)
