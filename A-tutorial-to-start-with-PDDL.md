@@ -290,7 +290,7 @@ A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j
 
 #### TO DO ...
 
-To test your running example, use the [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
+To test quickly your running example, use the [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
   1. upload your ``domain.pddl`` file by clicking on button add a domain
   2. upload your ``problem.pddl`` file by clicking on button add a problem
   3. click on the button _Find solution_
