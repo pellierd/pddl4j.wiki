@@ -295,7 +295,7 @@ To test your running example, use the [PDDL4J web application](http://pddl4j.ima
   2. upload your ``problem.pddl`` file by clicking on button add a problem
   3. click on the button _Find solution_
  
-The domain file and the problem file of the logistic running exemple are available for downloading for those who do not progressively copy paste the running example:
+The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
   - [domain.pddl](http://pddl4j.imag.fr/redepository/wiki/domain.pddl)
   - [problem.pddl](http://pddl4j.imag.fr/redepository/wiki/problem.pddl)
  
