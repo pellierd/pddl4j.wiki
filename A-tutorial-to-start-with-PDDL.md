@@ -293,7 +293,12 @@ A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j
  3. upload your ``problem.pddl`` file by clicking on button add a problem
  4. click on the button _Find solution_
  
-The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
+The result will be displayed as followed:
+
+![PDDL4J Web App](http://pddl4j.imag.fr/redepository/wiki/img/pddl4j-web.png)
+
+
+**NOTE:** The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
   - [logistics.pddl](http://pddl4j.imag.fr/redepository/wiki/logistics.pddl)
   - [problem.pddl](http://pddl4j.imag.fr/redepository/wiki/problem.pddl)
  
