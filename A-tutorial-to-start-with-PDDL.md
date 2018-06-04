@@ -1,9 +1,6 @@
 1. [What is PDDL?](#what-is-pddl)
 2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together)
 3. [A Running Example](#a-running-example)
-4. [A real industrial case](#a-real-industrial-case)
-
-
 
 # What is PDDL?
 
