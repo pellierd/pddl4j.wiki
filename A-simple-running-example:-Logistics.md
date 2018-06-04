@@ -2,7 +2,7 @@
 2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together)
 3. [A Running Example](#a-running-example)
 
-# The logistics planning domains
+# Description of the logistics domain 
 
 There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
 
