@@ -306,15 +306,25 @@ The domain file and the problem file of the logistics running example are availa
 
    1. Open a terminal  
    2. Create a directory called PDDL4J
-   ```mkdir pddl4J```
+   ```
+   mkdir pddl4J
+   ```
    3. Go to the directory: 
-   ```cd pddl4k```
+   ```
+   cd pddl4j
+   ```
    4. Download the binary: 
-   ```wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar```
+   ```
+   wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar
+   ```
    5. Download the binary: 
-   ```wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl```
+   ```
+   wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl
+   ```
    6. Download the binary: 
-   ```wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl```
+   ```
+   wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl
+   ```
    7. Run the example:
 
 
