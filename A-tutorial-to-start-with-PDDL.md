@@ -344,10 +344,9 @@ The result will be displayed as followed:
   * The JVM (Java Virtual Machine) arguments:
        * ```-javaagent``` allows to get information on the memory usage of the planner 
        * ```-XMS``` and  ```-XMX`` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
-  
-  ```
- java -javaagent:build/libs/pddl4j-3.6.0.jar -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o logistics.pddl -f problem.pddl
 
+The result will be printed as followed:   
+  ```
 parsing domain file "logistics.pddl" done successfully
 parsing problem file "problem.pddl" done successfully
 
