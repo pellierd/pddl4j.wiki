@@ -1,5 +1,5 @@
 # Industrial Problem Description 
 
-A robotics integrator company  wants to improve the movement of robots in a warehouse by using automatic planning. The robots have for role to load and unload trays of parts in conveyors connected to robotized cells  which carry out the assembly / manufacture of parts. The image below simply represents this problem:
+A robotics integrator company  wants to improve the movement of robots in a warehouse by using automated planning. The robots have for role to load and unload trays of parts in conveyors connected to robotized cells  which carry out the assembly / manufacture of parts. The image below simply represents this problem:
 
 
