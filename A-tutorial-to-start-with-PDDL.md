@@ -1,6 +1,6 @@
 1. [What is PDDL?](#what-is-pddl)
 2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together)
-3. [What's next?](#what-s-next)
+3. [What's next?](#whats-next)
 
 # What is PDDL?
 
