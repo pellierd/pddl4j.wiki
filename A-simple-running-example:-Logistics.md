@@ -23,9 +23,7 @@ A planning tasks specified in PDDL are separated into two files:
 1. A **domain file** for requirements, types, predicates and actions.
 2. A **problem file** for objects, initial state and goal specification.
 
-## Domain Files
-
-Domain files look like this:
+The domain file look like this:
 ```
 (define (domain <domain name>) 
     <PDDL code for requirements>
@@ -36,9 +34,10 @@ Domain files look like this:
     <PDDL code for last action>
 )
 ```
-`<domain name>` is a string that identifies the planning domain. 
+where:
+  * `<domain name>` is a string that identifies the planning domain. 
 
-and problem files look like this :
+and the problem file look like this :
 ```
 (define (problem <problem name>) 
   (:domain <domain name>)
@@ -47,9 +46,9 @@ and problem files look like this :
   <PDDL code for goal specification>
 )
 ```
-
-`<problem name>` is a string that identifies the planning task, e.g. gripper with 4 balls to move.
-`<domain name> must match the domain name in the corresponding domain file.
+where:
+  * `<problem name>` is a string that identifies the planning task, e.g. gripper with 4 balls to move.
+  * `<domain name> must match the domain name in the corresponding domain file.
 
 ***
 
