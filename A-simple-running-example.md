@@ -1,6 +1,61 @@
-1. [What is PDDL?](#what-is-pddl)
-2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together)
-3. [A Running Example](#a-running-example)
+1. [Problem Description: Logistics](#problem-description-logistics)
+2. [The Requirements](#the-requirements)
+3. [The Types](#the-types)
+4. [The Objects](#the-objects)
+5. [The Predicates](#the-predicates)
+6. [The Initial State](#the-initial-state)
+7. [The Goal Specification](#the-goal-specification)
+8. [The Operators](#the-operators)
+
+# Problem Description: Logistics
+
+There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
+
+* **Requirements:** This problem is a simple STRIPS typed planning problem.
+* **Types:** plane, one truck, two packages, two airports, four depots
+* **Objects:** One plane, one truck, two packages, two airports, four depots
+* **Predicates:** Is t a truck? Is a a plan? Is at t location l?, etc.
+* **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
+* **Goal specification:** The first packages have to be moved in the north and the second in the south
+* **Actions/Operators:** The truck can drive between locations, load or unload, etc.
+
+*** 
+#### TO DO : Create the logistics planning domain and problem 
+
+Create a file called ```logistics.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
+
+A planning tasks specified in PDDL are separated into two files:
+1. A **domain file** for requirements, types, predicates and actions.
+2. A **problem file** for objects, initial state and goal specification.
+
+The domain file look like this:
+```
+(define (domain <domain name>) 
+    <PDDL code for requirements>
+    <PDDL code for types>
+    <PDDL code for predicates>
+    <PDDL code for first action>
+    [...]
+    <PDDL code for last action>
+)
+```
+where:
+  * `<domain name>` is a string that identifies the planning domain. 
+
+and the problem file look like this :
+```
+(define (problem <problem name>) 
+  (:domain <domain name>)
+  <PDDL code for objects>
+  <PDDL code for initial state> 
+  <PDDL code for goal specification>
+)
+```
+where:
+  * `<problem name>` is a string that identifies the planning task, e.g. gripper with 4 balls to move.
+  * `<domain name> must match the domain name in the corresponding domain file.
+
+***
 
 # Description of the logistics domain 
 
@@ -53,7 +108,7 @@ where:
 ***
 
 
-## Requirements
+# The Requirements
 
 Requirements :
 * STRIPS : operators description used only positive preconditions and can have positive and negative effects. Everything else is not allowed.
@@ -63,7 +118,7 @@ In PDDL :
 ```
 (:requirements :strips :typing)
 ```
-## Types
+# The Types
 
 Types :
 * Places, cities and physical object are considered as objects
@@ -80,7 +135,7 @@ In PDDL :
   )
 ```
 
-## Objects
+# The Objects
 
 Objects :
 * Truck : _truck_
@@ -100,7 +155,7 @@ In PDDL:
           p1 p2 - package)
 ````
 
-## Predicates
+# The Predicates
 
 Predicates :
 * _in-city(loc, city)_ - true iff a place _loc_ is in the city _city_
@@ -114,7 +169,7 @@ In PDDL :
 	     (in ?pkg - package ?veh - vehicle))
 ```
 
-## Initial state
+# The Initial state
 
 Initial state :
 * _in-city(cdg, paris)_ and _in-city(lhr, london)_ are true. 
@@ -136,7 +191,7 @@ In PDDL :
   )
 ```
 
-## Goal specification
+# The Goal Specification
 
 Goal specification :
 * _at(p1, north)_ and _at(p2, south)_ must be true.
@@ -149,9 +204,9 @@ In PDDL :
 )
 ```
 
-## Operators
+# The Operators
 
-### Load Truck Operator
+## Load Truck Operator
 
 Action/Operator :
 * **Description** : Load an package _kg_ in a truck _truck_ at a place _loc_.
@@ -167,7 +222,7 @@ In PDDL :
 )
 ```
 
-### Load Airplane Operator
+## Load Airplane Operator
 
 Action/Operator :
 * **Description** : Load an object _pkg_ in a airplane _airplane_ at a place _loc_.
@@ -183,7 +238,7 @@ In PDDL :
 )
 ```
 
-### Unload Truck Operator
+## Unload Truck Operator
 
 Action/Operator :
 * **Description** : Unload a package _pkg_ in a truck _truck_ at a place _loc_.
@@ -199,7 +254,7 @@ In PDDL :
 )
 ```
 
-### Unload Airplane Operator
+## Unload Airplane Operator
 
 Action/Operator :
 * **Description** : Unload a package _pkg_ in a airplane _airplane_ at a place _loc_.
@@ -215,7 +270,7 @@ In PDDL :
  )
 ```
 
-### Fly-airplane Operator
+## Fly-airplane Operator
 
 Action/Operator :
 * **Description** : Fly airplane _pkg_ from a location _loc-from_ to a location _loc-to_.
@@ -231,7 +286,7 @@ In PDDL :
  )
 ```
 
-### Drive-truck Operator
+## Drive-truck Operator
 
 Action/Operator :
 * **Description** : Drive truck _truck_ from a location _loc-from_ to a location _loc-to_.
@@ -247,7 +302,7 @@ In PDDL :
  )
 ```
 
-### A Note on Action Effects
+## A Note on Action Effects
 
 Action effects can be more complicated than seen so far. They can be universally quantified :
 ```
