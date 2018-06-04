@@ -291,7 +291,7 @@ A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j
 
 #### TO DO ...
 
-#### 1. Run your example with the PDDL4J web application 
+##### 1. Run the example with the PDDL4J web application 
 
  1. Click to [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
  2. upload your ``domain.pddl`` file by clicking on button add a domain
@@ -302,7 +302,8 @@ The domain file and the problem file of the logistics running example are availa
   - [domain.pddl](http://pddl4j.imag.fr/redepository/wiki/domain.pddl)
   - [problem.pddl](http://pddl4j.imag.fr/redepository/wiki/problem.pddl)
  
-2. To test your running example using the binary distribution of PDD4J. 
+##### 2. Run the example using the binary distribution of PDD4J. 
+
    1. Open a terminal  
    2. Create a directory called PDDL4J: ```mkdir pddl4J```
    3. Go to the directory: ```cd pddl4k```
