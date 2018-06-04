@@ -291,10 +291,12 @@ A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j
 
 #### TO DO ...
 
-1. To test quickly your running example, use the [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
-   1. upload your ``domain.pddl`` file by clicking on button add a domain
-   2. upload your ``problem.pddl`` file by clicking on button add a problem
-   3. click on the button _Find solution_
+#### 1. Run your running example with the PDDL4J web application 
+
+ 1. Click to [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
+ 2. upload your ``domain.pddl`` file by clicking on button add a domain
+ 3. upload your ``problem.pddl`` file by clicking on button add a problem
+ 4. click on the button _Find solution_
  
 The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
   - [domain.pddl](http://pddl4j.imag.fr/redepository/wiki/domain.pddl)
