@@ -332,11 +332,13 @@ The domain file and the problem file of the logistics running example are availa
    ```
    8. Run the example:
    ```
-   > java -javaagent:build/libs/pddl4j-VERSION.jar -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o logistics.pddl -f problem.pddl
+   > java -javaagent:build/libs/pddl4j-VERSION.jar -Xms2048m -Xmx2048m \\ 
+          fr.uga.pddl4j.planners.hsp.HSP -o logistics.pddl -f problem.pddl
    ```
-    * The JVM (Java Virtual Machine) arguments:
+
+  * The JVM (Java Virtual Machine) arguments:
        * ```-javaagent``` allows to get information on the memory usage of the planner 
-       * ```-XMS```and ```-XMX`` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
+       * ```-XMS``` and  ```-XMX`` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
   
 
 
