@@ -345,6 +345,39 @@ The result will be displayed as followed:
        * ```-javaagent``` allows to get information on the memory usage of the planner 
        * ```-XMS``` and  ```-XMX`` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
   
+  ```
+ java -javaagent:build/libs/pddl4j-3.6.0.jar -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o logistics.pddl -f problem.pddl
+
+parsing domain file "logistics.pddl" done successfully
+parsing problem file "problem.pddl" done successfully
+
+encoding problem done successfully (28 ops, 17 facts)
+
+found plan as follows:
+
+00: (        loadd-airplane p1 plane lhr) [1]
+01: (        loadd-airplane p2 plane lhr) [1]
+02: (         fly-airplane plane lhr cdg) [1]
+03: (       unload-airplane p1 plane cdg) [1]
+04: (       unload-airplane p2 plane cdg) [1]
+05: (            load-truck p1 truck cdg) [1]
+06: (            load-truck p2 truck cdg) [1]
+07: (  drive-truck truck cdg south paris) [1]
+08: (        unload-truck p2 truck south) [1]
+09: (drive-truck truck south north paris) [1]
+10: (        unload-truck p1 truck north) [1]
+
+plan total cost: 11,00
 
 
+time spent:       0,09 seconds parsing 
+                  0,03 seconds encoding 
+                  0,01 seconds searching
+                  0,13 seconds total time
+
+memory used:      0,02 MBytes for problem representation
+                  0,01 MBytes for searching
+                  0,03 MBytes total
+
+```
 ***
