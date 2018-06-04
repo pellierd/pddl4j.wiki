@@ -2,19 +2,20 @@
 2. [How to Put the Pieces Together?](#how-to-put-the-pieces-together)
 3. [A Running Example](#a-running-example)
 
-# What is PDDL?
+There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
 
-PDDL (Planning Domain Description Language) is a standard encoding language for “classical” planning tasks.
+* **Requirements:** This problem is a simple STRIPS typed planning problem.
+* **Types:** plane, one truck, two packages, two airports, four depots
+* **Objects:** One plane, one truck, two packages, two airports, four depots
+* **Predicates:** Is t a truck? Is a a plan? Is at t location l?, etc.
+* **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
+* **Goal specification:** The first packages have to be moved in the north and the second in the south
+* **Actions/Operators:** The truck can drive between locations, load or unload, etc.
 
-The components of a PDDL planning task:
-* **Requirements:** The requirements defines the types of planning problem, e.g., STRIPS, temporal, etc.
-* **Types:** The types of the things in the world that interest us.
-* **Objects:** Things in the world that interest us.
-* **Predicates:** Properties of objects that we are interested in; can be true or false.
-* **Initial state:** The state of the world that we start in.
-* **Goal specification:** Things that we want to be true.
-* **Actions/Operators:** Ways of changing the state of the world.
+*** 
+#### TO DO : Create a running planning domain and problem 
 
+Create a file called ```logistics.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
 # How to Put the Pieces Together?
 
 A planning tasks specified in PDDL are separated into two files:
@@ -36,11 +37,7 @@ Domain files look like this:
 ```
 `<domain name>` is a string that identifies the planning domain. 
 
-Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/domain.pddl), [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/domain.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/domain.pddl), [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/domain.pddl), etc.
-
-## Problem Files
-
-Problem files look like this :
+and problem files look like this :
 ```
 (define (problem <problem name>) 
   (:domain <domain name>)
@@ -53,25 +50,8 @@ Problem files look like this :
 `<problem name>` is a string that identifies the planning task, e.g. gripper with 4 balls to move.
 `<domain name> must match the domain name in the corresponding domain file.
 
-Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/p01.pddl), [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/p01.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/p01.pddl), [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/p01.pddl), etc.
-
-# A Running Example
-#### Logistics Domain
-There are one truck and one plane that can move packages between different airports and place in cities. Initially, the truck is located in Paris airport. The plane and two package are located in London airport. Paris has two places : south, north. We want the first package in the north and the second in the south.
-
-* **Requirements:** This problem is a simple STRIPS typed planning problem.
-* **Types:** plane, one truck, two packages, two airports, four depots
-* **Objects:** One plane, one truck, two packages, two airports, four depots
-* **Predicates:** Is t a truck? Is a a plan? Is at t location l?, etc.
-* **Initial state:** The truck is in Paris airport. The plane is London airport, etc.
-* **Goal specification:** The first packages have to be moved in the north and the second in the south
-* **Actions/Operators:** The truck can drive between locations, load or unload, etc.
-
-*** 
-#### TO DO : Create a running planning domain and problem 
-
-Create a file called ```logistics.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
 ***
+
 
 ## Requirements
 
