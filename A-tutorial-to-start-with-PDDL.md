@@ -73,7 +73,7 @@ There are one truck and one plane that can move packages between different airpo
 *** 
 #### TO DO : Create a running planning domain and problem 
 
-Create a file called ```domain.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
+Create a file called ```logistics.pddl``` and file called ```problem.pddl``` in which you will copy the PDDL descriptions of the problem of the running example as you go. You can use the text editor of your choice.
 ***
 
 ## Requirements
