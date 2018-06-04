@@ -324,7 +324,7 @@ The domain file and the problem file of the logistics running example are availa
    ```
    6. Download the binary: 
    ```
-   > wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl
+   > wget http://pddl4j.imag.fr/redepository/wiki/logistics.pddl
    ```
    7. Download the binary: 
    ```
