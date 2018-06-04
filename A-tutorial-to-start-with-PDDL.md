@@ -320,7 +320,7 @@ The domain file and the problem file of the logistics running example are availa
    ```
    5. Download the binary: 
    ```
-   > wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar
+   > wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-VERSION.jar
    ```
    6. Download the binary: 
    ```
@@ -331,6 +331,13 @@ The domain file and the problem file of the logistics running example are availa
    > wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl
    ```
    8. Run the example:
+   ```
+   > java -javaagent:build/libs/pddl4j-VERSION.jar -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o logistics.pddl -f problem.pddl
+   ```
+    * The JVM (Java Virtual Machine) arguments:
+       * ```-javaagent``` allows to get information on the memory usage of the planner 
+       * ```-XMS```and ```-XMX`` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
+  
 
 
 ***
