@@ -301,12 +301,12 @@ The domain file and the problem file of the logistics running example are availa
   - [problem.pddl](http://pddl4j.imag.fr/redepository/wiki/problem.pddl)
  
 2. To test your running example using the binary distribution of PDD4J. 
-  1. Open a terminal  
-  2. Create a directory called PDDL4J: ```mkdir pddl4J```
-  3. Go to the directory: ```cd pddl4k```
-  4. Download the binary: ```wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar```
-  5. Download the binary: ```wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl```
-  6. Download the binary: ```wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl```
+   1. Open a terminal  
+   2. Create a directory called PDDL4J: ```mkdir pddl4J```
+   3. Go to the directory: ```cd pddl4k```
+   4. Download the binary: ```wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar```
+   5. Download the binary: ```wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl```
+   6. Download the binary: ```wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl```
 
 
 ***
