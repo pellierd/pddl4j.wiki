@@ -55,6 +55,6 @@ Problem files look like this :
 
 Examples are available in the redepository: [Logistics](https://github.com/pellierd/pddl4j/tree/master/pddl/logistics/p01.pddl), [Depots](https://github.com/pellierd/pddl4j/tree/master/pddl/depots/p01.pddl), [Gripper](https://github.com/pellierd/pddl4j/tree/master/pddl/gripper/p01.pddl), [Blocksworld](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/p01.pddl), etc.
 
-# What's next ?
+# What is next ?
 
 For those who are newbies in PDDL, start by doing the [Simple Running Example Tutorial](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example). For the others, go directly to the [Real Industrial Use case Tutorial](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
