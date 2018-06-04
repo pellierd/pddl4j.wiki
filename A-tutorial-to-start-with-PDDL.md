@@ -294,7 +294,7 @@ A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j
  4. click on the button _Find solution_
  
 The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
-  - [domain.pddl](http://pddl4j.imag.fr/redepository/wiki/logistics.pddl)
+  - [logistics.pddl](http://pddl4j.imag.fr/redepository/wiki/logistics.pddl)
   - [problem.pddl](http://pddl4j.imag.fr/redepository/wiki/problem.pddl)
  
 
