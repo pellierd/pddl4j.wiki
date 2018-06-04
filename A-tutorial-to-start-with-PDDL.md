@@ -56,5 +56,5 @@ Examples are available in the redepository: [Logistics](https://github.com/pelli
 
 # What's next ?
 
-For those who are newbies in PDDL, start by running a simple example by following this 
+For those who are newbies in PDDL, start by doing the [Simple Running Example Tutorial](https://github.com/pellierd/pddl4j/tree/master/pddl/blocksworld/p01.pddl), 
 For the others, go directly to the real industrial 
