@@ -306,27 +306,33 @@ The domain file and the problem file of the logistics running example are availa
 #### TO DO: Run the example using the binary distribution of PDD4J. 
 
    1. Open a terminal  
-   2. Create a directory called PDDL4J
+   2. Check that java 8 is installed:
    ```
-   mkdir pddl4J
+   > java -version
    ```
-   3. Go to the directory: 
+   If java 8 is not installed follow this [link](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). 
+
+   3. Create a directory called PDDL4J
    ```
-   cd pddl4j
+   > mkdir pddl4J
    ```
-   4. Download the binary: 
+   4. Go to the directory: 
    ```
-   wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar
+   > cd pddl4j
    ```
    5. Download the binary: 
    ```
-   wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl
+   > wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-last.jar
    ```
    6. Download the binary: 
    ```
-   wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl
+   > wget http://pddl4j.imag.fr/redepository/wiki/domain.pddl
    ```
-   7. Run the example:
+   7. Download the binary: 
+   ```
+   > wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl
+   ```
+   8. Run the example:
 
 
 ***
