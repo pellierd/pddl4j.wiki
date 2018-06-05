@@ -317,7 +317,7 @@ They can have cost.
 
 They can have duration and time constrainst, etc.
 
-A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j.imag.fr/redepository/wiki/BNF-PDDL-3.1.pdf)
+A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j.imag.fr/repository/wiki/BNF-PDDL-3.1.pdf)
 
 ***
 
@@ -330,12 +330,12 @@ A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j
  
 The result will be displayed as followed:
 
-![PDDL4J Web App](http://pddl4j.imag.fr/redepository/wiki/img/pddl4j-web.png)
+![PDDL4J Web App](http://pddl4j.imag.fr/repository/wiki/img/pddl4j-web.png)
 
 
 **NOTE:** The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
-  - [logistics.pddl](http://pddl4j.imag.fr/redepository/wiki/logistics.pddl)
-  - [problem.pddl](http://pddl4j.imag.fr/redepository/wiki/problem.pddl)
+  - [logistics.pddl](http://pddl4j.imag.fr/repository/wiki/logistics.pddl)
+  - [problem.pddl](http://pddl4j.imag.fr/repository/wiki/problem.pddl)
  
 
 ***
@@ -360,15 +360,15 @@ The result will be displayed as followed:
    ```
    5. Download the binary: 
    ```
-   > wget http://pddl4j.imag.fr/redepository/pddl4j/binary/pddl4j-VERSION.jar
+   > wget http://pddl4j.imag.fr/repository/pddl4j/binary/pddl4j-VERSION.jar
    ```
    6. Download the binary: 
    ```
-   > wget http://pddl4j.imag.fr/redepository/wiki/logistics.pddl
+   > wget http://pddl4j.imag.fr/repository/wiki/logistics.pddl
    ```
    7. Download the binary: 
    ```
-   > wget http://pddl4j.imag.fr/redepository/wiki/problem.pddl
+   > wget http://pddl4j.imag.fr/repository/wiki/problem.pddl
    ```
    8. Run the example:
    ```
