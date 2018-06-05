@@ -3,6 +3,6 @@
 * [A tutorial to start with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
   * [A simple running example](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example)
   * [A real industrial use case](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
-* [A tutorial to develop your own planner](https://github.com/pellierd/pddl4j/wiki/)
+* [A tutorial to develop your own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-developp-your-own-planner)
 * [Application & Service](https://github.com/pellierd/pddl4j/wiki/Application-&-Service)
 * [FAQ](https://github.com/pellierd/pddl4j/wiki/)
