@@ -12,7 +12,7 @@ First, open a terminal and create our development directory
 > mkdir MyPlanner
 ```
 
-Then, create sub-directory of your project
+Then, create the sub-directories of your project
  
 ```
 > cd MyPlanner 
