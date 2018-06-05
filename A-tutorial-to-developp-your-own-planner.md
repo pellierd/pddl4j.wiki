@@ -1,3 +1,5 @@
+The objective of this tutorial is to design a simple planner based on A* search. 
+
 # Pre-requisite Installations
 
 For this tutorial you need:
@@ -26,6 +28,5 @@ Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 > wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-3.6.0.jar \\
        -O lib/pddl4j-3.6.0.jar
 ```
-
 
 
