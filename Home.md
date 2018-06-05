@@ -11,7 +11,7 @@ In order to solve planning problem, PDDL4J takes three inputs:
 * Goal description
 * The list of all available actions
 
-With these inputs it is possible to extract a solution, i.e., an operational actions plan to reach the goal from the initial state. PDDL4J is based on the PDDL language (Planning Domain Description language). A complete description of the PDDL syntax is available [here](https://helios.hud.ac.uk/scommv/IPC-14/repository/kovacs-pddl-3.1-2011.pdf). 
+With these inputs it is possible to extract a solution, i.e., an operational actions plan to reach the goal from the initial state. PDDL4J is based on the PDDL language (Planning Domain Description language). A complete description of the PDDL syntax is available [here](http://pddl4j.imag.fr/repository/wiki/BNF-PDDL-3.1.pdf). 
 
 ## What Is PDDL4J For ?
 
@@ -28,5 +28,4 @@ PDDL4J can solve all problem where the solution can be resume as an actions sequ
 ## Web site
 
 [Here](http://pddl4j.imag.fr) you can find the PDDL4J project landing page.
-
 
