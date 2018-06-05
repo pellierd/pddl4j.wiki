@@ -378,7 +378,7 @@ The result will be displayed as followed:
 
   * The JVM (Java Virtual Machine) arguments:
        * ```-javaagent``` allows to get information on the memory usage of the planner 
-       * ```-XMS``` and  ```-XMX`` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
+       * ```-XMS``` and  ```-XMX``` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
 
 The result will be printed as followed:   
   ```
