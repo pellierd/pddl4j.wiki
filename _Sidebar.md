@@ -1,4 +1,5 @@
 * [Home](https://github.com/pellierd/pddl4j/wiki/)
+* [Building PDDL4J](https://github.com/pellierd/pddl4j/wiki/Building-PDDL4J)
 * [Getting Started](https://github.com/pellierd/pddl4j/wiki/Getting-Started)
 * [A tutorial to start with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
   * [A simple running example](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example)
