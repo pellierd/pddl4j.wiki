@@ -3,22 +3,22 @@ The objective of this tutorial is to design a simple planner based on A* search.
 # Pre-requisite Installations
 
 For this tutorial you need:
-  * a [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
-  * a text editor such as [Sublime](https://www.sublimetext.com) or [Atom](https://atom.io) or IDE such as [Eclipse](https://www.eclipse.org), [NetBean](https://netbeans.org) or [IntelliJ](https://www.jetbrains.com/idea/)
+  * a [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+  * a text editor such as [Sublime](https://www.sublimetext.com) or [Atom](https://atom.io) or IDE such as [Eclipse](https://www.eclipse.org), [NetBean](https://netbeans.org) or [IntelliJ](https://www.jetbrains.com/idea/).
 
 # Create a simple Java project
 
-First, open a terminal and create our development directory 
+First, open a terminal and create our development directory ASP (A* Planner)
 
 ```
-> mkdir MyPlanner
+> mkdir ASP
 ```
 
 Then, create the sub-directories of your project
  
 ```
-> cd MyPlanner 
-> mkdir src
+> cd ASP 
+> mkdir -p src/fr/uga/pddl4j/tutorial/asp
 > mkdir classes 
 > mkdir lib
 ```
