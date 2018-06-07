@@ -31,3 +31,4 @@ Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
        -O lib/pddl4j-3.6.0.jar
 ```
 
+You are now ready to write your own A* planner.
