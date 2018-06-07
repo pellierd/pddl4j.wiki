@@ -84,15 +84,6 @@ public final class ASP extends AbstractStateSpacePlanner {
     * -f <i>str</i>   fact file name
     * -w <i>num</i>   the weight used in the a star search (preset: 1)
     * -t <i>num</i>   specifies the maximum CPU-time in seconds (preset: 300)
-    * -i <i>num</i>   run-time information level (preset: 1)
-    *      0      nothing
-    *      1      info on action number, search and search
-    *      2      1 + info on problem constants, types and predicates
-    *      3      1 + 2 + loaded operators, initial and goal state
-    *      4      1 + predicates and their inertia status
-    *      5      1 + 4 + goal state and operators with unary inertia encoded
-    *      6      1 + actions, initial and goal state after expansion of variables
-    *      7      1 + final domain representation
     * -h          print this message
     *
     * </pre>
