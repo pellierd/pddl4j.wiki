@@ -119,35 +119,20 @@ private static Properties parseCommandLine(String[] args) {
   // Parse the command line and update the default argument value 
   for (int i = 0; i < args.length; i += 2) {
     if ("-o".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
-      if (!new File(args[i + 1]).exists()) {
-        Planner.getLogger().trace("domain file does not exist: " + args[i + 1] + "\n");
-	return null;
-      }
+      if (!new File(args[i + 1]).exists()) return null;
       arguments.put(Planner.DOMAIN, new File(args[i + 1]));
     } else if ("-f".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
-      if (!new File(args[i + 1]).exists()) {
-	 Planner.getLogger().trace("problem file does not exist: " + args[i + 1] + "\n");
-	 return null;
-      }
+      if (!new File(args[i + 1]).exists()) return null;
       arguments.put(Planner.PROBLEM, new File(args[i + 1]));
     } else if ("-t".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
       final int timeout = Integer.parseInt(args[i + 1]) * 1000;
-      if (timeout < 0) {
-	Planner.getLogger().trace("timeout must be > 0 seconds \n");
-	return null;
-      }
+      if (timeout < 0) return null;
       arguments.put(Planner.TIMEOUT, timeout);
     } else if ("-w".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
       final double weight = Double.parseDouble(args[i + 1]);
-      if (weight < 0) {
-        Planner.getLogger().trace("heuristic weight must be >= 0.0 \n");
-	return null;
-      }
+      if (weight < 0) return null;
       arguments.put(StateSpacePlanner.WEIGHT, weight);
-    } else if ("-h".equalsIgnoreCase(args[i])) {
-      return null;
     } else {
-      Planner.getLogger().trace("\nUnknown argument\n");
       return null;
     }
   }
