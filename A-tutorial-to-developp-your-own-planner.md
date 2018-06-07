@@ -68,8 +68,9 @@ public final class ASP extends AbstractStateSpacePlanner {
        // TO DO
     }
 
-/**
-     * The main method of the <code>ASP</code> example. The command line syntax is as follow:
+   /**
+     * The main method of the <code>ASP</code> example. The command line syntax is as 
+     * follow:
      * <p>
      * <pre>
      * usage of ASP:
