@@ -144,13 +144,6 @@ private static Properties parseCommandLine(String[] args) {
 	return null;
       }
       arguments.put(StateSpacePlanner.WEIGHT, weight);
-    } else if ("-i".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
-      final int tracelevel = Integer.parseInt(args[i + 1]);
-      if (tracelevel < 0) {
-	Planner.getLogger().trace("trace level must be in [0;7] \n");
-	return null;
-      }
-      arguments.put(Planner.TRACE_LEVEL, tracelevel);
     } else if ("-h".equalsIgnoreCase(args[i])) {
       return null;
     } else {
