@@ -105,7 +105,7 @@ Before writing the search algorithm let's first look at how to get the arguments
 
 ## Get the planner arguments from the command line
 
-Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. 
+Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. The syntax of both file is For those who are not familiar with PDDL, first have a look to the [tutorial Getting started to PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
 
 ```java
 /**
