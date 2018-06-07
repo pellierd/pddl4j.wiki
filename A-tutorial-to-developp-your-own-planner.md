@@ -52,52 +52,52 @@ import fr.uga.pddl4j.util.Plan;
  */
 public final class ASP extends AbstractStateSpacePlanner {
 	
-    /**
-     * Creates a new HSP planner with the default parameters.
-     */
-    public ASP() {
-        super();
-    }
+  /**
+   * Creates a new HSP planner with the default parameters.
+   */
+  public ASP() {
+     super();
+  }
 
-    /**
-     * Solves the planning problem and returns the first solution search found.
-     *
-     * @param problem the problem to be solved.
-     * @return a solution search or null if it does not exist.
-     */
-    @Override
-    public Plan search(final CodedProblem problem) {
-       // TO DO
-       return null;
-    }
+  /**
+   * Solves the planning problem and returns the first solution search found.
+   *
+   * @param problem the problem to be solved.
+   * @return a solution search or null if it does not exist.
+   */
+  @Override
+  public Plan search(final CodedProblem problem) {
+    // TO DO
+    return null;
+  }
 
-   /**
-    * The main method of the <code>ASP</code> example. The command line syntax is as 
-    * follow:
-    * <p>
-    * <pre>
-    * usage of ASP:
-    *
-    * OPTIONS   DESCRIPTIONS
-    *
-    * -o <i>str</i>   operator file name
-    * -f <i>str</i>   fact file name
-    * -w <i>num</i>   the weight used in the a star search (preset: 1)
-    * -t <i>num</i>   specifies the maximum CPU-time in seconds (preset: 300)
-    * -h              print this message
-    *
-    * </pre>
-    * </p>
-    *
-    * @param args the arguments of the command line.
-    */
-    public static void main(String[] args) {
-        // TO DO
-    }
+ /**
+  * The main method of the <code>ASP</code> example. The command line syntax is as 
+  * follow:
+  * <p>
+  * <pre>
+  * usage of ASP:
+  *
+  * OPTIONS   DESCRIPTIONS
+  *
+  * -o <i>str</i>   operator file name
+  * -f <i>str</i>   fact file name
+  * -w <i>num</i>   the weight used in the a star search (preset: 1)
+  * -t <i>num</i>   specifies the maximum CPU-time in seconds (preset: 300)
+  * -h              print this message
+  *
+  * </pre>
+  * </p>
+  *
+  * @param args the arguments of the command line.
+  */
+  public static void main(String[] args) {
+    // TO DO
+  }
 }
 ```
 
-The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html) that contains the basic methods of any planners based on state space search. The only method left to implement is the method ```search()```. This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
+The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html) that contains the basic methods of any planners based on state space search. The only method left to implement is the method ```search()```. This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
 
 Before writing the search algorithm let's first look at how to get the arguments from the command line. 
 
