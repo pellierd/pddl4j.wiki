@@ -120,13 +120,13 @@ private static Properties parseCommandLine(String[] args) {
   for (int i = 0; i < args.length; i += 2) {
     if ("-o".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
       if (!new File(args[i + 1]).exists()) {
-        Planner.getLogger().trace("operators file does not exist: " + args[i + 1] + "\n");
+        Planner.getLogger().trace("domain file does not exist: " + args[i + 1] + "\n");
 	return null;
       }
       arguments.put(Planner.DOMAIN, new File(args[i + 1]));
     } else if ("-f".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
       if (!new File(args[i + 1]).exists()) {
-	 Planner.getLogger().trace("facts file does not exist: " + args[i + 1] + "\n");
+	 Planner.getLogger().trace("problem file does not exist: " + args[i + 1] + "\n");
 	 return null;
       }
       arguments.put(Planner.PROBLEM, new File(args[i + 1]));
