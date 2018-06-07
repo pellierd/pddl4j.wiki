@@ -147,7 +147,7 @@ private static Properties parseCommandLine(String[] args) {
     } else if ("-h".equalsIgnoreCase(args[i])) {
       return null;
     } else {
-      Planner.getLogger().trace("\nUnknown argument for \"" + args[i] + "\" or missing value\n");
+      Planner.getLogger().trace("\nUnknown argument\n");
       return null;
     }
   }
