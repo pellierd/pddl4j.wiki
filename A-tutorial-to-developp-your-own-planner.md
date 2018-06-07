@@ -101,5 +101,6 @@ public final class ASP extends AbstractStateSpacePlanner {
         // TO DO
     }
 }
-
 ```
+
+The class ASP extends [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html)
