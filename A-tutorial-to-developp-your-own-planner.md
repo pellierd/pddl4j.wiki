@@ -97,8 +97,10 @@ public final class ASP extends AbstractStateSpacePlanner {
 }
 ```
 
-The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html) that contains the basic methods of any planners based on state space search. The only method left to implement is the method ```search()```. This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
+The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html) that contains the basic methods of any planners based on state space search. Two methods must be implemented:
+  * the method ```search()``` The only method left to implement from it its abstract parent is . This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
 
+Our class ASP 
 Before writing the search algorithm let's first look at how to get the arguments from the command line. 
 
 
