@@ -136,6 +136,7 @@ private static Properties parseCommandLine(String[] args) {
       return null;
     }
   }
+  // Return null if the domain or the problem was not specified 
   return (arguments.get(Planner.DOMAIN) == null 
       || arguments.get(Planner.PROBLEM) == null) ? null : arguments;
 }
