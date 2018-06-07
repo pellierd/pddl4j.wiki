@@ -112,3 +112,66 @@ Before writing the search algorithm let's first look at how to get the arguments
 
 
 # Get the planner arguments from the command line
+
+```
+ /**
+     * Parse the command line and return the planner's arguments.
+     * 
+     * @param args the command line.
+     * @return the planner arguments or null if an invalid argument is encountered.
+     */
+    private static Properties parseCommandLine(String[] args) {
+    	final Properties arguments = AbstractStateSpacePlanner.getDefaultArguments();
+    	
+    	for (int i = 0; i < args.length; i += 2) {
+	    if ("-o".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
+		if (!new File(args[i + 1]).exists()) {
+			Planner.getLogger().trace("operators file does not exist: " + args[i + 1] + "\n");
+			return null;
+		}
+		arguments.put(Planner.DOMAIN, new File(args[i + 1]));
+	    } else if ("-f".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
+				if (!new File(args[i + 1]).exists()) {
+					Planner.getLogger().trace("facts file does not exist: " + args[i + 1] + "\n");
+					return null;
+				}
+				arguments.put(Planner.PROBLEM, new File(args[i + 1]));
+			} else if ("-t".equalsIgnoreCase(args[i])
+					&& ((i + 1) < args.length)) {
+				final int timeout = Integer.parseInt(args[i + 1]) * 1000;
+				if (timeout < 0) {
+					Planner.getLogger().trace("timeout must be > 0 seconds \n");
+					return null;
+				}
+				arguments.put(Planner.TIMEOUT, timeout);
+			} else if ("-w".equalsIgnoreCase(args[i]) && ((i + 1) < args.length)) {
+				final double weight = Double.parseDouble(args[i + 1]);
+				if (weight < 0) {
+					Planner.getLogger().trace("heuristic weight must be >= 0.0 \n");
+					return null;
+				}
+				arguments.put(StateSpacePlanner.WEIGHT, weight);
+			} else if ("-i".equalsIgnoreCase(args[i])
+					&& ((i + 1) < args.length)) {
+				final int tracelevel = Integer.parseInt(args[i + 1]);
+				if (tracelevel < 0) {
+					Planner.getLogger().trace("trace level must be in [0;7] \n");
+					return null;
+				}
+				arguments.put(Planner.TRACE_LEVEL, tracelevel);
+			} else if ("-h".equalsIgnoreCase(args[i])) {
+				return null;
+			} else {
+				Planner.getLogger().trace("\nUnknown argument for \"" + args[i] + "\" or missing value\n");
+				return null;
+
+			}
+		}
+    	
+		if (arguments.get(Planner.DOMAIN) == null || arguments.get(Planner.PROBLEM) == null) {
+			Planner.getLogger().trace("\nMissing domain or problem\n");
+			return null;
+		}
+		return arguments;
+    }
+}
