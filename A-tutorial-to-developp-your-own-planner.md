@@ -32,3 +32,73 @@ Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 ```
 
 You are now ready to write your own A* planner.
+
+# Creates the main class of our planner
+
+Create and edit a file called ASP.java in the directory ```src/fr/uga/pddl4j/tutorial/asp```. The skeleton of this class is given bellow:
+
+```java
+package fr.uga.pddl4j.tutorial.asp;
+
+import fr.uga.pddl4j.planners.statespace.AbstractStateSpacePlanner;
+
+/**
+ * This class implements a simple forward planner based on A* algorithm.
+ *
+ * @author D. Pellier
+ * @version 1.0 - 06.06.2018
+ */
+public final class ASP extends AbstractStateSpacePlanner {
+	
+    /**
+     * Creates a new HSP planner with the default parameters.
+     */
+    public ASP() {
+        super();
+    }
+
+    /**
+     * Solves the planning problem and returns the first solution search found.
+     *
+     * @param problem the problem to be solved.
+     * @return a solution search or null if it does not exist.
+     */
+    @Override
+    public Plan search(final CodedProblem problem) {
+       // TO DO
+    }
+
+/**
+     * The main method of the <code>ASP</code> example. The command line syntax is as follow:
+     * <p>
+     * <pre>
+     * usage of ASP:
+     *
+     * OPTIONS   DESCRIPTIONS
+     *
+     * -o <i>str</i>   operator file name
+     * -f <i>str</i>   fact file name
+     * -w <i>num</i>   the weight used in the a star search (preset: 1)
+     * -t <i>num</i>   specifies the maximum CPU-time in seconds (preset: 300)
+     * -i <i>num</i>   run-time information level (preset: 1)
+     *      0      nothing
+     *      1      info on action number, search and search
+     *      2      1 + info on problem constants, types and predicates
+     *      3      1 + 2 + loaded operators, initial and goal state
+     *      4      1 + predicates and their inertia status
+     *      5      1 + 4 + goal state and operators with unary inertia encoded
+     *      6      1 + actions, initial and goal state after expansion of variables
+     *      7      1 + final domain representation
+     * -h          print this message
+     *
+     * </pre>
+     * </p>
+     *
+     * @param args the arguments of the command line.
+     */
+    public static void main(String[] args) {
+        // TO DO
+    }
+}
+
+```
