@@ -136,10 +136,6 @@ private static Properties parseCommandLine(String[] args) {
       return null;
     }
   }
-  if (arguments.get(Planner.DOMAIN) == null 
-      || arguments.get(Planner.PROBLEM) == null) {
-    Planner.getLogger().trace("\nMissing domain or problem\n");
-    return null;
-  }
-  return arguments;
+  return (arguments.get(Planner.DOMAIN) == null 
+      || arguments.get(Planner.PROBLEM) == null) ? null : arguments;
 }
