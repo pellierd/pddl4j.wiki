@@ -84,7 +84,7 @@ public final class ASP extends AbstractStateSpacePlanner {
     * -f <i>str</i>   fact file name
     * -w <i>num</i>   the weight used in the a star search (preset: 1)
     * -t <i>num</i>   specifies the maximum CPU-time in seconds (preset: 300)
-    * -h          print this message
+    * -h              print this message
     *
     * </pre>
     * </p>
