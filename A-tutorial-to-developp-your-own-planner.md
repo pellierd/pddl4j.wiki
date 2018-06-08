@@ -208,9 +208,11 @@ All preprocessing tasks that must be performed to find a solution plan are acces
 final ProblemFactory factory = ProblemFactory.getInstance();
 ```
 
-This class allow you to :
+This class allows you to :
   1. Parse the PDDL domain ans the problem files to check the syntax
   2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
+
+### Step 4.1 Parse the PDDL domain and the problem files
 
 To check that everything works well compile and run your planner. 
 
