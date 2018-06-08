@@ -98,14 +98,21 @@ public final class ASP extends AbstractStateSpacePlanner {
 ```
 
 The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html) that contains the basic methods of any planners based on state space search. Two methods must be implemented:
-  1. The method ```search()``` that is an abstract method the class  [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html). This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
-  2. The method ```main()``` that is the main method of the planner. The method takes as parameter a array of strings that contains the command line arguments. 
+  1. The method ```search()``` is an abstract method the class  [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html). This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
+  2. The method ```main()``` is the main method of the planner. The method takes as parameter a array of strings that contains the command line arguments. 
 
 Before writing the search algorithm let's first look at how to get the arguments from the command line. 
 
 ## Get the planner arguments from the command line
 
-Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. The syntax of both file is For those who are not familiar with PDDL, first have a look to the tutorial [Getting started to PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
+Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. Both files domain and problem relie on PDDL (Planning Domain Description Language). For those who are not familiar with PDDL, first have a look to the tutorial [Getting started to PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL). The domain file is specified with the option ```-o``` and the problem with the option ```-f```. 
+
+Three optional inputs are also available:
+  1. ```-w``` to specify the weight of the heuristic used in the search procedure (preset to 1.0).
+  2. ```-t``` to specify the maximum  CPU-time in seconds (preset at 300s) allocated to the search.
+  3. ```-h``` to display the planner usage. 
+
+The code below parses the command line and return the planner's arguments in object Properties.
 
 ```java
 /**
