@@ -288,3 +288,11 @@ Most planners instantiate and encode planning problem in a compact representatio
 
 The encoding process consists in encoding instantiated operator or more simply actions in a compact bit set representation to speedup the search and be less greedy in memory.
 
+> **Note.** To get technical details about the implementation of both process, refer to:
+  * D. Pellier and H. Fiorino. [PDDL4J: a planning domain description library for java](https://www.tandfonline.com/doi/abs/10.1080/0952813X.2017.1409278?journalCode=teta). Journal
+Journal of Experimental & Theoretical Artificial Intelligence Volume 30, issue 1, pages 143-176, 2018
+
+
+```java
+final CodedProblem pb = factory.encode();
+```  
