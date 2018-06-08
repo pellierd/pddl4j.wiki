@@ -188,8 +188,6 @@ Now, you just have to call the methods in the main method of your class ASP. If 
 All the arguments of your planner are correctly parsed and stored in a Properties object. Thus, we can create an instance of the planner with the parsed arguments. To do it add the following code in method ```main()``` of the class ASP:
 
 ```java
-
-```
 final ASP planner = new ASP();
 planner.setTimeOut((int) arguments.get(Planner.TIMEOUT));
 planner.setWeight((double) arguments.get(StateSpacePlanner.WEIGHT));
@@ -199,5 +197,7 @@ planner.setHeuristicType(Heuristic.Type.FAST_FORWARD);
 The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). 
 
 To check that everything works well compile and run your planner. 
+
 ```
 > java -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
+```
