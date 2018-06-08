@@ -67,7 +67,7 @@ public final class ASP extends AbstractStateSpacePlanner {
    */
   @Override
   public Plan search(final CodedProblem problem) {
-    // TO DO
+    // To be completed
     return null;
   }
 
@@ -92,7 +92,7 @@ public final class ASP extends AbstractStateSpacePlanner {
   * @param args the arguments of the command line.
   */
   public static void main(String[] args) {
-    // TO DO
+    // To be completed
   }
 }
 ```
