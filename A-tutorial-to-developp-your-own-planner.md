@@ -249,17 +249,19 @@ The parser also detects different errors:
 
 You are certainly experts in PDDL, but not necessarily all users of your planner. Therefore, it can be interesting to display the errors and the warnings detected by the parser. To do this you have to use the class [ErrorManager](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). An instance of this class is returned by the method ```parse()```given above.
 
-The code to add to you ```main()``` is as follow:
+Simply add the following code to your ```main()``` method:
 
 ```java
 if (!errorManager.isEmpty()) {
   errorManager.printAll();
   System.exit(0);
 } else {
-  Planner.getLogger().trace("\nparsing domain file \"" + domain.getName() + "\" done successfully");
-  Planner.getLogger().trace("\nparsing problem file \"" + problem.getName() + "\" done successfully\n");
+  Planner.getLogger().trace("\nparsing domain file done successfully");
+  Planner.getLogger().trace("\nparsing problem file done successfully\n");
 }
 ```
+
+If the error manager reports errors then print them all and exit, otherwise display that parsing went well.
 
 To check that everything works well compile and run your planner. 
 
