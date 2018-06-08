@@ -352,7 +352,7 @@ The result will be displayed as followed:
 
    3. Create a directory called PDDL4J
    ```
-   > mkdir pddl4J
+   > mkdir pddl4j
    ```
    4. Go to the directory: 
    ```
