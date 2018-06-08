@@ -115,20 +115,20 @@ Three optional inputs are also available:
 The code of the method ```printUsage()```below prints the options of the planner.
 
 ```java
-  /**
-   * Print the usage of the ASP planner.
-   */
-  private static void printUsage() {
-    final StringBuilder strb = new StringBuilder();
-    strb.append("\nusage of PDDL4J:\n")
-      .append("OPTIONS   DESCRIPTIONS\n")
-      .append("-o <str>    operator file name\n")
-      .append("-f <str>    fact file name\n")
-      .append("-w <num>    the weight used in the a star seach (preset: 1)\n")
-      .append("-t <num>    specifies the maximum CPU-time in seconds (preset: 300)\n")
-      .append("-h          print this message\n\n");
-    Planner.getLogger().trace(strb.toString());
-  }
+/**
+ * Print the usage of the ASP planner.
+ */
+private static void printUsage() {
+  final StringBuilder strb = new StringBuilder();
+  strb.append("\nusage of PDDL4J:\n")
+    .append("OPTIONS   DESCRIPTIONS\n")
+    .append("-o <str>    operator file name\n")
+    .append("-f <str>    fact file name\n")
+    .append("-w <num>    the weight used in the a star seach (preset: 1.0)\n")
+    .append("-t <num>    specifies the maximum CPU-time in seconds (preset: 300)\n")
+    .append("-h          print this message\n\n");
+  Planner.getLogger().trace(strb.toString());
+}
 ```
 
 The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
