@@ -314,5 +314,4 @@ if (!pb.isSolvable()) {
   System.exit(0);
 }
 ```
-
-
+The method ```isSovable()``` does a time-polynomial test asserting whether a solution is possible after the encoding step.
