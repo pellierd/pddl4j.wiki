@@ -298,3 +298,4 @@ Both processes are implemented in PDDL4J. To get a compact and instantiate repre
 final CodedProblem pb = factory.encode();
 ```  
 
+The class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html)contains all the information related to the problem to solve. 
