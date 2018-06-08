@@ -305,3 +305,13 @@ Planner.getLogger().trace("\nencoding problem done successfully ("
         		    + pb.getOperators().size() + " ops, "
         		    + pb.getRelevantFacts().size() + " facts)\n");
 ```
+We're almost there. We will now be able to focus on the ```search()``` procedure.  But before we have to check that the planning problem instantiated and simplified is alway solvable. This can be tested by adding the following instruction:
+
+```java
+if (!pb.isSolvable()) {
+  Planner.getLogger().trace(String.format("goal can be simplified to FALSE. no search will solve it%n%n"));
+  System.exit(0);
+}
+```
+
+
