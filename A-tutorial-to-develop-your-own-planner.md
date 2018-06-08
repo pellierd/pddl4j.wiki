@@ -315,3 +315,5 @@ if (!pb.isSolvable()) {
 }
 ```
 The method ```isSovable()``` does a time-polynomial test asserting whether a solution is possible after the encoding step.
+
+## Searching for a solution plan
