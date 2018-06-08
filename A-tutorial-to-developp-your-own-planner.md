@@ -229,7 +229,9 @@ try {
 }
 ```
 
-Both files (domain and problem) are passed in parameters of the ```parse()```. Wanring, this method can throw an IOException produced by failed or interrupted I/O operations. 
+Both files (domain and problem) are passed in parameters of the ```parse()```. 
+
+> **Wanring.** This method can throw an IOException produced by failed or interrupted I/O operations. 
 
 The PDDL parser in PDDL4J implements PDDL 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files.
 
@@ -245,8 +247,7 @@ The parser also detects different errors:
   * an inconsistent type hierarchy, 
   * a quantified parameter without type etc.
 
-
-
+To print the warning and the error, you have to use the class [ErrorManager](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). An instance of this class is returned by the method ```parse()```given above.
 
 
 To check that everything works well compile and run your planner. 
