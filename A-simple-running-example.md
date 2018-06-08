@@ -409,7 +409,7 @@ time spent:     0,09 seconds parsing
                   0,01 seconds searching
                   0,13 seconds total time
 
-memory used:      0,02 MBytes for problem representation
+memory used:    0,02 MBytes for problem representation
                   0,01 MBytes for searching
                   0,03 MBytes total
 
