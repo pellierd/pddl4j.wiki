@@ -112,6 +112,25 @@ Three optional inputs are also available:
   2. ```-t``` to specify the maximum  CPU-time in seconds (preset to 300s) allocated to the search.
   3. ```-h``` to display the planner usage. 
 
+The code of the method ```printUsage()```below prints the options of the planner.
+
+```java
+  /**
+   * Print the usage of the ASP planner.
+   */
+  private static void printUsage() {
+    final StringBuilder strb = new StringBuilder();
+    strb.append("\nusage of PDDL4J:\n")
+      .append("OPTIONS   DESCRIPTIONS\n")
+      .append("-o <str>    operator file name\n")
+      .append("-f <str>    fact file name\n")
+      .append("-w <num>    the weight used in the a star seach (preset: 1)\n")
+      .append("-t <num>    specifies the maximum CPU-time in seconds (preset: 300)\n")
+      .append("-h          print this message\n\n");
+    Planner.getLogger().trace(strb.toString());
+  }
+```
+
 The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
 
 ```java
@@ -161,4 +180,3 @@ Now, you just have to call the method in the main method of your class ASP.
     System.exit(0);
   }
 ```
-
