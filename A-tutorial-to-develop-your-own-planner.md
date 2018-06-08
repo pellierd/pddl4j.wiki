@@ -316,4 +316,8 @@ if (!pb.isSolvable()) {
 ```
 The method ```isSovable()``` does a time-polynomial test asserting whether a solution is possible after the encoding step.
 
+> **TO DO** 
+>  * To test the whole preprocessing of your planner compile and re-run your planner on the logistics domain. 
+>  *  
+
 ## Step 6. Searching for a solution plan
