@@ -279,3 +279,5 @@ Finally, run your planner:
 ```
 
 > **TO DO.** To take the parser in hand, you can voluntarily add errors in the domain and/or the problem description to seen the errors reported. 
+
+### Step 5.2 Instantiate and encode the planning problem
