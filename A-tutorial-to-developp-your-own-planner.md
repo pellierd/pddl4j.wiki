@@ -284,7 +284,8 @@ Finally, run your planner:
 
 Most planners instantiate and encode planning problem in a compact representation before searching of a solution plan. The instantiation process consists in transforming the operators of the planning domain into ground actions. Given an operator, for example [drive-truck](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example#drive-truck-operator) of the logistics domain, the instantiation consists in replacing all the typed parameters (quantified or not) of this operator by all the corresponding typed constants declared in the planning problem. This process relies on some possible simplifications reducing the number of generated actions and consequently the planner's search space.
 
-> **Note.** Some planners use the instantiation in order to encode planning problems into different formalisms such as SAT^[aa] or CPS. Other planners use the instantiation to efficiently compute heuristics.
+> **Note.** Some planners use the instantiation in order to encode planning problems into different formalisms such as SAT[^first] or CPS. Other planners use the instantiation to efficiently compute heuristics.
 
 The encoding process consists in encoding instantiated operator or more simply actions in a compact bit set representation to speedup the search and be less greedy in memory.
 
+[^first]: aaaa a a a 
