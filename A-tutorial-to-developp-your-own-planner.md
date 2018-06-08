@@ -212,7 +212,22 @@ This class allows you to :
   1. Parse the PDDL domain ans the problem files to check the syntax
   2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
 
-### Step 4.1 Parse the PDDL domain and the problem files
+### Step 4.1. Parse the PDDL domain and the problem files
+
+```java
+File domain = (File) arguments.get(Planner.DOMAIN);
+File problem = (File) arguments.get(Planner.PROBLEM);
+ErrorManager errorManager = null;
+try {
+  errorManager = factory.parse(domain, problem);
+} catch (IOException e) {
+  Planner.getLogger().trace("\nunexpected error when parsing the PDDL planning problem description.");
+  System.exit(0);
+}
+```
+		
+
+
 
 To check that everything works well compile and run your planner. 
 
