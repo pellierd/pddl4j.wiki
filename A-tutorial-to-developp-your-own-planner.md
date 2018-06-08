@@ -8,7 +8,7 @@ For this tutorial you need:
 
 In the following, we will give the commands line so that the tutorial can be done independently of IDE.
 
-## Create a simple Java project
+## Step 1. Create a simple Java project with PDDL4J
 
 First, open a terminal and create our development directory ASP (A* Planner)
 
@@ -33,7 +33,7 @@ Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 
 You are now ready to write your own A* planner.
 
-## Step 1. Create the main class of our planner
+## Step 2. Create the main class of our planner
 
 Create and edit a file called ASP.java in the directory ```src/fr/uga/pddl4j/tutorial/asp```. The skeleton of this class is given bellow:
 
@@ -103,7 +103,7 @@ The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl
 
 Before writing the search algorithm let's first look at how to get the arguments from the command line. 
 
-## Step 2. Get the planner arguments from the command line
+## Step 3. Get the planner arguments from the command line
 
 Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. Both files domain and problem relie on PDDL (Planning Domain Description Language). For those who are not familiar with PDDL, first have a look to the tutorial [Getting started with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL). The domain file is specified with the option ```-o``` and the problem with the option ```-f```. 
 
@@ -183,7 +183,7 @@ Now, you just have to call the methods in the main method of your class ASP. If 
   }
 ```
 
-## Step 3. Create an instance of your planner
+## Step 4. Create an instance of your planner
  
 All the arguments of your planner are correctly parsed and stored in a Properties object. Thus, we can create an instance of the planner with the parsed arguments. To do it add the following code in method ```main()``` of the class ASP:
 
@@ -200,7 +200,7 @@ The java instructions create a new instance of ASP and set the planner parameter
 
 > **Note.** To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). This interface defines the methods accessible from all heuristics developed in PDDL4J. 
 
-## Step 4. Parse and encode the PDDL domain and problem files
+## Step 5. Parse and encode the PDDL domain and problem files
 
 All preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. A instance of this class can be obtained with the following java instruction:
 
@@ -212,7 +212,7 @@ This class allows you to :
   1. Parse the PDDL domain ans the problem files to check the syntax
   2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
 
-### Step 4.1. Parse the PDDL domain and the problem files
+### Step 5.1. Parse the PDDL domain and the problem files
 
 The parsing is done by adding the code below to your method ```main()```:
 
