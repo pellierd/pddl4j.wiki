@@ -319,5 +319,6 @@ The method ```isSovable()``` does a time-polynomial test asserting whether a sol
 > **TO DO:** 
 >  * To verify that you have reached this milestone, compile and re-run your planner on the logistics domain. 
 >  * Remove the truck object from the PDDL problem file. What happen ? 
+>  To display internal information on the preprocessing done by the method ```encode()```, use the method ```setTraceLevel()```of the class ProblemFactory. 
 
 ## Step 6. Searching for a solution plan
