@@ -131,7 +131,7 @@ private static void printUsage() {
 }
 ```
 
-> **Notice:** every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
+> **Note.** Every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
 
 The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
 
@@ -196,9 +196,9 @@ planner.setHeuristicType(Heuristic.Type.FAST_FORWARD);
 
 The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. 
 
-> ** Notice 1.** A heuristic is a function that estimates the remaining distance to the goal. In order to find this estimation an heuristic function tries to solve a relaxed problem.
+> ** Note.** A heuristic is a function that estimates the remaining distance to the goal. In order to find this estimation an heuristic function tries to solve a relaxed problem.
 
-> **Notice 2.** To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). This interface defines the methods accessible from all heuristics developed in PDDL4J. 
+> **Note.** To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). This interface defines the methods accessible from all heuristics developed in PDDL4J. 
 
 
 
