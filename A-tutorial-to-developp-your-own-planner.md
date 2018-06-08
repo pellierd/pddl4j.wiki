@@ -103,7 +103,7 @@ The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl
 
 Before writing the search algorithm let's first look at how to get the arguments from the command line. 
 
-## Get the planner arguments from the command line
+## Step 2. Get the planner arguments from the command line
 
 Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. Both files domain and problem relie on PDDL (Planning Domain Description Language). For those who are not familiar with PDDL, first have a look to the tutorial [Getting started with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL). The domain file is specified with the option ```-o``` and the problem with the option ```-f```. 
 
@@ -173,7 +173,7 @@ private static Properties parseCommandLine(String[] args) {
 }
 ```
 
-Now, you just have to call the methods in the main method of your class ASP.
+Now, you just have to call the methods in the main method of your class ASP. If an error occurs when parsing arguments the method ```printUsage()``` is called and the planner exits.
 
 ```java
   final Properties arguments = ASP.parseCommandLine(args);
@@ -183,9 +183,20 @@ Now, you just have to call the methods in the main method of your class ASP.
   }
 ```
 
-## Step 2. Create an instance of your planner
+## Step 3. Create an instance of your planner
+ 
+All the arguments of your planner are correctly parsed and stored in a Properties object. Thus, we can create an instance of the planner with the parsed arguments. To do it add the following code in method ```main()``` of the class ASP:
 
-  
+```java
+
+```
+final ASP planner = new ASP();
+planner.setTimeOut((int) arguments.get(Planner.TIMEOUT));
+planner.setWeight((double) arguments.get(StateSpacePlanner.WEIGHT));
+planner.setHeuristicType(Heuristic.Type.FAST_FORWARD);
+```
+
+The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). 
 
 To check that everything works well compile and run your planner. 
 ```
