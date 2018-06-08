@@ -194,7 +194,13 @@ planner.setWeight((double) arguments.get(StateSpacePlanner.WEIGHT));
 planner.setHeuristicType(Heuristic.Type.FAST_FORWARD);
 ```
 
-The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). 
+The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. 
+
+> ** Notice 1.** A heuristic is a function that estimates the remaining distance to the goal. In order to find this estimation an heuristic function tries to solve a relaxed problem.
+
+> **Notice 2.** To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). This interface defines the methods accessible from all heuristics developed in PDDL4J. 
+
+
 
 To check that everything works well compile and run your planner. 
 
