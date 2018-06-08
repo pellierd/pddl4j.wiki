@@ -214,6 +214,8 @@ This class allows you to :
 
 ### Step 4.1. Parse the PDDL domain and the problem files
 
+The parsing is done by the code below:
+
 ```java
 File domain = (File) arguments.get(Planner.DOMAIN);
 File problem = (File) arguments.get(Planner.PROBLEM);
@@ -221,11 +223,14 @@ ErrorManager errorManager = null;
 try {
   errorManager = factory.parse(domain, problem);
 } catch (IOException e) {
-  Planner.getLogger().trace("\nunexpected error when parsing the PDDL planning problem description.");
+  Planner.getLogger().trace("\nunexpected error when parsing the PDDL 
+                              planning problem description.");
   System.exit(0);
 }
 ```
-		
+
+Both files (domain and problem) are passed in parameters of the ```parse()``` method of the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) for parsing. Wanring, this method can throw an IOException produced by failed or interrupted I/O operations. 
+
 
 
 
