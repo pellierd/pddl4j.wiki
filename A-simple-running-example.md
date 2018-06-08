@@ -404,7 +404,7 @@ found plan as follows:
 plan total cost: 11,00
 
 
-time spent:       0,09 seconds parsing 
+time spent:     0,09 seconds parsing 
                   0,03 seconds encoding 
                   0,01 seconds searching
                   0,13 seconds total time
