@@ -290,7 +290,7 @@ The encoding process consists in encoding instantiated operator or more simply a
 
 > **Note.** To get technical details about both processes, refer to:
 >  * D. Pellier and H. Fiorino. [PDDL4J: a planning domain description library for java](https://www.tandfonline.com/doi/abs/10.1080/0952813X.2017.1409278?journalCode=teta). Journal
-Journal of Experimental & Theoretical Artificial Intelligence Volume 30, issue 1, pages 143-176, 2018
+Journal of Experimental & Theoretical Artificial Intelligence, volume 30, issue 1, pages 143-176, 2018.
 
 Both processes are implemented in PDDL4J. To get a compact and instantiate representation of a planning problem, you just have to add the following Java instruction in your ```main()``` method: 
 
