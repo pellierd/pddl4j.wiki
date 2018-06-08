@@ -112,7 +112,7 @@ Three optional inputs are also available:
   2. ```-t``` to specify the maximum  CPU-time in seconds (preset to 300s) allocated to the search.
   3. ```-h``` to display the planner usage. 
 
-The code below parses the command line and return the planner's arguments in object Properties.
+The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered.
 
 ```java
 /**
