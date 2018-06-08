@@ -263,7 +263,9 @@ if (!errorManager.isEmpty()) {
 
 If the error manager reports errors then print them all and exit, otherwise display that parsing went well.
 
-To check that everything works well compile and run your planner. 
+To check that everything works well I propose you to compile and run your planner on the logistics example of the [Getting started with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL) tutorial. So first, get the logistics domain file and problem file and put them both at the root directory of your planner project.
+
+
 
 ```
 > java -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
