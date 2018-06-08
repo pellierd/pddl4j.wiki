@@ -131,9 +131,9 @@ private static void printUsage() {
 }
 ```
 
-> Notice that every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
+> **Notice:** every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
 
-Finally, the code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
+The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
 
 ```java
 /**
@@ -173,7 +173,7 @@ private static Properties parseCommandLine(String[] args) {
 }
 ```
 
-Now, you just have to call the method in the main method of your class ASP.
+Now, you just have to call the methods in the main method of your class ASP.
 
 ```java
   final Properties arguments = ASP.parseCommandLine(args);
@@ -182,3 +182,11 @@ Now, you just have to call the method in the main method of your class ASP.
     System.exit(0);
   }
 ```
+
+## Step 2. Create an instance of your planner
+
+  
+
+To check that everything works well compile and run your planner. 
+```
+> java -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
