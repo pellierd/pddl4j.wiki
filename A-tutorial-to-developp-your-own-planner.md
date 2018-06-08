@@ -200,7 +200,13 @@ The java instructions create a new instance of ASP and set the planner parameter
 
 > **Note.** To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). This interface defines the methods accessible from all heuristics developed in PDDL4J. 
 
+## Step 4. Parse and encode the PDDL domain and problem files
 
+All preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. 
+
+The two main tasks are:
+  1. Parse the PDDL domain ans the problem files to check the syntax
+  2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
 
 To check that everything works well compile and run your planner. 
 
