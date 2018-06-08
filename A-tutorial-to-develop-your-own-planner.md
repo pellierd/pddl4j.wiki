@@ -309,7 +309,8 @@ We're almost there. We will now be able to focus on the ```search()``` procedure
 
 ```java
 if (!pb.isSolvable()) {
-  Planner.getLogger().trace(String.format("goal can be simplified to FALSE. no search will solve it%n%n"));
+  Planner.getLogger().trace(String.format("goal can be simplified to FALSE." 
+                                            +  "no search will solve it%n%n"));
   System.exit(0);
 }
 ```
