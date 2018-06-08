@@ -229,7 +229,10 @@ try {
 }
 ```
 
-Both files (domain and problem) are passed in parameters of the ```parse()``` method of the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) for parsing. Wanring, this method can throw an IOException produced by failed or interrupted I/O operations. 
+Both files (domain and problem) are passed in parameters of the ```parse()```. Wanring, this method can throw an IOException produced by failed or interrupted I/O operations. 
+
+
+
 
 
 
