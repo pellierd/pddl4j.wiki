@@ -202,9 +202,13 @@ The java instructions create a new instance of ASP and set the planner parameter
 
 ## Step 4. Parse and encode the PDDL domain and problem files
 
-All preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. 
+All preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. A instance of this class can be obtained with the following java instruction:
 
-The two main tasks are:
+```java
+final ProblemFactory factory = ProblemFactory.getInstance();
+```
+
+This class allow you to :
   1. Parse the PDDL domain ans the problem files to check the syntax
   2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
 
