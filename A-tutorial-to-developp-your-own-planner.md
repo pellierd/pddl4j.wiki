@@ -196,7 +196,7 @@ planner.setHeuristicType(Heuristic.Type.FAST_FORWARD);
 
 The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. 
 
-> ** Note.** A heuristic is a function that estimates the remaining distance to the goal. In order to find this estimation an heuristic function tries to solve a relaxed problem.
+> **Note.** A heuristic is a function that estimates the remaining distance to the goal. In order to find this estimation an heuristic function tries to solve a relaxed problem.
 
 > **Note.** To know the exhaustive list of the heuristics available in the library, let's have a look to the [ Heuristics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/heuristics/relaxation/Heuristic.html). This interface defines the methods accessible from all heuristics developed in PDDL4J. 
 
