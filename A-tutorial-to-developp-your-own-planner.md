@@ -131,7 +131,9 @@ private static void printUsage() {
 }
 ```
 
-The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
+> Notice that every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
+
+Finally, the code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
 
 ```java
 /**
