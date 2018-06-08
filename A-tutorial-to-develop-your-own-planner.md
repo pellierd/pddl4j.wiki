@@ -321,5 +321,17 @@ The method ```isSovable()``` does a time-polynomial test asserting whether a sol
 >  * Remove the truck object from the PDDL problem file. What happen ? 
 >     * To display internal information on the preprocessing done by the method ```encode()```, use the method ```setTraceLevel()```of the class [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html). 
 
-
 ## Step 6. Searching for a solution plan
+
+You finally think we're here. How write my search procedure ? Two possibilities or the search procedure you want to use already exists in PDDL4J. In this case, it's extremely simple just call the right procedure in the ```search()```method. Otherwise, you have to write your own procedure. Let us first consider the first case. The second will consider in last part of this tutorial.
+
+
+
+
+
+
+
+
+
+
+## Step 6.1 Create class Node
