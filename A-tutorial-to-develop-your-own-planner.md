@@ -298,4 +298,10 @@ Both processes are implemented in PDDL4J. To get a compact and instantiate repre
 final CodedProblem pb = factory.encode();
 ```  
 
-The class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html)contains all the information related to the problem to solve. 
+The class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) contains all the information related to the problem to solve. For instance, you can print the number of actions and relevant fluents instantiated by adding the code below:
+
+```java
+Planner.getLogger().trace("\nencoding problem done successfully (" 
+        		    + pb.getOperators().size() + " ops, "
+        		    + pb.getRelevantFacts().size() + " facts)\n");
+```
