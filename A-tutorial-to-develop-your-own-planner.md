@@ -316,9 +316,17 @@ if (!pb.isSolvable()) {
 ```
 The method ```isSovable()``` does a time-polynomial test asserting whether a solution is possible after the encoding step.
 
-> **TO DO:** 
+> **TO DO** 
 >  * To verify that you have reached this milestone, compile and re-run your planner on the logistics domain. 
 >  * Remove the truck object from the PDDL problem file. What happen ? 
->  To display internal information on the preprocessing done by the method ```encode()```, use the method ```setTraceLevel()```of the class ProblemFactory. 
+>      * **Clue:** To display internal information on the preprocessing done by the method ```encode()```, use the method ```setTraceLevel()```of the class ProblemFactory. The levels available are:
+          0. nothing
+          1. info on problem constants, types and predicates
+          2. 1 + loaded operators, initial and goal state
+          3. 1 + predicates and their inertia status
+          4. 1 + 3 + goal state and operators with unary inertia encoded
+          5. 1 + actions, initial and goal state after expansion of variables
+          6. 1 + final domain representation
+
 
 ## Step 6. Searching for a solution plan
