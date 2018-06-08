@@ -231,9 +231,9 @@ try {
 
 Both files (domain and problem) are passed in parameters of the ```parse()```. Wanring, this method can throw an IOException produced by failed or interrupted I/O operations. 
 
-The {\sc Pddl} parser in {\sc Pddl4j} implements {\sc Pddl} 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files.
+The PDDL parser in PDDL4J implements PDDL 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files.
 
-The {\sc Pddl4j} parser is based on [JavaCC](https://javacc.java.net), "the Java Compiler Compiler", which is a parser and lexical analyzer generator. It takes as input file a description of the {\sc Pddl} language, i.e., its lexical and grammar specifications (the BNF), and generates the Java parser. JavaCC is particularly adapted to {\sc Pddl4j} because it allows new {\sc Pddl} language extensions and the different versions of {\sc Pddl} to be easily managed without any hand-coding. Moreover, JavaCC has good error reporting, which is very useful for domain debugging. 
+The PDDL4J parser is based on [JavaCC](https://javacc.java.net), "the Java Compiler Compiler", which is a parser and lexical analyzer generator. It takes as input file a description of the {\sc Pddl} language, i.e., its lexical and grammar specifications (the BNF), and generates the Java parser. JavaCC is particularly adapted to PDDL4J because it allows new PDDL language extensions and the different versions of PDDL to be easily managed without any hand-coding. Moreover, JavaCC has good error reporting, which is very useful for domain debugging. 
 
 The semantic layer of the parser proceeds to verifications. Some of them just raise warnings:
   * a constant, a quantified parameter, a predicate, a function or a type declared and never used in the domain and problem files,
