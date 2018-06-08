@@ -278,4 +278,4 @@ Finally, run your planner:
 > java -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
 
-> TO DO. To take the parser in hand, you can voluntarily add errors in the domain and/or the problem description to seen the errors reported. 
+> **TO DO.** To take the parser in hand, you can voluntarily add errors in the domain and/or the problem description to seen the errors reported. 
