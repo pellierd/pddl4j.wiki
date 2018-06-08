@@ -273,7 +273,7 @@ Then, compile the code source of your planner:
 ```
 > javac -d classes -cp classes:lib/pddl4j-3.6.0.jar src/fr/uga/pddl4j/tutorial/asp/*.java
 ```
-Finale, run your planner:
+Finally, run your planner:
 ```
 > java -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
