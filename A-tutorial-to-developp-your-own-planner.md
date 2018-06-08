@@ -53,7 +53,7 @@ import fr.uga.pddl4j.util.Plan;
 public final class ASP extends AbstractStateSpacePlanner {
 	
   /**
-   * Creates a new HSP planner with the default parameters.
+   * Creates a new ASP planner with the default parameters.
    */
   public ASP() {
      super();
