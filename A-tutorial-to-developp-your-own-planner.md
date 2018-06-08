@@ -8,7 +8,7 @@ For this tutorial you need:
 
 In the following, we will give the commands line so that the tutorial can be done independently of IDE.
 
-# Create a simple Java project
+## Create a simple Java project
 
 First, open a terminal and create our development directory ASP (A* Planner)
 
@@ -33,7 +33,7 @@ Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 
 You are now ready to write your own A* planner.
 
-## Create the main class of our planner
+## Step 1. Create the main class of our planner
 
 Create and edit a file called ASP.java in the directory ```src/fr/uga/pddl4j/tutorial/asp```. The skeleton of this class is given bellow:
 
