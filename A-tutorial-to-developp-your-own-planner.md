@@ -212,7 +212,7 @@ This class allows you to :
   1. Parse the PDDL domain ans the problem files to check the syntax
   2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
 
-### Step 5.1. Parse the PDDL domain and the problem files
+### Step 5.1 Parse the PDDL domain and the problem files
 
 The parsing is done by adding the code below to your method ```main()```:
 
@@ -281,3 +281,7 @@ Finally, run your planner:
 > **TO DO.** To take the parser in hand, you can voluntarily add errors in the domain and/or the problem description to seen the errors reported. 
 
 ### Step 5.2 Instantiate and encode the planning problem
+
+Most planners instantiate and encode planning problem in a compact representation before searching of a solution plan. The the instantiation process consists in transforming the operators of the planning domain into ground actions. Some planners use the instantiation in order to encode planning problems into different formalisms such as SAT or CPS. Other planners use the instantiation to efficiently compute heuristics or speedup the search algorithm by using a compact encoding. 
+
+Given an operator, for example {\tt drive-truck} (see Section \ref{Label:PDDL-Planning-Representation}), the instantiation consists in replacing all the typed parameters (quantified or not) of this operator by all the corresponding typed constants declared in the planning problem. This process relies on some possible simplifications reducing the number of generated actions and consequently the planner's search space.
