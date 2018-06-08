@@ -214,7 +214,7 @@ This class allows you to :
 
 ### Step 4.1. Parse the PDDL domain and the problem files
 
-The parsing is done by the code below:
+The parsing is done by adding the code below to your method ```main()```:
 
 ```java
 File domain = (File) arguments.get(Planner.DOMAIN);
