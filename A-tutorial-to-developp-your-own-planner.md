@@ -112,7 +112,7 @@ Three optional inputs are also available:
   2. ```-t``` to specify the maximum  CPU-time in seconds (preset to 300s) allocated to the search.
   3. ```-h``` to display the planner usage. 
 
-The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered.
+The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
 
 ```java
 /**
@@ -150,3 +150,15 @@ private static Properties parseCommandLine(String[] args) {
   return (arguments.get(Planner.DOMAIN) == null 
       || arguments.get(Planner.PROBLEM) == null) ? null : arguments;
 }
+```
+
+Now, you just have to call the method in the main method of your class ASP.
+
+```java
+  final Properties arguments = ASP.parseCommandLine(args);
+  if (arguments == null) {
+    ASP.printUsage();
+    System.exit(0);
+  }
+```
+
