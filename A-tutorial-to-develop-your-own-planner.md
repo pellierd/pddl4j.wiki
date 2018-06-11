@@ -539,9 +539,9 @@ public Plan search(final CodedProblem problem) {
   final Set<Node> close = new HashSet<>();
         
   // We initialize the opened list to store the pending node according to function f
+  final double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);
   final PriorityQueue<Node> open = new PriorityQueue<>(100, new Comparator<Node>() {
     public int compare(Node n1, Node n2) {
-      final double weight = ASP.this.getWeight(); 
       double f1 =  weight * n1.getHeuristic() + n1.getCost();
       double f2 = weight * n2.getHeuristic() + n2.getCost();
       return Double.compare(f1, f2);
@@ -555,7 +555,7 @@ public Plan search(final CodedProblem problem) {
   open.add(root);
   Plan plan = null;
 
-  final int timeout = this.getTimeout() * 1000;
+   final int timeout = ((int) this.arguments.get(Planner.TIMEOUT)) * 1000;
   long time = 0;
         
   // We start the search
