@@ -325,6 +325,22 @@ The method ```isSovable()``` does a time-polynomial test asserting whether a sol
 
 You finally think we're here. How write my search procedure ? Two possibilities or the search procedure you want to use already exists in PDDL4J. In this case, it's extremely simple just call the right procedure in the ```search()```method. Otherwise, you have to write your own procedure. Let us first consider the first case. The second will consider in last part of this tutorial.
 
+All the search strategies for state space planning already implemented in PDDL4J are available in the package [fr.uga.pddl4j.planners.statespace.search.strategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). In our case, we would like to use the [AStar]() search strategies. Thus, your ```search()``` must look like as follow:
+
+```java
+/**
+ * Solves the planning problem and returns the first solution search found.
+ *
+ * @param problem the problem to be solved.
+ * @return a solution search or null if it does not exist.
+ */
+@Override
+public Plan search(final CodedProblem problem) {
+  AStar.searchSolutionNode(this, problem); 
+}
+
+
+
 
 
 
