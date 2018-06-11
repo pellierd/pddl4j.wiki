@@ -438,7 +438,7 @@ For state space planning a Node is a data structure with 5 components:
   4. A cost, i.e., the cost of the path from the initial state to the node, as indicated by the parent pointer; and
   5. A heuristics value, i.e., a estimation of the cost from this node to a solution one.
 
-The easiest way to write your own node class is to inherit the [BitState](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/BitState.html) class that models a state in a compact way. 
+The easiest way to write your own node class is to inherit the [BitState](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/BitState.html) class that models a state in a compact way. The skeleton of the class Node is given below:
 
 ```java
 
@@ -484,3 +484,4 @@ public final class Node extends BitState {
   // To complete
 
 }
+
