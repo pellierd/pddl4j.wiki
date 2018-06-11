@@ -628,3 +628,5 @@ private Plan extractPlan(final Node node, final CodedProblem problem) {
   return plan;
 }
 ```
+
+The final ASP planner code is available [here](http://pddl4j.imag.fr/repository/wiki/ASP.java).
