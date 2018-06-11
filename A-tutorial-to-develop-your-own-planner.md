@@ -145,7 +145,7 @@ The code below parses the command line and return the planner's arguments in a P
 private static Properties parseCommandLine(String[] args) {
   
   // Get the default arguments from the super class 
-  final Properties arguments = AbstractStateSpacePlanner.getDefaultArguments();
+  final Properties arguments = StateSpacePlanner.getDefaultArguments();
   
   // Parse the command line and update the default argument value 
   for (int i = 0; i < args.length; i += 2) {
