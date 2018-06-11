@@ -379,9 +379,24 @@ if (plan != null) {
 
 Measure time and memory used could be very useful to compare different planners and search strategies. All planners  of PDDL4J have an object [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) that allows you to store or get information about the execution. If you use a planner already available in PDDL4J, nothing has to be done. You have just to get of instance of the [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) object and print the information you want:
 
-```
-
-
+```java
+// Get the runtime information from the planner
+Statistics info = planner.getStatistics();
+    	
+// Print time information
+long time = info.getTimeToParse() +  info.getTimeToEncode() + info.getTimeToSearch();
+Planner.getLogger().trace(String.format("%ntime spent:   %8.2f seconds parsing %n", info.getTimeToParse()/1000.0));
+Planner.getLogger().trace(String.format("              %8.2f seconds encoding %n", info.getTimeToEncode()/1000.0));
+Planner.getLogger().trace(String.format("              %8.2f seconds searching%n", info.getTimeToSearch()/1000.0));
+Planner.getLogger().trace(String.format("              %8.2f seconds total time%n", time/1000.0));
+    	
+// Print memory usage information
+long memory = info.getMemoryUsedForProblemRepresentation() + info.getMemoryUsedToSearch();
+Planner.getLogger().trace(String.format("%nmemory used:  %8.2f MBytes for problem representation%n",
+		info.getMemoryUsedForProblemRepresentation()/(1024.0*1024.0)));
+Planner.getLogger().trace(String.format("              %8.2f MBytes for searching%n",
+                info.getMemoryUsedToSearch()/(1024.0*1024.0)));
+Planner.getLogger().trace(String.format("              %8.2f MBytes total%n%n%n", memory/(1024.0*1024.0)));
 
 
 
