@@ -454,15 +454,32 @@ import fr.uga.pddl4j.util.BitState;
  */
 public final class Node extends BitState {
 
-    /**
-     * The parent node of this node.
-     */
-    private Node parent;
+  /**
+   * Creates a new node from a specified state.
+   *
+   * @param state the state.
+   */
+  public Node(BitState state) {
+    super(state);
+  }
 
-    /**
-     * The operator apply to reach this node.
-     */
-    private int operator;
+  /**
+   * Creates a new node with a specified state, parent node, operator, cost and heuristic value.
+   *
+   * @param state     the logical state of the node.
+   * @param parent    the parent node of the node.
+   * @param operator  the operator applied to reached the node from its parent.
+   * @param cost      the cost to reach the node from the root node.
+   * @param heuristic the estimated distance to reach the goal from the node.
+   */
+  public Node(BitState state, Node parent, int operator, int cost, int heuristic) {
+    super(state);
+    this.parent = parent;
+    this.operator = operator;
+    this.cost = cost;
+    this.heuristic = heuristic;
+  }
 
+  // To complete
 
- 
+}
