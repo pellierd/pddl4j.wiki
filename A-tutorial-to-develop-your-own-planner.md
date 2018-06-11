@@ -402,7 +402,7 @@ But in our case, we have to fill in this information, because we develop our own
 long begin = System.currentTimeMillis();
 planner.search(pb);
 planner.getStatistics().setTimeToSearch(System.currentTimeMillis() - begin);
-``java
+```
 
 Now, if you want to mesure the memory used by a [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html): 
 
@@ -411,6 +411,7 @@ planner.getStatistics().setMemoryUsedForProblemRepresentation(MemoryAgent.deepSi
 ```
 
 The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/MemoryAgent.html) computes an approximation of the size of any java object. To use it you have to set of new argument ```-javaagent``` to your JVM at runtime.  The command ligne to run you planner is now:
+
 ```
 > java -javaagent:lib/pddl4j-3.6.0.jar -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
