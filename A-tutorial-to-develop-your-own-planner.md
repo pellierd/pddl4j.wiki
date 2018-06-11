@@ -503,7 +503,7 @@ At each iteration of its main loop, A* needs to determine which of its partial p
 
 For the algorithm to find the actual shortest path, the heuristic function must be admissible, meaning that it never overestimates the actual cost to get to the nearest goal node. 
 
-Typical implementations of A* use a priority queue to perform the repeated selection of minimum (estimated) cost nodes to expand. This priority queue is known as the open set or fringe. At each step of the algorithm, the node with the lowest _f(x)_ value is removed from the queue, the _f_ and _g_ values of its neighbors are updated accordingly, and these neighbors are added to the queue. The algorithm continues until a goal node has a lower f value than any node in the queue (or until the queue is empty). The _f_ value of the goal is then the length of the shortest path, since _h_ at the goal is zero in an admissible heuristic. After this algorithm is run, the ending node will point to its predecessor, and so on, until some node's predecessor is the start node (see the extract procedure below). 
+Typical implementations of A* use a priority queue to perform the repeated selection of minimum (estimated) cost nodes to expand. This priority queue is known as the open set or fringe. At each step of the algorithm, the node with the lowest _f(x)_ value is removed from the queue, the _f_ and _g_ values of its neighbors are updated accordingly, and these neighbors are added to the queue. The algorithm continues until a goal node has a lower f value than any node in the queue (or until the queue is empty). The _f_ value of the goal is then the length of the shortest path, since _h_ at the goal is zero in an admissible heuristic. After this algorithm is run, the ending node will point to its predecessor, and so on, until some node's predecessor is the start node (see the ```extract``` procedure below). 
 
 Consider the implementation of A* now with PDDL4J and the new ```search()```procedure:
  
@@ -593,3 +593,25 @@ public Plan search(final CodedProblem problem) {
   // Finally, we return the search computed or null if no search was found
   return plan;   
 }
+
+Finally, we find below the method ``extractPlan()```:
+
+```java
+/**
+  * Extracts a search from a specified node.
+  *
+  * @param node the node.
+  * @param problem the problem.
+  * @return the search extracted from the specified node.
+  */
+private Plan extractPlan(final Node node, final CodedProblem problem) {
+  Node n = node;
+  final Plan plan = new SequentialPlan();
+  while (n.getOperator() != -1) {
+    final BitOp op = problem.getOperators().get(n.getOperator());
+    plan.add(0, op);
+    n = n.getParent();
+  }
+  return plan;
+}
+```
