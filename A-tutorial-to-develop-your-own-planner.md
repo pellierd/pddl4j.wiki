@@ -501,4 +501,8 @@ At each iteration of its main loop, A* needs to determine which of its partial p
   * _g(n)_ is the cost of the path from the start node to _n_, and 
   * _h(n)_ is a heuristic that estimates the cost of the cheapest path from _n_ to the goal. 
 
-For the algorithm to find the actual shortest path, the heuristic function must be admissible, meaning that it never overestimates the actual cost to get to the nearest goal node (see the [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) for more details). 
+For the algorithm to find the actual shortest path, the heuristic function must be admissible, meaning that it never overestimates the actual cost to get to the nearest goal node. 
+
+Typical implementations of A* use a priority queue to perform the repeated selection of minimum (estimated) cost nodes to expand. This priority queue is known as the open set or fringe. At each step of the algorithm, the node with the lowest _f(x)_ value is removed from the queue, the _f_ and _g_ values of its neighbors are updated accordingly, and these neighbors are added to the queue. The algorithm continues until a goal node has a lower f value than any node in the queue (or until the queue is empty). The _f_ value of the goal is then the length of the shortest path, since _h_ at the goal is zero in an admissible heuristic.
+
+The algorithm described so far gives us only the length of the shortest path. To find the actual sequence of steps, the algorithm can be easily revised so that each node on the path keeps track of its predecessor. After this algorithm is run, the ending node will point to its predecessor, and so on, until some node's predecessor is the start node (see the [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) for more details). 
