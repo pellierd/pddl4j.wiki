@@ -396,6 +396,6 @@ Planner.getLogger().trace(String.format("%nmemory used:  %8.2f MBytes for proble
 Planner.getLogger().trace(String.format("              %8.2f MBytes for searching%n", info.getMemoryUsedToSearch()/(1024.0*1024.0)));
 Planner.getLogger().trace(String.format("              %8.2f MBytes total%n%n%n", memory/(1024.0*1024.0)));
 
-
+But in our case, we 
 
 
