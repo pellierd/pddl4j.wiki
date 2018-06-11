@@ -487,4 +487,5 @@ public final class Node extends BitState {
 ```
 
 > **TO DO**
->  - Create a file ```Node.java``` in the repertory src/fr/uga/pddl4j/tutorial/asp/. Copy and paste the skeleton of the class Node above and complete the complete the class.
+>  - Create a file ```Node.java``` in the repertory src/fr/uga/pddl4j/tutorial/asp/. 
+>  - Copy and paste the skeleton of the class Node above and complete the complete the class.
