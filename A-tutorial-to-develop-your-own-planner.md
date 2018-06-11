@@ -395,6 +395,7 @@ long memory = info.getMemoryUsedForProblemRepresentation() + info.getMemoryUsedT
 Planner.getLogger().trace(String.format("%nmemory used:  %8.2f MBytes for problem representation%n", info.getMemoryUsedForProblemRepresentation()/(1024.0*1024.0)));
 Planner.getLogger().trace(String.format("              %8.2f MBytes for searching%n", info.getMemoryUsedToSearch()/(1024.0*1024.0)));
 Planner.getLogger().trace(String.format("              %8.2f MBytes total%n%n%n", memory/(1024.0*1024.0)));
+```
 
 But in our case, we have to fill in this information, because we develop our own planner. Consider the code to mesure the time spent searching a plan for problem and store the information, you will write:
 
