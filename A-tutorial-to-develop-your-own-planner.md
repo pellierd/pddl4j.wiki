@@ -425,4 +425,44 @@ The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/inde
 >    4. the memory used to store the coded problem
 >    5. the memory used to store the search space
 
-### 9. Write your own search strategy 
+### Step 9. Write your own A* search strategy
+
+Before writing your own A* search strategy, you need to create a class Node. This class represents a node of search tree  developed by A*.
+
+### Stem 9.1 Writing your own class Node
+
+For state space planning a Node is a data structure with 5 components:
+  1. A state, i.e., the state in the state space to which the node corresponds;
+  2. A parent node, i.e., the node in the search tree that generated this node;
+  3. An action, i.e., the action that was applied to the parent node to produce this node;
+  4. A cost, i.e., the cost of the path from the initial state to the node, as indicated by the parent pointer; and
+  5. A heuristics value, i.e., a estimation of the cost from this node to a solution one.
+
+The easiest way to write your own node class is to inherit the BitState class that models a state in a compact way. 
+
+```java
+
+package fr.uga.pddl4j.tutorial.asp;
+
+import fr.uga.pddl4j.util.BitState;
+
+/**
+ * This class implements a node of the tree search.
+ *
+ * @author D. Pellier
+ * @version 1.0 - 06.06.2018
+ */
+public final class Node extends BitState {
+
+    /**
+     * The parent node of this node.
+     */
+    private Node parent;
+
+    /**
+     * The operator apply to reach this node.
+     */
+    private int operator;
+
+
+ 
