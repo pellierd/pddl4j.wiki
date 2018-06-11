@@ -344,8 +344,10 @@ All the search strategies for state space planning already implemented in PDDL4J
  */
 @Override
 public Plan search(final CodedProblem problem) {
-  Strategy astar = new AStar(this, problem);
-  return astar.searchSolutionPlan();
+  int timeout = (int) this.arguments.get(Planner.TIMEOUT);
+  double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);         
+  StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
+  return astar.searchPlan(problem);
 }
 ```
 First, we create an instance of the search strategy for the problem to solve and then, we try to find a plan for this problem. If you need to get the solution node find by the search strategy you can also write:
@@ -359,7 +361,9 @@ First, we create an instance of the search strategy for the problem to solve and
  */
 @Override
 public Plan search(final CodedProblem problem) {
-  Strategy astar = new AStar(this, problem);
+  int timeout = (int) this.arguments.get(Planner.TIMEOUT);
+  double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);         
+  StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
   Node goalNode = astar.searchSolutionNode();
   Planner.getLogger.trace(problem.toString(goalNode);
   return astar.extractPlan(goal);
