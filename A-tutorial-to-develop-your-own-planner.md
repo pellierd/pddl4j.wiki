@@ -501,4 +501,4 @@ At each iteration of its main loop, A* needs to determine which of its partial p
   * _g(n)_ is the cost of the path from the start node to _n_, and 
   * _h(n)_ is a heuristic that estimates the cost of the cheapest path from _n_ to the goal. 
 
-For the algorithm to find the actual shortest path, the heuristic function must be admissible, meaning that it never overestimates the actual cost to get to the nearest goal node. The [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) is 
+For the algorithm to find the actual shortest path, the heuristic function must be admissible, meaning that it never overestimates the actual cost to get to the nearest goal node (see the [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) for more details). 
