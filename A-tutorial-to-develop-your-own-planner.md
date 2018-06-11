@@ -530,7 +530,7 @@ Consider the implementation of A* now with PDDL4J and the new ```search()```proc
 public Plan search(final CodedProblem problem) {
   
   // First we create an instance of the heuristic to use to guide the search
-  final Heuristic heuristic = HeuristicToolKit.createHeuristic(this.getHeuristicType(), problem);
+  final Heuristic heuristic = HeuristicToolKit.createHeuristic(Heuristic.Type.FAST_FORWARD, problem);
   
   // We get the initial state from the planning problem
   final BitState init = new BitState(problem.getInit());
