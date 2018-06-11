@@ -523,72 +523,73 @@ public Plan search(final CodedProblem problem) {
   // We get the initial state from the planning problem
   final BitState init = new BitState(problem.getInit());
         
-  // We nitialize the closed list of nodes (store the nodes explored)
+  // We initialize the closed list of nodes (store the nodes explored)
   final Set<Node> close = new HashSet<>();
         
   // We initialize the opened list to store the pending node according to function f
   final PriorityQueue<Node> open = new PriorityQueue<>(100, new Comparator<Node>() {
-     public int compare(Node n1, Node n2) {
-	final double weight = ASP.this.getWeight();
-	double f1 =  weight * n1.getHeuristic() + n1.getCost();
-	double f2 = weight * n2.getHeuristic() + n2.getCost();
-	return Double.compare(f1, f2);
-     }
-   });
+    public int compare(Node n1, Node n2) {
+      final double weight = ASP.this.getWeight(); 
+      double f1 =  weight * n1.getHeuristic() + n1.getCost();
+      double f2 = weight * n2.getHeuristic() + n2.getCost();
+      return Double.compare(f1, f2);
+    }
+  });
         
-   // We create the root node of the tree search
-   final Node root = new Node(init, null, -1, 0, heuristic.estimate(init, problem.getGoal()));
+  // We create the root node of the tree search
+  final Node root = new Node(init, null, -1, 0, heuristic.estimate(init, problem.getGoal()));
    
-   // We adds the root to the list of pending nodes
-   open.add(root);
-   Plan plan = null;
+  // We adds the root to the list of pending nodes
+  open.add(root);
+  Plan plan = null;
 
-   final int timeout = this.getTimeout() * 1000;
-   long time = 0;
+  final int timeout = this.getTimeout() * 1000;
+  long time = 0;
         
-   // We start of the search
-   while (!open.isEmpty() && plan == null && time < timeout) {
+  // We start the search
+  while (!open.isEmpty() && plan == null && time < timeout) {
      
-     // Pop the first node in the pending list open
-     final Node current = open.poll();
-     close.add(current);
+    // We pop the first node in the pending list open
+    final Node current = open.poll();
+    close.add(current);
             
-     // If the goal is satisfy in the current node then extract the search and return it
-     if (current.satisfy(problem.getGoal())) {
-       return this.extract(current, problem);
-     } 
+    // If the goal is satisfy in the current node then extract the search and return it
+    if (current.satisfy(problem.getGoal())) {
+      return this.extract(current, problem);
+    } 
             
-     // Try to apply the operators of the problem to the current node
-     else {    
-       for (int i = 0; i < problem.getOperators().size(); i++) {
-         // Test if a specified operator is applicable in the current node
-         BitOp a = problem.getOperators().get(i);
-         if (a.isApplicable(current)) {
-           Node next = new Node(current);
-           // Apply the effect of the applicable operator
-           // Test if the condition of the effect is satisfied in the current state
-           // Apply the effect to the successor node
-           final List<CondBitExp> effects = a.getCondEffects();
-           for (CondBitExp ce : effects) {
-             if (current.satisfy(ce.getCondition())) {
-               next.apply(ce.getEffects());
-             }
-           }
-           final int g = current.getCost() + 1;
-           if (!close.contains(next)) {
-             next.setCost(g);
-             next.setParent(current);
-             next.setOperator(i);
-             next.setHeuristic(heuristic.estimate(next, problem.getGoal()));
-             open.add(next);
-           }
-         }
-       }
-     }
-   }
-   // Compute the memory by the search
-   this.getStatistics().setMemoryUsedToSearch(MemoryAgent.sizeOf(open) + MemoryAgent.sizeOf(close));
+    // Else we try to apply the operators of the problem to the current node
+    else {    
+      for (int i = 0; i < problem.getOperators().size(); i++) {
+        // We get the its operator of the problem
+        BitOp a = problem.getOperators().get(i);
+        // If the operator is applicable in the current node
+        if (a.isApplicable(current)) {
+          Node next = new Node(current);
+          // We apply the effect of the operator
+          final List<CondBitExp> effects = a.getCondEffects();
+          for (CondBitExp ce : effects) {
+            if (current.satisfy(ce.getCondition())) {
+              next.apply(ce.getEffects());
+            }
+          }
+          // We set the new child node information
+          final int g = current.getCost() + 1;
+          if (!close.contains(next)) {
+            next.setCost(g);
+            next.setParent(current);
+            next.setOperator(i);
+            next.setHeuristic(heuristic.estimate(next, problem.getGoal()));
+            open.add(next);
+          }
+        }
+      }
+    }
+  }
+
+  // We compute the memory by the search
+  this.getStatistics().setMemoryUsedToSearch(MemoryAgent.sizeOf(open) + MemoryAgent.sizeOf(close));
    
-   // return the search computed or null if no search was found
-   return plan;   
+  // Finally, we return the search computed or null if no search was found
+  return plan;   
 }
