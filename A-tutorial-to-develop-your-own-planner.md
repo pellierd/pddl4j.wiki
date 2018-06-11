@@ -377,7 +377,7 @@ if (plan != null) {
 
 ## Step 8. Measure time and memory used
 
-Measure time and memory used could be very useful to compare different planners and search strategies. All planners  of PDDL4J have an object [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) that allows you to store or get information about the execution. If you use a planner already available in PDDL4J, nothing has to be done. You have just to get of instance of the [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) object and print the information you want:
+Measure time and memory used could be very useful to compare different planners and search strategies. All planners  of PDDL4J have an object [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) that allows you to store or get information about the execution. If you use a planner already available in PDDL4J, nothing has to be done. You have just to get of instance of the [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) object and print the information you want. For instance, you can add this code at the end of the method ```main()``` of your planner: 
 
 ```java
 // Get the runtime information from the planner
@@ -396,6 +396,25 @@ Planner.getLogger().trace(String.format("%nmemory used:  %8.2f MBytes for proble
 Planner.getLogger().trace(String.format("              %8.2f MBytes for searching%n", info.getMemoryUsedToSearch()/(1024.0*1024.0)));
 Planner.getLogger().trace(String.format("              %8.2f MBytes total%n%n%n", memory/(1024.0*1024.0)));
 
-But in our case, we 
+But in our case, we have to fill in this information, because we develop our own planner. Consider the code to mesure the time spent searching a plan for problem and store the information, you will write:
 
+```java
+long begin = System.currentTimeMillis();
+planner.search(pb);
+planner.getStatistics().setTimeToSearch(System.currentTimeMillis() - begin);
+``java
+
+Now, if you want to mesure the memory used by a [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html): 
+
+```java
+planner.getStatistics().setMemoryUsedForProblemRepresentation(MemoryAgent.deepSizeOf(pb));
+```
+
+The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/MemoryAgent.html) computes an approximation of the size of any java object. To use it you have to set of new argument ```-javaagent``` to your JVM at runtime.  The command ligne to run you planner is now:
+```
+> java -javaagent:lib/pddl4j-3.6.0.jar -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
+```
+
+
+ 
 
