@@ -464,7 +464,8 @@ public final class Node extends BitState {
   }
 
   /**
-   * Creates a new node with a specified state, parent node, operator, cost and heuristic value.
+   * Creates a new node with a specified state, parent node, operator, cost and
+   * heuristic value.
    *
    * @param state     the logical state of the node.
    * @param parent    the parent node of the node.
