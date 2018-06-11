@@ -352,7 +352,8 @@ First, we create an instance of the search strategy for the problem to solve and
 @Override
 public Plan search(final CodedProblem problem) {
   Strategy astar = new AStar(this, problem);
-  Node goal = astar.searchSolutionNode();
+  Node goalNode = astar.searchSolutionNode();
+  Planner.getLogger.trace(problem.toString(goalNode);
   return astar.extractPlan(goal);
 }
 ```
