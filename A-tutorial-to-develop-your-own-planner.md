@@ -491,3 +491,8 @@ public final class Node extends BitState {
 >  - Copy and paste the skeleton of the class Node above and complete the complete the class.
 
 > **Note.** For those who want to go faster, you can download the complete Node class [here](http://pddl4j.imag.fr/repository/wiki/Node.java).
+
+### Stem 9.2 Writing your own A* search 
+
+[pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode)
+
