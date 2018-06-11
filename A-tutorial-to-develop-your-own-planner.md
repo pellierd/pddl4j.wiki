@@ -417,6 +417,12 @@ The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/inde
 > java -javaagent:lib/pddl4j-3.6.0.jar -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
 
+> **TO DO** 
+>  Modify the method ```main()```of your planner to store the following runtime informations:
+>    1. the parsing time 
+>    2. the encoding time
+>    3. the searching time
+>    4. the memory used to store the coded problem
+>    5. the memory used to store the search space
 
  
-
