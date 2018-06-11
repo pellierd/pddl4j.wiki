@@ -338,16 +338,6 @@ All the search strategies for state space planning already implemented in PDDL4J
 public Plan search(final CodedProblem problem) {
   AStar.searchSolutionNode(this, problem); 
 }
-
-
-
-
-
-
-
-
-
-
-
+```
 
 ## Step 6.1 Create class Node
