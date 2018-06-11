@@ -358,8 +358,16 @@ public Plan search(final CodedProblem problem) {
 }
 ```
 
-
-
-
-
 ## Step 7 Print the solution plan
+
+To print the solution plan found or the absence of a solution plan you can add the following instruction in the method ```main()```of your planner. 
+
+```java
+if (plan != null) {
+  // Print plan information
+  Planner.getLogger().trace(String.format("%nfound plan as follows:%n%n" + pb.toString(plan)));
+  Planner.getLogger().trace(String.format("%nplan total cost: %4.2f%n%n", plan.cost()));
+} else {
+  Planner.getLogger().trace(String.format(String.format("%nno plan found%n%n")));
+}
+```
