@@ -593,6 +593,7 @@ public Plan search(final CodedProblem problem) {
   // Finally, we return the search computed or null if no search was found
   return plan;   
 }
+```
 
 Finally, we find below the method ``extractPlan()```:
 
