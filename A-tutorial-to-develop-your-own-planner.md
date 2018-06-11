@@ -371,3 +371,6 @@ if (plan != null) {
   Planner.getLogger().trace(String.format(String.format("%nno plan found%n%n")));
 }
 ```
+
+> **TO DO** 
+>  * To verify that you have reached this milestone, compile and re-run your planner on the logistics domain. Your AStar is now ready to use.
