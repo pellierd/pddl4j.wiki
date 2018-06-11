@@ -385,10 +385,14 @@ Statistics info = planner.getStatistics();
     	
 // Print time information
 long time = info.getTimeToParse() +  info.getTimeToEncode() + info.getTimeToSearch();
-Planner.getLogger().trace(String.format("%ntime spent:   %8.2f seconds parsing %n", info.getTimeToParse()/1000.0));
-Planner.getLogger().trace(String.format("              %8.2f seconds encoding %n", info.getTimeToEncode()/1000.0));
-Planner.getLogger().trace(String.format("              %8.2f seconds searching%n", info.getTimeToSearch()/1000.0));
-Planner.getLogger().trace(String.format("              %8.2f seconds total time%n", time/1000.0));
+Planner.getLogger().trace(String.format("%ntime spent:   %8.2f seconds parsing %n", 
+                                            info.getTimeToParse()/1000.0));
+Planner.getLogger().trace(String.format("              %8.2f seconds encoding %n", 
+                                            info.getTimeToEncode()/1000.0));
+Planner.getLogger().trace(String.format("              %8.2f seconds searching%n", 
+                                            info.getTimeToSearch()/1000.0));
+Planner.getLogger().trace(String.format("              %8.2f seconds total time%n", 
+                                            time/1000.0));
     	
 // Print memory usage information
 long memory = info.getMemoryUsedForProblemRepresentation() + info.getMemoryUsedToSearch();
