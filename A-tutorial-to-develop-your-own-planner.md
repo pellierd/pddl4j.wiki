@@ -340,5 +340,25 @@ public Plan search(final CodedProblem problem) {
   return astar.searchSolutionPlan();
 }
 ```
+First, we create an instance of the search strategy for the problem to solve and then, we try to find a plan for this problem. If you need to get the solution node find by the search strategy you can also write:
 
-## Step 6.1 Create class Node
+```java
+/**
+ * Solves the planning problem and returns the first solution search found.
+ *
+ * @param problem the problem to be solved.
+ * @return a solution search or null if it does not exist.
+ */
+@Override
+public Plan search(final CodedProblem problem) {
+  Strategy astar = new AStar(this, problem);
+  Node goal = astar.searchSolutionNode();
+  return astar.extractPlan(goal);
+}
+```
+
+
+
+
+
+## Step 7 Print the solution plan
