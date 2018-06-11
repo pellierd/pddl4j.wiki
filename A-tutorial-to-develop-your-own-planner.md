@@ -595,7 +595,7 @@ public Plan search(final CodedProblem problem) {
 }
 ```
 
-Finally, we find below the method ``extractPlan()```:
+Finally, we find below the method ```extractPlan()```:
 
 ```java
 /**
