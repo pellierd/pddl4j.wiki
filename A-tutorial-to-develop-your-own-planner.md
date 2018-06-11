@@ -358,7 +358,7 @@ public Plan search(final CodedProblem problem) {
 }
 ```
 
-## Step 7 Print the solution plan
+## Step 7. Print the solution plan
 
 To print the solution plan found or the absence of a solution plan you can add the following instruction in the method ```main()```of your planner. 
 
@@ -374,3 +374,15 @@ if (plan != null) {
 
 > **TO DO** 
 >  * To verify that you have reached this milestone, compile and re-run your planner on the logistics domain. Your AStar is now ready to use.
+
+## Step 8. Measure time and memory used
+
+Measure time and memory used could be very useful to compare different planners and search strategies. All planners  of PDDL4J have an object [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) that allows you to store or get information about the execution. If you use a planner already available in PDDL4J, nothing has to be done. You have just to get of instance of the [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) object and print the information you want:
+
+```
+
+
+
+
+
+
