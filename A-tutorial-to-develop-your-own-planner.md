@@ -425,4 +425,4 @@ The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/inde
 >    4. the memory used to store the coded problem
 >    5. the memory used to store the search space
 
- 
+### 9. Write your own search strategy 
