@@ -336,7 +336,8 @@ All the search strategies for state space planning already implemented in PDDL4J
  */
 @Override
 public Plan search(final CodedProblem problem) {
-  AStar.searchSolutionNode(this, problem); 
+  Strategy astar = new AStar(this, problem);
+  return astar.searchSolutionPlan();
 }
 ```
 
