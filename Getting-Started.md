@@ -106,18 +106,6 @@ You can also add the PDDL4J jar to your project via the classpath or via your ID
 
 ### How to use a planner
 
-### Launch your project
-
-For the project to run correctly, you must pass the following parameters to the JVM:
-
-> -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
-
-In the case where the domain and the problem are passed as argument, it is necessary to add as argument to your project the following line:
-
-> -o pddl/gripper/domain.pddl -f pddl/gripper/problem.pddl
-
-
-
 The simplest use of pddl4j is as follow:
 ```java
     public static void main(String[] args) {
@@ -162,3 +150,13 @@ The simplest use of pddl4j is as follow:
         }
     }
 ```
+
+### Launch your project
+
+For the project to run correctly, you must pass the following parameters to the JVM:
+
+> -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
+
+In the case where the domain and the problem are passed as argument, it is necessary to add as argument to your project the following line:
+
+> -o pddl/gripper/domain.pddl -f pddl/gripper/problem.pddl
