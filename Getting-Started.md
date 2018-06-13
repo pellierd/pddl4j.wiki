@@ -151,6 +151,8 @@ The simplest use of pddl4j is as follow:
     }
 ```
 
+### How to use a search strategy
+
 ### Launch your project
 
 For the project to run correctly, you must pass the following parameters to the JVM:
