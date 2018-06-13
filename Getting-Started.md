@@ -50,8 +50,13 @@ Clean the workspace with:
 
 This command remove _build_ folder, _out_ folder and the generated parser in the source code.
 
+### PDD4J GUI
+
+For people who do not want to use the command lines, it is possible to use PDDL4GUI which is a graphical interface of PDDL4J available at the address: [PDDL4GUI](https://github.com/ehermellin/pddl4gui).
+
 ## PDDL4J in library mode 
 
+### Add the library
 The library is not available from maven repository. In order to include PDDL4J dependency to your project use the [JitPack](https://jitpack.io/) package repository for Git.
 
 With **Gradle**:
@@ -81,7 +86,6 @@ First add JitPack to your repositories
 
 Also JitPack and PDDL4J dependencies 
 
-
     <!--  JitPack dependency -->
     <dependency>
        <groupId>com.github.jitpack</groupId>
@@ -96,15 +100,23 @@ Also JitPack and PDDL4J dependencies
        <version>v3.6.0</version>
     </dependency>
 
-## Building PDDL4J
+You can also add the PDDL4J jar to your project via the classpath or via your IDE.
+
+### How to use the parser
+
+### How to use a planner
+
+### Launch your project
+
+For the project to run correctly, you must pass the following parameters to the JVM:
+
+> -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
+
+In the case where the domain and the problem are passed as argument, it is necessary to add as argument to your project the following line:
+
+> -o pddl/gripper/domain.pddl -f pddl/gripper/problem.pddl
 
 
-
-## Using PDDL4J
-
-### PDDL4J in user mode
-
-### PDDL4J in library mode
 
 The simplest use of pddl4j is as follow:
 ```java
@@ -150,22 +162,3 @@ The simplest use of pddl4j is as follow:
         }
     }
 ```
-
-Using this code, the VM options are the following:
-
-    -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
-
-and program arguments are the following:
-
-    -o pddl/gripper/domain.pddl -f pddl/gripper/problem.pddl
-
-
-You can also directly search for a plan from source code with the following command line
-
-With **Gradle**:
-
-    gradlew run -PArgs=-o,<DOMAIN FILE PATH>,-f,<PROBLEM FILE PATH>
-
-With **Java**:
-
-    java -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o <DOMAIN FILE PATH> -f <PROBLEM FILE PATH>
