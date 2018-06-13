@@ -1,7 +1,6 @@
 1. [Add Library](#add-library)
 2. [Simple Problem Solving](#simple-problem-solving)
 3. [Building PDDL4J](#building-pddl4j)
-4. [Tools](#tools)
 
 ## Add Library
 
@@ -18,7 +17,7 @@ First add JitPack to your repositories
 And add pddl4j to your dependencies
 
     dependencies {
-        compile("com.github.pellierd:pddl4j:v3.5.0")
+        compile("com.github.pellierd:pddl4j:v3.6.0")
     }
 
 With **Maven**:
@@ -46,7 +45,7 @@ Also JitPack and PDDL4J dependencies
     <dependency>
        <groupId>com.github.pellierd</groupId>
        <artifactId>pddl4j</artifactId>
-       <version>v3.5.0</version>
+       <version>v3.6.0</version>
     </dependency>
 
 
@@ -116,31 +115,36 @@ With **Java**:
 
     java -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.hsp.HSP -o <DOMAIN FILE PATH> -f <PROBLEM FILE PATH>
 
-
 ## Building PDDL4J
 
-To checkout the source and build:
+### Get PDDL4J
+Checkout the source from git repository:
 
     $ git clone https://github.com/pellierd/pddl4j.git
     $ cd pddl4j
-    $ ./gradlew build
 
-To do a clean build:
+### Build PDDL4J
+Build PDDL4J according to your need:
+* `$ ./gradlew jar`: Generate PDDL4J jar file. 
+* `$ ./gradlew javadoc`: Generate PDDL4J javadoc.
+* `$ ./gradlew build [options]`: Build PDDL4J.
+  * `-PnoCheckStyle`: skip checkstyle.
+  * `-Pfindbug`: include findbugs report.
+  * `-PnoTest`: skip tests.
 
-    $ ./gradlew clean build
+The different build stages are the following:
+1. Compile Javacc (used to generate the parser)
+2. Compile Java
+3. Generate jar file
+4. Checkstyle Main (automate the process of checking Java main code), report in _build/reports/checkstyle/main.xml_
+5. Checkstyle Test (automate the process of checking Java test code), report in _build/reports/checkstyle/test.xml_
+6. Findbug Main (use static analysis to look for bugs in Java main code), report in _build/reports/findbugs/main.xml_
+7. Findbug Test (use static analysis to look for bugs in Java test code), report in _build/reports/findbugs/test.xml_
+8. Test (use JUnit testing framework to test PDDL4J functions), report in _build/test-results/test_
 
-To skip planning test:
+### Clean PDDL4J
+Clean the workspace with:
 
-    $ ./gradlew build -DskipTests
+    $ ./gradlew clean
 
-Or to include findbugs report:
-
-    $ ./gradlew build -Pfindbug 
-
-## Tools
-
-For development process purpose and automated testing we are using Jenkins.
-You can find it at [http://pddl4j.imag.fr/jenkins/](http://pddl4j.imag.fr/jenkins/)
-
-In order to keep the code quality higher as possible we are using SonarQube quality gate.
-You can find quality reports at [http://pddl4j.imag.fr/sonar/](http://pddl4j.imag.fr/sonar/)
+This command remove _build_ folder, _out_ folder and the generated parser in the source code.
