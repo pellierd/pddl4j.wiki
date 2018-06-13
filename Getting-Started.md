@@ -1,13 +1,56 @@
 It is possible to use the PDDL4J library in three different ways depending on its needs:
-* In user mode: The user retrieves the library and compiles it via Gradle. He can then use the library to solve planning problems.
-* In library mode: The user integrates in his own tools the PDDL4J library allowing him to add planning functions to its software.
-* In developer mode: The user wants to contribute to the PDDL4J project to add new features (see the dedicated page [Contribute](https://github.com/pellierd/pddl4j/wiki/Contribute).
+* [In user mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-user-mode): The user retrieves the library and compiles it via Gradle. He can then use the library to solve planning problems.
+* [In library mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-library-mode): The user integrates in his own tools the PDDL4J library allowing him to add planning functions to its software.
+* In developer mode: The user wants to contribute to the PDDL4J project to add new features (see the [Contribute](https://github.com/pellierd/pddl4j/wiki/Contribute) dedicated page).
 
-## Using PDDL4J
+## PDDL4J in user mode  
 
-## PDDL4J in In user mode  
+### Get PDDL4J
+Checkout the source from git repository:
 
-## Add Library
+    $ git clone https://github.com/pellierd/pddl4j.git
+    $ cd pddl4j
+
+### Build PDDL4J
+Build PDDL4J according to your need:
+* `$ ./gradlew jar`: Generate PDDL4J jar file. 
+* `$ ./gradlew javadoc`: Generate PDDL4J javadoc.
+* `$ ./gradlew build [options]`: Build PDDL4J.
+  * `-PnoCheckStyle`: skip checkstyle.
+  * `-Pfindbug`: include findbugs report.
+  * `-PnoTest`: skip tests.
+
+The different build stages are the following:
+1. Compile Javacc (used to generate the parser)
+2. Compile Java
+3. Generate jar file
+4. Checkstyle Main (automate the process of checking Java main code), report in _build/reports/checkstyle/main.xml_
+5. Checkstyle Test (automate the process of checking Java test code), report in _build/reports/checkstyle/test.xml_
+6. Findbug Main (use static analysis to look for bugs in Java main code), report in _build/reports/findbugs/main.xml_
+7. Findbug Test (use static analysis to look for bugs in Java test code), report in _build/reports/findbugs/test.xml_
+8. Test (use JUnit testing framework to test PDDL4J functions), report in _build/test-results/test_
+
+### Use PDDL4J
+
+Planners are available in the "planners" package of the distribution. For instance, this archive contains a simple planner based on A* search strategy called HSP. To launch this planner use the following command line:
+
+> java -javaagent:build/libs/pddl4j-3.6.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl
+
+> java -jar build/libs/pddl4j-3.6.0.jar -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl
+
+Or use the gradle run command:
+> gradle run -PArgs=-o,pddl/blocksworld/domain.pddl,-f,pddl/blocksworld/p15.pddl
+
+Note: A set of planning problems is available in the web site of the international planning competition: [IPC](http://ipc.icaps-conference.org).
+
+### Clean PDDL4J
+Clean the workspace with:
+
+    $ ./gradlew clean
+
+This command remove _build_ folder, _out_ folder and the generated parser in the source code.
+
+## PDDL4J in library mode 
 
 The library is not available from maven repository. In order to include PDDL4J dependency to your project use the [JitPack](https://jitpack.io/) package repository for Git.
 
@@ -55,37 +98,7 @@ Also JitPack and PDDL4J dependencies
 
 ## Building PDDL4J
 
-### Get PDDL4J
-Checkout the source from git repository:
 
-    $ git clone https://github.com/pellierd/pddl4j.git
-    $ cd pddl4j
-
-### Build PDDL4J
-Build PDDL4J according to your need:
-* `$ ./gradlew jar`: Generate PDDL4J jar file. 
-* `$ ./gradlew javadoc`: Generate PDDL4J javadoc.
-* `$ ./gradlew build [options]`: Build PDDL4J.
-  * `-PnoCheckStyle`: skip checkstyle.
-  * `-Pfindbug`: include findbugs report.
-  * `-PnoTest`: skip tests.
-
-The different build stages are the following:
-1. Compile Javacc (used to generate the parser)
-2. Compile Java
-3. Generate jar file
-4. Checkstyle Main (automate the process of checking Java main code), report in _build/reports/checkstyle/main.xml_
-5. Checkstyle Test (automate the process of checking Java test code), report in _build/reports/checkstyle/test.xml_
-6. Findbug Main (use static analysis to look for bugs in Java main code), report in _build/reports/findbugs/main.xml_
-7. Findbug Test (use static analysis to look for bugs in Java test code), report in _build/reports/findbugs/test.xml_
-8. Test (use JUnit testing framework to test PDDL4J functions), report in _build/test-results/test_
-
-### Clean PDDL4J
-Clean the workspace with:
-
-    $ ./gradlew clean
-
-This command remove _build_ folder, _out_ folder and the generated parser in the source code.
 
 ## Using PDDL4J
 
