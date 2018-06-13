@@ -1,6 +1,6 @@
 1. [Add Library](#add-library)
 2. [Building PDDL4J](#building-pddl4j)
-3. [Simple Problem Solving](#simple-problem-solving)
+3. [Using PDDL4J](#using-pddl4j)
 
 ## Add Library
 
@@ -82,7 +82,11 @@ Clean the workspace with:
 
 This command remove _build_ folder, _out_ folder and the generated parser in the source code.
 
-## Simple Problem Solving
+## Using PDDL4J
+
+### PDDL4J in user mode
+
+### PDDL4J in library mode
 
 The simplest use of pddl4j is as follow:
 ```java
