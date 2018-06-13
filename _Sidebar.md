@@ -6,4 +6,3 @@
   * [A real industrial use case](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
 * [A tutorial to develop your own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner)
 * [Application & Service](https://github.com/pellierd/pddl4j/wiki/Application-&-Service)
-* [FAQ](https://github.com/pellierd/pddl4j/wiki/)
