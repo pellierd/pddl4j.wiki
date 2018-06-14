@@ -96,9 +96,9 @@ In PDDL, we write:
 # The Predicates
 
 We will use the following predicates:
-* in-city(loc, city) - true iff a place _loc_ is in the city _city_
-* at(obj, loc) - true iff a physical object _obj_ is at place _loc_ 
-* in(pkg, veh) - true iff the a package _pkg_ is in a vehicle _veh_ 
+* _in-city(loc, city)_ - true iff a place _loc_ is in the city _city_
+* _at(obj, loc)_ - true iff a physical object _obj_ is at place _loc_ 
+* _in(pkg, veh)_ - true iff the a package _pkg_ is in a vehicle _veh_ 
 
 In PDDL, question marks are used for variables:
 ```
@@ -124,11 +124,7 @@ The initial state is a set of ground predicates. A predicate is ground iff all t
 
 # The Goal Specification
 
-Goal specification :
-* _at(p1, north)_ and _at(p2, south)_ must be true.
-* Everything else we don’t care about.
-
-In PDDL :
+The goal is to have _at(p1, north)_ and _at(p2, south)_ in the final state (no matter the truth value of the other predicates). In PDDL, we write:
 ```
 (:goal (and (at p1 north) 
             (at p2 south))
