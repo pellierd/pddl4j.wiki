@@ -10,7 +10,7 @@ The components of PDDL files are:
 * **Requirements:** defining levels of abstraction in the language, e.g., "STRIPS", temporal, probabilistic effects etc.
 * **Types:** sets of the things of interest in the world,
 * **Objects:** instances of types,
-* **Predicates:** Properties of objects that can be true or false,
+* **Predicates:** Facts about objects that can be true or false,
 * **Initial state** of the world: before starting the planning process,
 * **Goal:** properties of the world true in goal states and achieved after the planning process,
 * **Actions/Operators:** ways of changing states of the world and going from the initial state to goal states.
