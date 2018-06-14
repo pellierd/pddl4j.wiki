@@ -182,7 +182,7 @@ The method ```isSovable()``` does a time-polynomial test asserting whether a sol
 
 ### How to use a planner
 
-As the planning problem is instantiated, simplified and solvable, we can use a planner to search for a solution. The simplest way to use a planner is as follow:
+As the planning problem is instantiated, simplified and solvable, we can use a planner to search for a solution. The simplest way to do this is to call the ```search(codedProblem)``` method from the planner (which take the coded problem as a parameter):
 
 ```java
 final HSP planner = new HSP();
