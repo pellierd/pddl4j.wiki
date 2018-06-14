@@ -4,8 +4,9 @@ The objective of this tutorial is to design a simple planner based on A* search.
   2. [Create the main class of our planner](#step-2-create-the-main-class-of-our-planner)
   3. [Get the planner arguments from the command line](#step-3-get-the-planner-arguments-from-the-command-line)
   4. [Create an instance of your planner](#step-4-create-an-instance-of-your-planner)
-  5. [Parse and encode the PDDL domain and problem files](#step-5-parse-and-encode-the-pddll-domain-and-problem-files)
-    5-1. [Parse the PDDL domain and the problem files](#step-5-1-parse-the-pddl-domain-and-the-problem-files)
+  5. [Parse and encode the PDDL domain and problem files](#step-5-parse-and-encode-the-pddl-domain-and-problem-files)
+    
+5-1. [Parse the PDDL domain and the problem files](#step-5-1-parse-the-pddl-domain-and-the-problem-files)
     * Step 5.2 Instantiate and encode the planning problem
   * Step 6. Searching for a solution plan
   * Step 7. Get and print the solution plan
