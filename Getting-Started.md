@@ -112,7 +112,7 @@ final ProblemFactory factory = ProblemFactory.getInstance();
 
 This class allows you to :
   1. Parse the PDDL domain and the problem files to check the syntax
-  2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
+  2. Instantiate and encode the planning problem in a compact manner for the search.
 
 The parsing is done by using the code below:
 
@@ -138,9 +138,7 @@ In the previous example, both domain and problem are files passed in parameters 
 
 > **Warning.** This method can throw an IOException produced by failed or interrupted I/O operations. 
 
-The PDDL parser in PDDL4J implements PDDL 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files. So, it can be interesting to display the errors and the warnings detected by the parser. To do this you have to use the class [ErrorManager](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). An instance of this class is returned by the method ```parse()``` given above.
-
-To do this, simply add the following code:
+The PDDL parser in PDDL4J implements PDDL 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files. So, it can be interesting to display the errors and the warnings detected by the parser. To do this you have to use the class [ErrorManager](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html) (an instance of this class is returned by the method ```parse()``` given above) and simply add the following code:
 
 ```java
 if (!errorManager.isEmpty()) {
@@ -184,14 +182,11 @@ The method ```isSovable()``` does a time-polynomial test asserting whether a sol
 
 ### How to use a planner
 
-As the planning problem is instantiated, simplified and solvable, we can use a planner to search for a solution.
+As the planning problem is instantiated, simplified and solvable, we can use a planner to search for a solution. The simplest way to use a planner is as follow:
 
-The simplest use of pddl4j is as follow:
 ```java
-// Create the planner
 final HSP planner = new HSP();
 
-// Search for a solution plan
 final Plan plan = planner.search(pb);
 if (plan != null) {
     System.out.println("Found plan as follows:");
@@ -200,6 +195,15 @@ if (plan != null) {
     System.out.println("No plan found.");
 }
 ```
+
+Actually, two planner are implemented in PDDL4J:
+* HSP (Heuristic Search Planner) with AStar search strategy.
+* FF (Fast Forward Planner) with Enforced Hill Climbing and Greedy Best First Search search strategies.
+
+Each planner can be created as follow:
+* ```HSP planner = new HSP()``` with default parameters.
+* ```HSP planner = new HSP(statisticState, traceLevel)``` where *statisticState* is the boolean to generate statistics  and *traceLevel* is the trace level of the planner.
+* ```HSP planner = new HSP(timeout, heuristicType, weight, statisticState, traceLevel)``` where *timeout* is the time out of the planner, *heuristicType* is the heuristic to use to solve the planning problem and *weight* is the weight used by the heuristic.
 
 ### How to use a search strategy
 
