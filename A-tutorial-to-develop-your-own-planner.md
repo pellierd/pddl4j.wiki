@@ -1,6 +1,6 @@
 The objective of this tutorial is to design a simple planner based on A* search. 
 
-  * Step 1. Create a simple Java project with PDDL4J
+  * [Step 1. Create a simple Java project with PDDL4J](#step-1-create-a-simple-java-project-with-pddl4j)
   * Step 2. Create the main class of our planner
   * Step 3. Get the planner arguments from the command line
   * Step 4. Create an instance of your planner
