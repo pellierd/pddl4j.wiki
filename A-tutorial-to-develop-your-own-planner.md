@@ -27,8 +27,8 @@ Then, create the sub-directories of your project
 
 Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 ```
-> wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-3.6.0.jar \\
-       -O lib/pddl4j-3.6.0.jar
+> wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-3.6.0.jar
+> mv pddl4j-3.6.0.jar lib/pddl4j-3.6.0.jar
 ```
 
 You are now ready to write your own A* planner.
@@ -107,13 +107,13 @@ public final class ASP extends AbstractStateSpacePlanner {
 
 The class ASP extends the abstract class [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html) that contains the basic methods of any planners based on state space search. Two methods must be implemented:
   1. The method ```search()``` is an abstract method the class  [AbstractStateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/statespace/AbstractStateSpacePlanner.html). This method takes as parameter an instance of the class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) class which contains all the information related to the problem to solve and returns a solution [Plan](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/Plan.html) if it exists or ```null``` otherwise.
-  2. The method ```main()``` is the main method of the planner. The method takes as parameter a array of strings that contains the command line arguments. 
+  2. The method ```main()``` is the main method of the planner. The method takes as parameter an array of strings that contains the command line arguments. 
 
 Before writing the search algorithm let's first look at how to get the arguments from the command line. 
 
 ## Step 3. Get the planner arguments from the command line
 
-Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. Both files domain and problem relie on PDDL (Planning Domain Description Language). For those who are not familiar with PDDL, first have a look to the tutorial [Getting started with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL). The domain file is specified with the option ```-o``` and the problem with the option ```-f```. 
+Our planner takes as inputs at least a domain file that contains the description of the planning operators and a problem file that define the initial state and the goal to reach. Both files domain and problem rely on PDDL (Planning Domain Description Language). For those who are not familiar with PDDL, first have a look to the tutorial [Getting started with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL). The domain file is specified with the option ```-o``` and the problem with the option ```-f```. 
 
 Three optional inputs are also available:
   1. ```-w``` to specify the weight of the heuristic used in the search procedure (preset to 1.0).
@@ -139,9 +139,16 @@ private static void printUsage() {
 }
 ```
 
-> **Note.** Every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
+> **Note.** Every planner can get a logger instance. This logger is based on [Log4j](https://logging.apache.org/log4j/) library developed by Apache and specialized in logging. A great benefit of Log4j is that different levels of logging can be set for your planner. The levels are hierarchical and are as follows: TRACE, DEBUG, INFO, WARN, ERROR, and FATAL. Have a look to the web site of [Log4j](https://logging.apache.org/log4j/) for more details.
 
 The code below parses the command line and return the planner's arguments in a Properties object or null is an invalid argument is encountered. To use it, add the method in your class ASP.
+```java
+import fr.uga.pddl4j.planners.Planner;
+import fr.uga.pddl4j.planners.statespace.StateSpacePlanner;
+
+import java.io.File;
+import java.util.Properties;
+```
 
 ```java
 /**
@@ -182,7 +189,6 @@ private static Properties parseCommandLine(String[] args) {
 ```
 
 Now, you just have to call the methods in the main method of your class ASP. If an error occurs when parsing arguments the method ```printUsage()``` is called and the planner exits.
-
 ```java
   final Properties arguments = ASP.parseCommandLine(args);
   if (arguments == null) {
@@ -194,15 +200,19 @@ Now, you just have to call the methods in the main method of your class ASP. If 
 ## Step 4. Create an instance of your planner
  
 All the arguments of your planner are correctly parsed and stored in a Properties object. Thus, we can create an instance of the planner with the parsed arguments. To do it add the following code in method ```main()``` of the class ASP:
-
 ```java
-final ASP planner = new ASP();
-planner.setTimeOut((int) arguments.get(Planner.TIMEOUT));
-planner.setWeight((double) arguments.get(StateSpacePlanner.WEIGHT));
-planner.setHeuristicType(Heuristic.Type.FAST_FORWARD);
+import fr.uga.pddl4j.heuristics.relaxation.Heuristic;
 ```
 
-The java instructions create a new instance of ASP and set the planner parameters: the search timeout, the heuristic weight, and the heuristic to used to guide the search. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. 
+```java
+final int timeOut = (int) arguments.get(Planner.TIMEOUT);
+final Heuristic.Type heuristic = Heuristic.Type.FAST_FORWARD;
+final double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);
+
+final ASP planner = new ASP(timeOut, heuristic, weight);
+```
+
+The java instructions create a new instance of ASP and set the planner parameters: The search timeout, the heuristic to used to guide the search and the heuristic weight. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. 
 
 > **Note.** 
 >  * A heuristic is a function that estimates the remaining distance to the goal. In order to find this estimation an heuristic function tries to solve a relaxed problem.
@@ -211,6 +221,9 @@ The java instructions create a new instance of ASP and set the planner parameter
 ## Step 5. Parse and encode the PDDL domain and problem files
 
 All preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. A instance of this class can be obtained with the following java instruction:
+```java
+import fr.uga.pddl4j.planners.ProblemFactory;
+```
 
 ```java
 final ProblemFactory factory = ProblemFactory.getInstance();
@@ -223,6 +236,11 @@ This class allows you to :
 ### Step 5.1 Parse the PDDL domain and the problem files
 
 The parsing is done by adding the code below to your method ```main()```:
+```java
+import fr.uga.pddl4j.parser.ErrorManager;
+
+import java.io.IOException;
+```
 
 ```java
 File domain = (File) arguments.get(Planner.DOMAIN);
@@ -231,8 +249,7 @@ ErrorManager errorManager = null;
 try {
   errorManager = factory.parse(domain, problem);
 } catch (IOException e) {
-  Planner.getLogger().trace("\nunexpected error when parsing the PDDL 
-                              planning problem description.");
+  Planner.getLogger().trace("\nunexpected error when parsing the PDDL planning problem description.");
   System.exit(0);
 }
 ```
@@ -313,7 +330,7 @@ Planner.getLogger().trace("\nencoding problem done successfully ("
         		    + pb.getOperators().size() + " ops, "
         		    + pb.getRelevantFacts().size() + " facts)\n");
 ```
-We're almost there. We will now be able to focus on the ```search()``` procedure.  But before we have to check that the planning problem instantiated and simplified is alway solvable. This can be tested by adding the following instruction:
+We're almost there. We will now be able to focus on the ```search()``` procedure. But before we have to check that the planning problem instantiated and simplified is always solvable. This can be tested by adding the following instruction:
 
 ```java
 if (!pb.isSolvable()) {
@@ -327,13 +344,17 @@ The method ```isSovable()``` does a time-polynomial test asserting whether a sol
 > **TO DO** 
 >  * To verify that you have reached this milestone, compile and re-run your planner on the logistics domain. 
 >  * Remove the truck object from the PDDL problem file. What happen ? 
->     * To display internal information on the preprocessing done by the method ```encode()```, use the method ```setTraceLevel()```of the class [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html). 
+>  * To display internal information on the preprocessing done by the method ```encode()```, use the method ```setTraceLevel()```of the class [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html). 
 
 ## Step 6. Searching for a solution plan
 
 You finally think we're here. How write my search procedure ? Two possibilities or the search procedure you want to use already exists in PDDL4J. In this case, it's extremely simple just call the right procedure in the ```search()```method. Otherwise, you have to write your own procedure. Let us first consider the first case. The second will consider in last part of this tutorial.
 
-All the search strategies for state space planning already implemented in PDDL4J are available in the package [fr.uga.pddl4j.planners.statespace.search.strategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). In our case, we would like to use the [AStar]() search strategies. Thus, your ```search()``` must look like as follow:
+All the search strategies for state space planning already implemented in PDDL4J are available in the package [fr.uga.pddl4j.planners.statespace.search.strategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). In our case, we would like to use the [AStar](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/search/strategy/AStar.html) search strategies. Thus, your ```search()``` must look like as follow:
+```java
+import fr.uga.pddl4j.planners.statespace.search.strategy.AStar;
+import fr.uga.pddl4j.planners.statespace.search.strategy.StateSpaceStrategy;
+```
 
 ```java
 /**
@@ -351,6 +372,11 @@ public Plan search(final CodedProblem problem) {
 }
 ```
 First, we create an instance of the search strategy for the problem to solve and then, we try to find a plan for this problem. If you need to get the solution node find by the search strategy you can also write:
+```java
+import fr.uga.pddl4j.planners.statespace.search.strategy.AStar;
+import fr.uga.pddl4j.planners.statespace.search.strategy.Node;
+import fr.uga.pddl4j.planners.statespace.search.strategy.StateSpaceStrategy;
+```
 
 ```java
 /**
@@ -364,17 +390,18 @@ public Plan search(final CodedProblem problem) {
   int timeout = (int) this.arguments.get(Planner.TIMEOUT);
   double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);         
   StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
-  Node goalNode = astar.searchSolutionNode();
-  Planner.getLogger.trace(problem.toString(goalNode);
-  return astar.extractPlan(goal);
+  Node goalNode = astar.searchSolutionNode(problem);
+  Planner.getLogger().trace(problem.toString(goalNode);
+  return astar.extractPlan(goalNode, problem);
 }
 ```
 
-## Step 7. Print the solution plan
+## Step 7. Get and print the solution plan
 
-To print the solution plan found or the absence of a solution plan you can add the following instruction in the method ```main()```of your planner. 
+To get and print the solution plan found or the absence of a solution plan you can add the following instruction in the method ```main()```of your planner. 
 
 ```java
+final Plan plan = planner.search(pb);
 if (plan != null) {
   // Print plan information
   Planner.getLogger().trace(String.format("%nfound plan as follows:%n%n" + pb.toString(plan)));
@@ -390,6 +417,9 @@ if (plan != null) {
 ## Step 8. Measure time and memory used
 
 Measure time and memory used could be very useful to compare different planners and search strategies. All planners  of PDDL4J have an object [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) that allows you to store or get information about the execution. If you use a planner already available in PDDL4J, nothing has to be done. You have just to get of instance of the [Statistics](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/Statistics.html) object and print the information you want. For instance, you can add this code at the end of the method ```main()``` of your planner: 
+```java
+import fr.uga.pddl4j.planners.Statistics;
+```
 
 ```java
 // Get the runtime information from the planner
@@ -409,28 +439,31 @@ Planner.getLogger().trace(String.format("              %8.2f MBytes for searchin
 Planner.getLogger().trace(String.format("              %8.2f MBytes total%n%n%n", memory/(1024.0*1024.0)));
 ```
 
-But in our case, we have to fill in this information, because we develop our own planner. Consider the code to mesure the time spent searching a plan for problem and store the information, you will write:
+But in our case, we have to fill in this information, because we develop our own planner. Consider the code to measure the time spent searching a plan for problem and store the information, you will write:
 
 ```java
 long begin = System.currentTimeMillis();
-planner.search(pb);
+final Plan plan = planner.search(pb);
 planner.getStatistics().setTimeToSearch(System.currentTimeMillis() - begin);
 ```
 
-Now, if you want to mesure the memory used by a [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html): 
-
+Now, if you want to measure the memory used by a [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html): 
 ```java
-planner.getStatistics().setMemoryUsedForProblemRepresentation(MemoryAgent.deepSizeOf(pb));
+import fr.uga.pddl4j.util.MemoryAgent;
 ```
 
-The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/MemoryAgent.html) computes an approximation of the size of any java object. To use it you have to set of new argument ```-javaagent``` to your JVM at runtime.  The command ligne to run you planner is now:
+```java
+planner.getStatistics().setMemoryUsedForProblemRepresentation(MemoryAgent.getDeepSizeOf(pb));
+```
+
+The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/MemoryAgent.html) computes an approximation of the size of any java object. To use it you have to set of new argument ```-javaagent``` to your JVM at runtime.  The command line to run you planner is now:
 
 ```
 > java -javaagent:lib/pddl4j-3.6.0.jar -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
 
 > **TO DO** 
->  Modify the method ```main()```of your planner to store the following runtime informations:
+>  Modify the method ```main()```of your planner to store the following runtime information:
 >    1. the parsing time 
 >    2. the encoding time
 >    3. the searching time
