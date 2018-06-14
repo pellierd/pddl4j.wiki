@@ -489,7 +489,7 @@ The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/inde
 
 Before writing your own A* search strategy, you need to create a class Node. This class represents a node of search tree  developed by A*.
 
-### Stem 9.1 Writing your own class Node
+### Step 9.1 Writing your own class Node
 
 For state space planning a Node is a data structure with 5 components:
   1. A state, i.e., the state in the state space to which the node corresponds;
@@ -552,7 +552,7 @@ public final class Node extends BitState {
 
 > **Note.** For those who want to go faster, you can download the complete Node class [here](http://pddl4j.imag.fr/repository/wiki/Node.java).
 
-### Stem 9.2 Writing your own A* search 
+### Step 9.2 Writing your own A* search 
 
 [A*](https://en.wikipedia.org/wiki/A*_search_algorithm) is an informed search algorithm, or a best-first search, meaning that it solves problems by searching among all possible paths to the solution (goal) for the one that incurs the smallest cost (least distance travelled, shortest time, etc.), and among these paths it first considers the ones that appear to lead most quickly to the solution. It is formulated in terms of weighted graphs: starting from a specific node of a graph, it constructs a tree of paths starting from that node, expanding paths one step at a time, until one of its paths ends at the predetermined goal node (see the [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) for more details).
 
