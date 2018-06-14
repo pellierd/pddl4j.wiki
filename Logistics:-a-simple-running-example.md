@@ -13,7 +13,7 @@ We will use this domain to illustrate how to represent a planning task in PDDL.
 
 In logistics, there are trucks and planes that can move packages between different airports and cities. We assume that in the initial state there is a truck in Paris airport. A plane and two packages are in London airport. Paris has two places : south and north. The goal is to have one package in the north location and the other one in the south location.
 
-Create two text files respectively called ```logistics_domain.pddl``` and ```logistics_problem.pddl```. You can choose whatever text editor you want.
+Create two text files respectively called ```logistics_domain.pddl``` and ```logistics_p0.pddl```. You can choose whatever text editor you want.
 
 Remember that PDDL requires two files:
 1. A **domain file** for requirements, types, predicates and actions.
@@ -48,11 +48,11 @@ where:
 
 # The Requirements
 
-Requirements :
-* STRIPS : operators description used only positive preconditions and can have positive and negative effects. Everything else is not allowed.
-* typing : Things of the world can be typed.
+The requirements for this logistics example are:
+* strips : the actions will only use positive preconditions (predicates that must be true in the current state to trigger actions) and deterministic effects (effects that necessarily follow action triggering). Nothing else is allowed.
+* typing : we will use "types" like in OO programming to represent sets of objects in the world.
 
-In PDDL :
+In ```logistics_domain.pddl``` file, write :
 ```
 (:requirements :strips :typing)
 ```
