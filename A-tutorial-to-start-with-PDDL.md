@@ -13,7 +13,7 @@ The components of PDDL files are:
 * **Predicates:** Properties of objects that can be true or false,
 * **Initial state** of the world: before starting the planning process,
 * **Goal:** properties of the world true in goal states and achieved after the planning process,
-* **Actions/Operators:** Ways of changing states of the world and going from the initial state to goal states.
+* **Actions/Operators:** ways of changing states of the world and going from the initial state to goal states.
 
 # How to Put the Pieces Together?
 
