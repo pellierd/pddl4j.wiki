@@ -109,7 +109,7 @@ In PDDL, question marks are used for variables:
 
 # The Initial state
 
-The initial state is a set of ground predicates. A predicate is ground iff all the variables are bound to objects. The ground predicates in the initial state represent true facts
+The initial state is a set of ground predicates. A predicate is ground iff all the variables are bound to objects. The ground predicates in the initial state represent true facts in this state. Any fact that is not represented in a state is false:
 ```
 (:init (in-city cdg paris)
        (in-city lhr london)
