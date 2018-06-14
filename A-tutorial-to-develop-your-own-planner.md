@@ -6,8 +6,8 @@ The objective of this tutorial is to design a simple planner based on A* search.
   4. [Create an instance of your planner](#step-4-create-an-instance-of-your-planner)
   5. [Parse and encode the PDDL domain and problem files](#step-5-parse-and-encode-the-pddl-domain-and-problem-files)
   6. [Searching for a solution plan](#step-6-searching-for-a-solution-plan)
-  7. [Get and print the solution plan)(#step-7-get-and-print-the-solution-plan)
-  8. [Measure time and memory used)(#step-8-measure-time-and-memory-used)
+  7. [Get and print the solution plan](#step-7-get-and-print-the-solution-plan)
+  8. [Measure time and memory used](#step-8-measure-time-and-memory-used)
   9. [Write your own A* search strategy](#step-9-write-your-own-A*-search-strategy)
 
 ## Pre-requisite Installations
