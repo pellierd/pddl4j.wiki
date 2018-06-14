@@ -262,7 +262,6 @@ The result will be as follows:
 
 ***
 
-***
 #### TODO: Run the example using the binary distribution of PDD4J: 
 
    1. Open a terminal  
@@ -325,12 +324,12 @@ found plan as follows:
 
 plan total cost: 11,00
 
-time spent:     0,09 seconds parsing 
+time spent:   0,09 seconds parsing 
                 0,03 seconds encoding 
                 0,01 seconds searching
                 0,13 seconds total time
 
-memory used:    0,02 MBytes for problem representation
+memory used:  0,02 MBytes for problem representation
                 0,01 MBytes for searching
                 0,03 MBytes total
 
