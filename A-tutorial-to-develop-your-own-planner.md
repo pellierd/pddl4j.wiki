@@ -391,7 +391,7 @@ public Plan search(final CodedProblem problem) {
   double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);         
   StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
   Node goalNode = astar.searchSolutionNode(problem);
-  Planner.getLogger().trace(problem.toString(goalNode);
+  Planner.getLogger().trace(problem.toString(goalNode));
   return astar.extractPlan(goalNode, problem);
 }
 ```
