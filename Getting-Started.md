@@ -205,15 +205,29 @@ Each planner can be created as follow:
 * ```HSP planner = new HSP(statisticState, traceLevel)``` where *statisticState* is the boolean to generate statistics  and *traceLevel* is the trace level of the planner.
 * ```HSP planner = new HSP(timeout, heuristicType, weight, statisticState, traceLevel)``` where *timeout* is the time out of the planner, *heuristicType* is the heuristic to use to solve the planning problem and *weight* is the weight used by the heuristic.
 
+You can also use [PlannerFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/StateSpacePlannerFactory.html) class which return a planner according to the [Name](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/Planner.Name.html) given in parameter.
+
+```java
+final StateSpacePlannerFactory stateSpacePlannerFactory = StateSpacePlannerFactory.getInstance();
+
+final Planner planner = stateSpacePlannerFactory.getPlanner(plannerName, timeout,
+                heuristicType, weight, saveStats, traceLevel);
+```
+
+As for planners below, the planner factory create planner according to the parameters set:
+* ```stateSpacePlannerFactory.getPlanner(plannerName);```
+* ```stateSpacePlannerFactory.getPlanner(plannerName, statisticState, traceLevel);```
+* ```stateSpacePlannerFactory.getPlanner(plannerName, timeout, heuristicType, weight, statisticState, traceLevel);```
+
 ### How to use a search strategy
 
 ### Launch your project
 
-For the project to run correctly, you must pass the following parameters to the JVM:
+For the project to run properly with memory inspection, you must pass the following parameters to the JVM:
 
-> -javaagent:build/libs/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
+> -javaagent:path/to/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
 
-In the case where the domain and the problem are passed as argument, it is necessary to add as argument to your project the following line:
+In the case where the domain and the problem are passed as argument, it is necessary to add as arguments to your project the following line:
 
 > -o pddl/gripper/domain.pddl -f pddl/gripper/problem.pddl
 
