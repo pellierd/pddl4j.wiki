@@ -133,14 +133,11 @@ The goal is to have _at(p1, north)_ and _at(p2, south)_ in the final state (no m
 
 # The Operators
 
+In this tutorial, we will use indifferently the words "action" and "operator" (though in planning community, actions are ground operators). Operators are the means to change the states of the world. 
+
 ## Load Truck Operator
 
-Action/Operator :
-* **Description** : Load an package _kg_ in a truck _truck_ at a place _loc_.
-* **Precondition** : _at(pkg, loc)_ and _at(truck, loc)_ must be true.
-* **Effect** : _in(pkg, truck)_ becomes true and _at(pkg, loc)_ becomes false. Everything else doesn’t change.
-
-In PDDL :
+For instance, in the logistics domain, a truck can be loaded... And to load a truck, we need a package _kg_ and a truck _truck_ at a place _loc_. To load _kg_ in _truck_, these two objects must be at the same place _loc_. The effects of loading _kg_ in _truck_ are that _in(pkg, truck)_ becomes true and _at(pkg, loc)_ becomes false. Any other fact in the current state does not change:
 ```
 (:action load-truck
     :parameters (?pkg - package ?truck - truck ?loc - place)
@@ -152,13 +149,13 @@ In PDDL :
 ## Load Airplane Operator
 
 Action/Operator :
-* **Description** : Load an object _pkg_ in a airplane _airplane_ at a place _loc_.
-* **Precondition** : _at(pkg, loc)_ and _at(airplane, loc)_ must be true.
-* **Effect** : _in(pkg, airplane)_ becomes true and _at(airplane, loc)_ becomes false. Everything else doesn’t change.
+* **Description** : Load a package _pkg_ in an airplane _airplane_ at a place _loc_,
+* **Precondition** : _at(pkg, loc)_ and _at(airplane, loc)_ must be true,
+* **Effect** : _in(pkg, airplane)_ becomes true and _at(airplane, loc)_ becomes false.
 
-In PDDL :
+In PDDL:
 ```
-(:action loadd-airplane
+(:action load-airplane
    :parameters (?pkg - package ?airplane - airplane ?loc - place)
    :precondition (and (at ?pkg ?loc) (at ?airplane ?loc))
    :effect (and (not (at ?pkg ?loc)) (in ?pkg ?airplane))
@@ -168,11 +165,11 @@ In PDDL :
 ## Unload Truck Operator
 
 Action/Operator :
-* **Description** : Unload a package _pkg_ in a truck _truck_ at a place _loc_.
-* **Precondition** : _in(pkg, truck)_ and _at(truc, loc)_ must be true.
-* **Effect** : _at(pkg, loc)_ becomes true _in(pkg, truck)_ becomes false. Everything else doesn’t change.
+* **Description** : Unload a package _pkg_ in a truck _truck_ at a place _loc_,
+* **Precondition** : _in(pkg, truck)_ and _at(truc, loc)_ must be true,
+* **Effect** : _at(pkg, loc)_ becomes true and _in(pkg, truck)_ becomes false.
 
-In PDDL :
+In PDDL:
 ```
 (:action unload-truck
    :parameters (?pkg - package ?truck - truck ?loc - place)
@@ -184,11 +181,11 @@ In PDDL :
 ## Unload Airplane Operator
 
 Action/Operator :
-* **Description** : Unload a package _pkg_ in a airplane _airplane_ at a place _loc_.
-* **Precondition** : _in(pkg, airplane)_ and _at(airplane, loc)_ must be true.
-* **Effect** : _at(pkg, loc)_ becomes true _in(pkg, airplane)_ becomes false. Everything else doesn’t change.
+* **Description** : Unload a package _pkg_ in an airplane _airplane_ at a place _loc_,
+* **Precondition** : _in(pkg, airplane)_ and _at(airplane, loc)_ must be true,
+* **Effect** : _at(pkg, loc)_ becomes true and _in(pkg, airplane)_ becomes false.
 
-In PDDL :
+In PDDL:
 ```
  (:action unload-airplane
   :parameters (?pkg - package ?airplane - airplane ?loc - place)
@@ -200,11 +197,11 @@ In PDDL :
 ## Fly-airplane Operator
 
 Action/Operator :
-* **Description** : Fly airplane _pkg_ from a location _loc-from_ to a location _loc-to_.
-* **Precondition** : _at(pkg, loc-from)_ must be true.
-* **Effect** : _at(pkg, loc-to)_ becomes true and _at(p, loc-from)_ becomes false. Everything else doesn’t change.
+* **Description** : Fly airplane _pkg_ from a location _loc-from_ to a location _loc-to_,
+* **Precondition** : _at(pkg, loc-from)_ must be true,
+* **Effect** : _at(pkg, loc-to)_ becomes true and _at(p, loc-from)_ becomes false.
 
-In PDDL :
+In PDDL:
 ```
 (:action fly-airplane
     :parameters (?airplane - airplane ?loc-from - airport ?loc-to - airport)
