@@ -470,7 +470,7 @@ The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/inde
 >    4. the memory used to store the coded problem
 >    5. the memory used to store the search space
 
-### Step 9. Write your own A* search strategy
+## Step 9. Write your own A* search strategy
 
 Before writing your own A* search strategy, you need to create a class Node. This class represents a node of search tree  developed by A*.
 
