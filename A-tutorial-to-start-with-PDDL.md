@@ -57,4 +57,4 @@ Examples are available in these repositories: [Logistics](https://github.com/pel
 
 # What's next?
 
-Newbies in PDDL should start by doing the [Simple Running Example Tutorial](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example). Advanced readers can go directly to the [Industrial Use case Tutorial](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
+Newbies in PDDL should start by doing the [Simple Running Example](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example). Advanced readers can go directly to the [Industrial Use Case](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
