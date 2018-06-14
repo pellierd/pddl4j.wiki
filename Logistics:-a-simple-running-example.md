@@ -16,7 +16,7 @@ In logistics, there are trucks and airplanes that can move packages between diff
 Create two text files respectively called ```logistics.pddl``` and ```problem.pddl```. You can choose whatever text editor you want.
 
 Remember that PDDL requires two files:
-1. A **domain file** for requirements, types, predicates and actions.
+1. A **domain file** for requirements, types, predicates and actions,
 2. A **problem file** for objects, initial state and goal specification.
 
 The domain file is like this:
