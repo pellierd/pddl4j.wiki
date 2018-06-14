@@ -220,5 +220,5 @@ In the case where the domain and the problem are passed as argument, it is neces
 ### Go further
 
 * [How to create your how planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner) 
-* [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/
+* [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
