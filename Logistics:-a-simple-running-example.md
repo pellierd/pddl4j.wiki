@@ -11,7 +11,7 @@
 
 We will use this domain to illustrate how to represent a planning task in PDDL.
 
-In logistics, there are trucks and planes that can move packages between different airports and cities. We assume that in the initial state there is a truck in Paris airport. A plane and two packages are in London airport. Paris has two places : south and north. The goal is to have one package in the north location and the other one in the south location.
+In logistics, there are trucks and airplanes that can move packages between different airports and cities. We assume that in the initial state there is a truck in Paris airport. An airplane and two packages are in London airport. Paris has two places : south and north. The goal is to have one package in the north location and the other one in the south location.
 
 Create two text files respectively called ```logistics_domain.pddl``` and ```logistics_p0.pddl```. You can choose whatever text editor you want.
 
@@ -58,13 +58,13 @@ In ```logistics_domain.pddl``` file, write :
 ```
 # The Types
 
-Types :
-* Places, cities and physical object are considered as objects
-* Packages and vehicle are physical objects.
-* Trucks and airplanes are considered as vehicles
-* Airports and locations are considered as places.
+We will use the following types:
+* Places, cities and physical objects are considered as objects,
+* Packages and vehicles are physical objects,
+* Trucks and airplanes are vehicles,
+* Airports and locations are places.
 
-In PDDL :
+In PDDL, we write:
 ```
 (:types city place physobj - object
           package vehicle - physobj
@@ -75,15 +75,15 @@ In PDDL :
 
 # The Objects
 
-Objects :
-* Truck : _truck_
-* Airplane: _airplane_ 
-* Airports : _cdg_, _lhr_
-* Places : _north_, _south_
-* Cities : _london_, _paris_
-* Packages : _p1_, _p2_ 
+In this example, we use the following objects:
+* A Truck : _truck_
+* An airplane: _airplane_ 
+* Two airports : _cdg_, _lhr_
+* Two places : _north_, _south_
+* Two cities : _london_, _paris_
+* Two packages : _p1_, _p2_ 
 
-In PDDL:
+In PDDL, we write:
 ```
 (:objects plane - airplane
           truck - truck
@@ -95,12 +95,12 @@ In PDDL:
 
 # The Predicates
 
-Predicates :
-* _in-city(loc, city)_ - true iff a place _loc_ is in the city _city_
-* _at(obj, loc)_ - true iff a physical object _obj_ is at place _loc_ 
-* _in(pkg, veh)_ - true iff the a package _pkg_ is in a vehicle _veh_ 
+We will use the following predicates:
+* in-city(loc, city) - true iff a place _loc_ is in the city _city_
+* at(obj, loc) - true iff a physical object _obj_ is at place _loc_ 
+* in(pkg, veh) - true iff the a package _pkg_ is in a vehicle _veh_ 
 
-In PDDL :
+In PDDL, question marks are used for variables:
 ```
 (:predicates (in-city ?loc - place ?city - city)
 	     (at ?obj - physobj ?loc - place)
@@ -109,14 +109,7 @@ In PDDL :
 
 # The Initial state
 
-Initial state :
-* _in-city(cdg, paris)_ and _in-city(lhr, london)_ are true. 
-* _in-city(north, paris)_ and _in-city(south, paris)_ are true.
-* _at(plane, lhr)_, _at(truck, cdg)_ are true.
-* _at(p1, lhr)_, _at(p2, lhr)_ are true.
-* Everything else is false.
-
-In PDDL :
+The initial state is a set of ground predicates. A predicate is ground iff all the variables are bound to objects. The ground predicates in the initial state represent true facts
 ```
 (:init (in-city cdg paris)
        (in-city lhr london)
