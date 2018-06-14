@@ -1,6 +1,7 @@
 * [Home](https://github.com/pellierd/pddl4j/wiki/)
 * [Getting Started](https://github.com/pellierd/pddl4j/wiki/Getting-Started)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
+* [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
 * [A tutorial to start with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
   * [A simple running example](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example)
   * [A real industrial use case](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
