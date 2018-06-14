@@ -104,51 +104,101 @@ You can also add the PDDL4J jar to your project via the classpath or via your ID
 
 ### How to use the parser
 
+In order to parse and encode the PDDL domain and problem files, all preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. A instance of this class can be obtained with the following java instruction:
+
+```java
+final ProblemFactory factory = ProblemFactory.getInstance();
+```
+
+This class allows you to :
+  1. Parse the PDDL domain and the problem files to check the syntax
+  2. Instantiate and encode the planning problem defines in this two file in a compact manner for the search.
+
+The parsing is done by using the code below:
+
+```java
+ErrorManager errorManager = null;
+try {
+  errorManager = factory.parse(domain, problem);
+} catch (IOException e) {
+  System.out.println("Unexpected error when parsing the PDDL planning problem description.");
+  System.exit(0);
+}
+```
+
+In the previous example, both domain and problem are files passed in parameters of the ```parse()``` method. But, the ```parse()``` method also accept:
+* ```parse(File domain, File problem)``` where *domain* and *problem* are files containing the domain and the problem.
+* ```parse(String domainPath, String problemPath)``` where *domainPath* and *problemPath* are path to the corresponding files.
+* ```parse(String domain, String problem)``` where *domain* and *problem* are String containing the domain and the problem.
+* ```parse(File domainAndProblem)``` where *domainAndProblem* is a file containing both the domain and the problem.
+* ```parse(String domainAndProblemPath)``` where *domainAndProblem* is the path to the corresponding file.
+* ```parse(String domainAndProblem)``` where *domainAndProblem* is a String containing both the domain and the problem.
+* ```parse(InputStream domain, InputStream problem)``` where *domain* and *problem* are InputStream for the domain and the problem.
+* ```parse(InputStream domainAndProblem)``` where *domainAndProblem* is an InputStream for the domain and the problem.
+
+> **Warning.** This method can throw an IOException produced by failed or interrupted I/O operations. 
+
+The PDDL parser in PDDL4J implements PDDL 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files. So, it can be interesting to display the errors and the warnings detected by the parser. To do this you have to use the class [ErrorManager](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). An instance of this class is returned by the method ```parse()``` given above.
+
+To do this, simply add the following code:
+
+```java
+if (!errorManager.isEmpty()) {
+  errorManager.printAll();
+  System.exit(0);
+} else {
+  System.out.println("Parsing domain file and problem file done successfully");
+}
+```
+
+If the error manager reports errors then print them all and exit, otherwise display that parsing went well.
+
+### How to instantiate and encode a planning problem
+
+Most planners instantiate and encode planning problem in a compact representation before searching of a solution plan. The encoding process consists in encoding instantiated operator or more simply actions in a compact bit set representation to speedup the search and be less greedy in memory.
+
+With PDDL4J, to get a compact and instantiate representation of a planning problem, you just have to use the following code: 
+
+```java
+final CodedProblem pb = factory.encode();
+```  
+
+The class [CodedProblem](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/encoding/CodedProblem.html) contains all the information related to the problem to solve. For instance, you can print the number of actions and relevant fluents instantiated by adding the code below:
+
+```java
+System.out.println("Encoding problem done successfully (" 
+        		    + pb.getOperators().size() + " ops, "
+        		    + pb.getRelevantFacts().size() + " facts).");
+```
+
+Then, it is important to check that the planning problem instantiated and simplified is always solvable. This can be tested by adding the following instruction:
+
+```java
+if (!pb.isSolvable()) {
+  System.out.println("Goal can be simplified to FALSE. No search will solve it.");
+  System.exit(0);
+}
+```
+
+The method ```isSovable()``` does a time-polynomial test asserting whether a solution is possible after the encoding step.
+
 ### How to use a planner
+
+As the planning problem is instantiated, simplified and solvable, we can use a planner to search for a solution.
 
 The simplest use of pddl4j is as follow:
 ```java
-    public static void main(String[] args) {
+// Create the planner
+final HSP planner = new HSP();
 
-        // Get the domain and the problem paths from the command line
-        File domain = new File(args[0]); //String domain = args[0]
-        File problem = new File(args[1]); //String problem = args[1]
-
-        // Create the problem factory
-        final ProblemFactory factory = new ProblemFactory();
-
-        // Parse the domain and the problem
-        try {
-            ErrorManager errorManager = factory.parse(domain, problem);
-            if (!errorManager.isEmpty()) {
-                errorManager.printAll();
-                System.exit(0);
-            }
-
-            // Encode and simplify the planning problem in a compact representation
-            final CodedProblem pb = factory.encode();
-            if (!pb.isSolvable()) {
-                System.out.println("goal can be simplified to FALSE. "
-                    + "no search will solve it");
-                System.exit(0);
-            }
-
-            // Create the planner
-            final HSP planner = new HSP();
-            //final FF planner = new FF();
-
-            // Search for a solution plan
-            final Plan plan = planner.search(pb);
-            if (plan != null) {
-                System.out.println("found plan as follows:");
-                System.out.println(pb.toString(plan));
-            } else {
-                System.out.println("no plan found");
-            }
-        } catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-    }
+// Search for a solution plan
+final Plan plan = planner.search(pb);
+if (plan != null) {
+    System.out.println("Found plan as follows:");
+    System.out.println(pb.toString(plan));
+} else {
+    System.out.println("No plan found.");
+}
 ```
 
 ### How to use a search strategy
