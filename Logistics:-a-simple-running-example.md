@@ -13,7 +13,7 @@ We will use this domain to illustrate how to represent a planning task in PDDL.
 
 In logistics, there are trucks and airplanes that can move packages between different airports and cities. We assume that in the initial state there is a truck in Paris airport. An airplane and two packages are in London airport. Paris has two places : south and north. The goal is to have one package in the north location and the other one in the south location.
 
-Create two text files respectively called ```logistics_domain.pddl``` and ```logistics_p0.pddl```. You can choose whatever text editor you want.
+Create two text files respectively called ```logistics.pddl``` and ```problem.pddl```. You can choose whatever text editor you want.
 
 Remember that PDDL requires two files:
 1. A **domain file** for requirements, types, predicates and actions.
@@ -213,11 +213,11 @@ In PDDL:
 ## Drive-truck Operator
 
 Action/Operator :
-* **Description** : Drive truck _truck_ from a location _loc-from_ to a location _loc-to_.
-* **Precondition** : _at(truck, loc-from)_ must be true.
-* **Effect** : _at(truck, loc-to)_ becomes true and _at(truck, loc-from)_ becomes false. Everything else doesn’t change.
+* **Description** : Drive truck _truck_ from a location _loc-from_ to a location _loc-to_,
+* **Precondition** : _at(truck, loc-from)_ must be true,
+* **Effect** : _at(truck, loc-to)_ becomes true and _at(truck, loc-from)_ becomes false.
 
-In PDDL :
+In PDDL:
 ```
 (:action drive-truck
     :parameters (?truck - truck ?loc-from - place ?loc-to - place ?city - city)
@@ -226,38 +226,36 @@ In PDDL :
  )
 ```
 
-## A Note on Action Effects
+## Advanced Action Effects
 
-Action effects can be more complicated than seen so far. They can be universally quantified :
+Action effects can be more complicated than seen so far. They can be universally quantified:
 ```
 (forall (?v1 ... ?vn) <effect >)
 ```
-They can be conditional : 
+They can be conditional: 
 ```
 (when <condition > <effect >)
 ```
 
-They can have cost.
+They can have costs, duration, time constraints etc.
 
-They can have duration and time constrainst, etc.
-
-A complete description of PDDL is available :  [BNF-PDDL-3.1.pddl](http://pddl4j.imag.fr/repository/wiki/BNF-PDDL-3.1.pdf)
+A complete description of the PDDL BNF is available there:  [BNF-PDDL-3.1.pddl](http://pddl4j.imag.fr/repository/wiki/BNF-PDDL-3.1.pdf)
 
 ***
 
-#### TO DO: Run the example with the PDDL4J web application 
+#### TODO: Test this example with the PDDL4J web application:
 
  1. Click to [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
- 2. upload your ``logistics.pddl`` file by clicking on button add a domain
- 3. upload your ``problem.pddl`` file by clicking on button add a problem
- 4. click on the button _Find solution_
+ 2. Upload your ``logistics.pddl`` file by clicking on button _Add a domain_
+ 3. Upload your ``problem.pddl`` file by clicking on button _Add a problem_
+ 4. Click on the button _Find solution_
  
-The result will be displayed as followed:
+The result will be as follows:
 
 ![PDDL4J Web App](http://pddl4j.imag.fr/repository/wiki/img/pddl4j-web.png)
 
 
-**NOTE:** The domain file and the problem file of the logistics running example are available for downloading for those who do not progressively copy paste the running example:
+**NOTE:** The domain and problem files of this logistics running example are available here:
   - [logistics.pddl](http://pddl4j.imag.fr/repository/wiki/logistics.pddl)
   - [problem.pddl](http://pddl4j.imag.fr/repository/wiki/problem.pddl)
  
@@ -265,36 +263,36 @@ The result will be displayed as followed:
 ***
 
 ***
-#### TO DO: Run the example using the binary distribution of PDD4J. 
+#### TODO: Run the example using the binary distribution of PDD4J: 
 
    1. Open a terminal  
    2. Check that java 8 is installed:
    ```
    > java -version
    ```
-   If java 8 is not installed follow this [link](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). 
+   If java 8 is not installed, follow this [link](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). 
 
-   3. Create a directory called PDDL4J
+   3. Create a directory called PDDL4J:
    ```
    > mkdir pddl4j
    ```
-   4. Go to the directory: 
+   4. Go to the directory:
    ```
    > cd pddl4j
    ```
-   5. Download the binary: 
+   5. Download the binary:
    ```
    > wget http://pddl4j.imag.fr/repository/pddl4j/binary/pddl4j-VERSION.jar
    ```
-   6. Download the binary: 
+   6. Download the domain file: 
    ```
    > wget http://pddl4j.imag.fr/repository/wiki/logistics.pddl
    ```
-   7. Download the binary: 
+   7. Download the problem file: 
    ```
    > wget http://pddl4j.imag.fr/repository/wiki/problem.pddl
    ```
-   8. Run the example:
+   8. Test the example:
    ```
    > java -javaagent:build/libs/pddl4j-VERSION.jar -Xms2048m -Xmx2048m \\ 
           fr.uga.pddl4j.planners.hsp.HSP -o logistics.pddl -f problem.pddl
@@ -304,7 +302,7 @@ The result will be displayed as followed:
        * ```-javaagent``` allows to get information on the memory usage of the planner 
        * ```-XMS``` and  ```-XMX``` allow to set the maximum heap size and the maximum memory size that can be used by the JVM
 
-The result will be printed as followed:   
+The result will be:   
   ```
 parsing domain file "logistics.pddl" done successfully
 parsing problem file "problem.pddl" done successfully
@@ -327,15 +325,14 @@ found plan as follows:
 
 plan total cost: 11,00
 
-
 time spent:     0,09 seconds parsing 
-                  0,03 seconds encoding 
-                  0,01 seconds searching
-                  0,13 seconds total time
+                0,03 seconds encoding 
+                0,01 seconds searching
+                0,13 seconds total time
 
 memory used:    0,02 MBytes for problem representation
-                  0,01 MBytes for searching
-                  0,03 MBytes total
+                0,01 MBytes for searching
+                0,03 MBytes total
 
 ```
 ***
