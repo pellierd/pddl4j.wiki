@@ -221,6 +221,27 @@ As for planners below, the planner factory creates planner according to the para
 
 ### How to use a search strategy
 
+There are four search strategies implemented in PDDL4J (see the API [StateSpaceStrategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/search/strategy/StateSpaceStrategy.html)):
+* AStar
+* Greedy Best First Search
+* Enforced Hill Climbing
+* Hill Climbing
+* (more to come like Breadth First Search)
+
+To directly use a search strategy or to use them in your [own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner), you need to create one instance of the search strategy of your choice:
+
+```java
+StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
+StateSpaceStrategy astar = new AStar(); //with default parameters.
+```
+
+Then you can call the method that will return you either a plan or a solution node to your problem:
+
+```java
+astar.searchSolutionNode(codedProblem);
+astar.searchPlan(codedProblem);
+```
+
 ### Launch your project
 
 For the project to run properly with memory inspection, you must pass the following parameters to the JVM:
