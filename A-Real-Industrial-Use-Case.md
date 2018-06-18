@@ -1,6 +1,6 @@
 # Industrial Problem Description 
 
-This is a real case that we tackled for a manufacturing company. This company devises supply chains to make pieces of medical equipments. A supply chain consists of independent robotized units/cells, which realize specific operations on the pieces: cleaning, checking, marking, assembling etc. The pieces are put on trays, and mobile robots are programmed to take and to transport the trays between the different units. wants to improve the movement of robots in a warehouse by using automated planning. The robots have for role to load and unload trays of parts in conveyors connected to robotized cells  which carry out the assembly / manufacture of parts. The image below simply represents this problem:
+This is a real case that we tackled for a manufacturing company. This company devises supply chains to make pieces of medical equipments. A supply chain consists of independent robotized units/cells, which realize specific operations on the pieces: cleaning, checking, marking, assembling etc. The pieces are put on trays, and mobile robots are programmed to take and to transport the trays between the different units. The image below illustrates this process:
 
 ![Robotics Use Case](http://pddl4j.imag.fr/repository/wiki/img/robotics-use-case.png "Robotics Use Case")
 
