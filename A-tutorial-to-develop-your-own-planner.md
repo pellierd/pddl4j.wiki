@@ -210,16 +210,9 @@ Now, you just have to call the methods in the main method of your class ASP. If 
 ## Step 4. Create an instance of your planner
  
 All the arguments of your planner are correctly parsed and stored in a Properties object. Thus, we can create an instance of the planner with the parsed arguments. To do it add the following code in method ```main()``` of the class ASP:
-```java
-import fr.uga.pddl4j.heuristics.relaxation.Heuristic;
-```
 
 ```java
-final int timeOut = (int) arguments.get(Planner.TIMEOUT);
-final Heuristic.Type heuristic = Heuristic.Type.FAST_FORWARD;
-final double weight = (double) arguments.get(StateSpacePlanner.WEIGHT);
-
-final ASP planner = new ASP(timeOut, heuristic, weight);
+final ASP planner = new ASP(arguments);
 ```
 
 The java instructions create a new instance of ASP and set the planner parameters: The search timeout, the heuristic to used to guide the search and the heuristic weight. In our case, we chose to use the classical relaxation heuristic of the FastForward planner. 
@@ -362,6 +355,7 @@ You finally think we're here. How write my search procedure ? Two possibilities 
 
 All the search strategies for state space planning already implemented in PDDL4J are available in the package [fr.uga.pddl4j.planners.statespace.search.strategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/parser/ErrorManager.html). In our case, we would like to use the [AStar](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/search/strategy/AStar.html) search strategies. Thus, your ```search()``` must look like as follow:
 ```java
+import fr.uga.pddl4j.heuristics.relaxation.Heuristic;
 import fr.uga.pddl4j.planners.statespace.search.strategy.AStar;
 import fr.uga.pddl4j.planners.statespace.search.strategy.StateSpaceStrategy;
 ```
@@ -383,6 +377,7 @@ public Plan search(final CodedProblem problem) {
 ```
 First, we create an instance of the search strategy for the problem to solve and then, we try to find a plan for this problem. If you need to get the solution node find by the search strategy you can also write:
 ```java
+import fr.uga.pddl4j.heuristics.relaxation.Heuristic;
 import fr.uga.pddl4j.planners.statespace.search.strategy.AStar;
 import fr.uga.pddl4j.planners.statespace.search.strategy.Node;
 import fr.uga.pddl4j.planners.statespace.search.strategy.StateSpaceStrategy;
@@ -543,13 +538,13 @@ public final class Node extends BitState {
 
 > **TO DO**
 >  - Create a file ```Node.java``` in the repertory src/fr/uga/pddl4j/tutorial/asp/. 
->  - Copy and paste the skeleton of the class Node above and complete the complete the class.
+>  - Copy and paste the skeleton of the class Node above and complete the class.
 
 > **Note.** For those who want to go faster, you can download the complete Node class [here](http://pddl4j.imag.fr/repository/wiki/Node.java).
 
 ### Step 9.2 Writing your own A* search 
 
-[A*](https://en.wikipedia.org/wiki/A*_search_algorithm) is an informed search algorithm, or a best-first search, meaning that it solves problems by searching among all possible paths to the solution (goal) for the one that incurs the smallest cost (least distance travelled, shortest time, etc.), and among these paths it first considers the ones that appear to lead most quickly to the solution. It is formulated in terms of weighted graphs: starting from a specific node of a graph, it constructs a tree of paths starting from that node, expanding paths one step at a time, until one of its paths ends at the predetermined goal node (see the [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) for more details).
+[A*](https://en.wikipedia.org/wiki/A*_search_algorithm) is an informed search algorithm, or a best-first search, meaning that it solves problems by searching among all possible paths to the solution (goal) for the one that incurs the smallest cost (least distance traveled, shortest time, etc.), and among these paths it first considers the ones that appear to lead most quickly to the solution. It is formulated in terms of weighted graphs: starting from a specific node of a graph, it constructs a tree of paths starting from that node, expanding paths one step at a time, until one of its paths ends at the predetermined goal node (see the [pseudocode A*](https://en.wikipedia.org/wiki/A*_search_algorithm#Pseudocode) for more details).
 
 At each iteration of its main loop, A* needs to determine which of its partial paths to expand into one or more longer paths. It does so based on an estimate of the cost (total weight) still to go to the goal node. Specifically, A* selects the path that minimizes _f(n)=g(n)+h(n)_ where :
   * _n_ is the last node on the path, 
@@ -561,7 +556,32 @@ For the algorithm to find the actual shortest path, the heuristic function must 
 Typical implementations of A* use a priority queue to perform the repeated selection of minimum (estimated) cost nodes to expand. This priority queue is known as the open set or fringe. At each step of the algorithm, the node with the lowest _f(x)_ value is removed from the queue, the _f_ and _g_ values of its neighbors are updated accordingly, and these neighbors are added to the queue. The algorithm continues until a goal node has a lower f value than any node in the queue (or until the queue is empty). The _f_ value of the goal is then the length of the shortest path, since _h_ at the goal is zero in an admissible heuristic. After this algorithm is run, the ending node will point to its predecessor, and so on, until some node's predecessor is the start node (see the ```extract``` procedure below). 
 
 Consider the implementation of A* now with PDDL4J and the new ```search()```procedure:
- 
+```java
+import fr.uga.pddl4j.encoding.CodedProblem;
+import fr.uga.pddl4j.heuristics.relaxation.Heuristic;
+import fr.uga.pddl4j.heuristics.relaxation.HeuristicToolKit;
+import fr.uga.pddl4j.parser.ErrorManager;
+import fr.uga.pddl4j.planners.Planner;
+import fr.uga.pddl4j.planners.ProblemFactory;
+import fr.uga.pddl4j.planners.Statistics;
+import fr.uga.pddl4j.planners.statespace.AbstractStateSpacePlanner;
+import fr.uga.pddl4j.planners.statespace.StateSpacePlanner;
+import fr.uga.pddl4j.util.BitOp;
+import fr.uga.pddl4j.util.BitState;
+import fr.uga.pddl4j.util.CondBitExp;
+import fr.uga.pddl4j.util.MemoryAgent;
+import fr.uga.pddl4j.util.Plan;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Properties;
+import java.util.Set;
+```
+
 ```java
 /**
  * Solves the planning problem and returns the first solution search found.
@@ -610,7 +630,7 @@ public Plan search(final CodedProblem problem) {
             
     // If the goal is satisfy in the current node then extract the search and return it
     if (current.satisfy(problem.getGoal())) {
-      return this.extract(current, problem);
+      return this.extractPlan(current, problem);
     } 
             
     // Else we try to apply the operators of the problem to the current node
@@ -651,6 +671,9 @@ public Plan search(final CodedProblem problem) {
 ```
 
 Finally, we find below the method ```extractPlan()```:
+```java
+import fr.uga.pddl4j.util.SequentialPlan;
+```
 
 ```java
 /**
