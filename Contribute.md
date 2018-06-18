@@ -43,11 +43,13 @@ The reports containing the various errors and bugs raised by Findbugs are availa
 
 > JUnit is a unit testing framework for the Java programming language. JUnit has been important in the development of test-driven development, and is one of a family of unit testing frameworks.
 
-As a developer, it is important to include unit tests in your program to ensure that the functions / methods / algorithms return the expected results. In PDDL4J, unit tests are included to test parser, search strategies and planners across IPC benchmarks. To run all these tests, use the following command (check that the files of the domains and problems to solve are in the ./benchmarks/* folder):
+As a developer, it is important to include unit tests in your program to ensure that the functions/methods/algorithms return the expected results. In PDDL4J, unit tests are included to test parser, search strategies and planners across IPC benchmarks. To run all these tests, use the following command:
 
 ```bash
 ./gradlew test
 ```
+
+The reports containing the results of JUnit tests are available in **build/test-results/test/** folder.
 
 ## CI
 
