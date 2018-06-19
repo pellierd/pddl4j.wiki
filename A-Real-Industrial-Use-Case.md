@@ -58,6 +58,8 @@ Here is the vocabulary ("predicates") that will be used by the actions:
     ;tray
     (tray_on_unit ?tray - tray ?unit - unit)
     ;; the unit has output a tray
+    (tray_available ?tray - tray)
+    ;; is the tray available? tray capacity is one
     (tray_on_conv ?tray - tray ?conv - conveyor)
     ;; the tray is input into the conveyor
     (tray_on_robot ?tray - tray ?robot - robot)
@@ -93,3 +95,5 @@ Likewise,
 (conveyor_unit conv2 unit1)
 ```
 means that `unit1` has two inputs `conv1` and `conv2`.
+
+The new step is to define all the actions. For this domain, we will need 6 actions:
