@@ -97,3 +97,16 @@ Likewise,
 means that `unit1` has two inputs `conv1` and `conv2`.
 
 The new step is to define all the actions. For this domain, we will need 6 actions:
+```
+(:action pickup_tray_on_unit
+    :parameters (?robot - robot ?unit - unit ?tray - tray)
+    :precondition (and (tray_available ?tray) (robot_available ?robot)
+                       (robot_at ?robot ?unit) (tray_on_unit ?tray ?unit)
+                  )
+    :effect (and (not (tray_on_unit ?tray ?unit))
+                 (not (robot_available ?robot))
+                 (tray_on_robot ?tray ?robot)
+            )
+  )
+```
+Action `pickup_tray_on_unit`
