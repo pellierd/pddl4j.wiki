@@ -77,3 +77,12 @@ Here is the vocabulary ("predicates") that will be used by the actions:
     ;; linked list of operations: ?nextop follows ?opontop. Last operation is stop
   )
 ```
+
+For instance,
+```
+(start op10 tray32)
+(todo op10 op20 tray32)
+(todo op20 op30 tray32)
+(todo op30 stop tray32)
+```
+means that the sequence `op10, op20, op30` of operations is scheduled on `tray32`.
