@@ -58,8 +58,6 @@ Here is the vocabulary ("predicates") that will be used by the actions:
     ;tray
     (tray_on_unit ?tray - tray ?unit - unit)
     ;; the unit has output a tray
-    (tray_available ?tray - tray)
-    ;; tray has been processed
     (tray_on_conv ?tray - tray ?conv - conveyor)
     ;; the tray is input into the conveyor
     (tray_on_robot ?tray - tray ?robot - robot)
@@ -100,7 +98,7 @@ The new step is to define all the actions. For this domain, we will need 6 actio
 ```
 (:action pickup_tray_on_unit
     :parameters (?robot - robot ?unit - unit ?tray - tray)
-    :precondition (and (tray_available ?tray) (robot_available ?robot)
+    :precondition (and (robot_available ?robot)
                        (robot_at ?robot ?unit) (tray_on_unit ?tray ?unit)
                   )
     :effect (and (not (tray_on_unit ?tray ?unit))
@@ -109,4 +107,4 @@ The new step is to define all the actions. For this domain, we will need 6 actio
             )
   )
 ```
-Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided
+Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided this tray has been processed, the robot is available and located at this unit. The effects are that the tray is no more on the unit, the tray is on the robot and the robot is not available.
