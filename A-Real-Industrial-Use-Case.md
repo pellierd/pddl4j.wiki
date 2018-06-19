@@ -78,7 +78,7 @@ Here is the vocabulary ("predicates") that will be used by the actions:
   )
 ```
 
-For instance,
+For instance, in the problem file,
 ```
 (start op10 tray32)
 (todo op10 op20 tray32)
@@ -86,3 +86,10 @@ For instance,
 (todo op30 stop tray32)
 ```
 means that the sequence `op10, op20, op30` of operations is scheduled on `tray32`.
+
+Likewise,
+```
+(conveyor_unit conv1 unit1)
+(conveyor_unit conv2 unit1)
+```
+means that `unit1` has two inputs `conv1` and `conv2`.
