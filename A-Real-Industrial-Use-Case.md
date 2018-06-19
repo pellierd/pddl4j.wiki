@@ -71,7 +71,8 @@ Here is the vocabulary ("predicates") that will be used by the actions:
 
     ;stack of operations
     (start ?op - operation ?tray - tray)
-    ;; ?op is on top of the stack. The stack has a one-to-one relation with the tray (same id)
+    ;; ?op is on top of the stack.
+    ;; The stack has a one-to-one relation with the tray (same id)
     (todo ?opontop - operation ?nextop - operation ?tray - tray)
     ;; linked list of operations: ?nextop follows ?opontop. Last operation is stop
   )
