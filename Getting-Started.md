@@ -260,10 +260,9 @@ In the case where the domain and the problem are passed as argument, it is neces
 * [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
 
-## Apllication & Service (Work in progress)
+## Apllication & Service
 
-1. [Simple Webapp Integration](#simple-webapp-intergation)
-2. [Web Service](#web-service)
+**(Work in progress)**
 
 ### Simple Webapp Integration
 
