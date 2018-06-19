@@ -9,3 +9,12 @@ There are different kind of pieces at the beginning of the supply chain. A tray 
 Try to write and test your own domain/problem files before reading the proposed solution below.
 
 ## Robotic Supply Chain Domain
+
+'''
+;; Defining types
+  (:types
+    robot - agent
+    conveyor unit - location
+    piece operation tray - object
+  )
+'''
