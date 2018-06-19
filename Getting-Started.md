@@ -260,7 +260,7 @@ In the case where the domain and the problem are passed as argument, it is neces
 * [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
 
-## Apllication & Service
+## Application & Service
 
 **(Work in progress)**
 
