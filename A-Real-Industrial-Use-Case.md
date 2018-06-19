@@ -49,21 +49,30 @@ Here is the vocabulary ("predicates") that will be used by the actions:
 
     ;unit
     (unit_accepted_piece ?piece - piece ?unit - unit)
+    ;; constraint on admissible pieces
     (unit_available ?unit - unit)
+    ;; is the unit available? unit capacity is one
     (unit_operation ?op - operation ?unit - unit)
+    ;; operation provided by the unit
 
     ;tray
-    (tray_available ?tray - tray)
     (tray_on_unit ?tray - tray ?unit - unit)
+    ;; the unit has output a tray
     (tray_on_conv ?tray - tray ?conv - conveyor)
+    ;; the tray is input into the conveyor
     (tray_on_robot ?tray - tray ?robot - robot)
+    ;; the robot is at the tray
     (tray_completed ?tray - tray)
+    ;; all the scheduled operations are completed
 
     ;piece
     (piece_on ?piece - piece ?tray - tray)
+    ;; "one-to-one" relation: trays contain only one type of pieces
 
-    ;operation
+    ;stack of operations
     (start ?op - operation ?tray - tray)
+    ;; ?op is on top of the stack. The stack has a one-to-one relation with the tray (same id)
     (todo ?opontop - operation ?nextop - operation ?tray - tray)
+    ;; linked list of operations: ?nextop follows ?opontop. Last operation is stop
   )
 ```
