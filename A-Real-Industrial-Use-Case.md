@@ -25,6 +25,7 @@ We also declare a dummy operation _stop_ which will be used in one action:
       stop - operation
 )
 ```
-Now it is time to think to a model for the domain. It is based on two main ideas:
-* Producer/consumer: the trays are resources consumed by the conveyors and produced by the units. A "one-to-many" relation is created between each unit and the conveyors. A tuple conveyors/unit is like a machine that consumes and produces trays. The conveyors are the inputs and the unit is the output. Each input/output's capacity is one,
-*
+Now it is time to think to a model for the domain. It is based on the following ideas:
+* Producer/consumer: the trays are resources consumed by the conveyors and produced by the units. A "one-to-many" relation is created between each unit and the conveyors. A tuple conveyors/unit is like a (Petri Net) "machine" that consumes and produces trays. The conveyors are the inputs and the unit is the output. Each input/output's capacity is one,
+* Operation stacks: each tray is associated to a stack of operations that have to be performed on the pieces of the tray. The last operation of the stack is always _stop_. Each time a machine consumes a tray, the associated stack is pulled,
+* Goal: to empty all the stacks by connecting the machines with robots transporting trays from units (outputs) to conveyors (inputs).
