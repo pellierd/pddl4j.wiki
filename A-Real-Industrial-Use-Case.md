@@ -26,3 +26,5 @@ We also declare a dummy operation _stop_ which will be used in one action:
 )
 ```
 Now it is time to think to a model for the domain. It is based on two main ideas:
+* Producer/consumer: the trays are resources consumed by the conveyors and produced by the units. A "one-to-many" relation is created between each unit and the conveyors. A tuple conveyors/unit is like a machine that consumes and produces trays. The conveyors are the inputs and the unit is the output. Each input/output's capacity is one,
+*
