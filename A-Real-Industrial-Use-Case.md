@@ -13,9 +13,16 @@ Try to write and test your own domain/problem files before reading the proposed 
 We start by defining the set of objects (types) that will be used in this domain. Quite obviously, we will have the types _robot_ (mobile robots), _conveyor_, _unit_, _piece_ etc.
 ```
 ;; Defining types
-  (:types
-    robot - agent
-    conveyor unit - location
-    piece operation tray - object
-  )
+(:types
+  robot - agent
+  conveyor unit - location
+  piece operation tray - object
+)
 ```
+We also declare a dummy operation _stop_ which will be used in one action:
+```
+(:constants
+      stop - operation
+)
+```
+Now it is time to think to a model for the domain. It is based on two main ideas:
