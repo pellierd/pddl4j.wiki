@@ -10,6 +10,7 @@ Try to write and test your own domain/problem files before reading the proposed 
 
 ## Robotic Supply Chain Domain
 
+We start by defining the set of objects (types) that will be used in this domain. Quite obviously, we will have the types _robot_ (mobile robots), _conveyor_, _unit_, _piece_ etc.
 ```
 ;; Defining types
   (:types
