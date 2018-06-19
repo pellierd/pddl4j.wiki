@@ -107,4 +107,4 @@ The new step is to define all the actions. For this domain, we will need 6 actio
             )
   )
 ```
-Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided this tray has been processed, the robot is available and located at this unit. The effects are that the tray is no more on the unit, the tray is on the robot and the robot is not available.
+Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided this tray has been processed, the robot is available and located at this unit. The effects are that the tray is no more on the unit, the tray is on the robot and the robot is not available to pickup another tray.
