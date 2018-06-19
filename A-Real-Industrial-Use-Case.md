@@ -10,11 +10,11 @@ Try to write and test your own domain/problem files before reading the proposed 
 
 ## Robotic Supply Chain Domain
 
-'''
+```
 ;; Defining types
   (:types
     robot - agent
     conveyor unit - location
     piece operation tray - object
   )
-'''
+```
