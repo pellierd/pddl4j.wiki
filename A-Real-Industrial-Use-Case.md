@@ -78,7 +78,7 @@ Here is the vocabulary ("predicates") that will be used by the actions:
   )
 ```
 
-For instance, in the problem file,
+For instance, **in the problem file**,
 ```
 (start op10 tray32)
 (todo op10 op20 tray32)
