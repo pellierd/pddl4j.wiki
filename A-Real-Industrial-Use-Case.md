@@ -29,3 +29,36 @@ Now it is time to think to a model for the domain. It is based on the following 
 * Producer/consumer: the trays are resources consumed by the conveyors and produced by the units. A "one-to-many" relation is created between each unit and the conveyors. A tuple conveyors/unit is like a (Petri Net) "machine" that consumes and produces trays. The conveyors are the inputs and the unit is the output. Each input/output's capacity is one,
 * Operation stacks: each tray is associated to a stack of operations that have to be performed on the pieces of the tray. The last operation of the stack is always _stop_. Each time a machine consumes a tray, the associated stack is pulled,
 * Goal: to empty all the stacks by connecting the machines with robots transporting trays from units (outputs) to conveyors (inputs).
+
+Here is the vocabulary ("predicates") that will be used by the actions:
+```
+(:predicates
+    ;robot
+    (robot_available ?robot - robot)
+    (robot_at ?robot - robot ?l - location)
+
+    ;conveyor
+    (conveyor_accepted_piece ?piece - piece ?conv - conveyor)
+    (conveyor_available ?conv - conveyor)
+    (conveyor_unit ?conv - conveyor ?unit - unit)
+
+    ;unit
+    (unit_accepted_piece ?piece - piece ?unit - unit)
+    (unit_available ?unit - unit)
+    (unit_operation ?op - operation ?unit - unit)
+
+    ;tray
+    (tray_available ?tray - tray)
+    (tray_on_unit ?tray - tray ?unit - unit)
+    (tray_on_conv ?tray - tray ?conv - conveyor)
+    (tray_on_robot ?tray - tray ?robot - robot)
+    (tray_completed ?tray - tray)
+
+    ;piece
+    (piece_on ?piece - piece ?tray - tray)
+
+    ;operation
+    (start ?op - operation ?tray - tray)
+    (todo ?opontop - operation ?nextop - operation ?tray - tray)
+  )
+```
