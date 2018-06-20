@@ -150,3 +150,31 @@ Action `robot_move` is trivial: it moves a robot from location `?from`to locatio
 )
 ```
 Action `conveyor_load_tray_in_unit`consumes a tray that is loaded on a conveyor linked to a unit provided the pieces of the tray are accepted by this unit. As a consequence, the tray is no more one the conveyor, the unit is not available and the tray is on the unit, ready for processing.
+
+```
+(:action unit_execute_operation
+    :parameters (?unit - unit ?top - operation ?next - operation ?tray - tray)
+    :precondition (and (unit_operation ?top ?unit)
+                       (tray_on_unit ?tray ?unit)
+                       (start ?top ?tray)
+                       (todo ?top ?next ?tray)
+                  )
+    :effect (and (unit_available ?unit)
+                 (start ?next ?tray)
+                 (tray_available ?tray)
+                 (not (tray_on_unit ?tray ?unit))
+                 (not (todo ?top ?next ?tray))
+                 (not (start ?top ?tray))
+            )
+)
+```
+Action `unit_execute_operation` applies the operation pending on top of the tray's stack. The preconditions are that the unit is able to perform this operation, the tray is in the unit and this operation operation is on top of the stack. The effects are that the unit becomes available, the operation is pulled from the stack and the next operation becomes the top of the stack. The processed tray is now available to be picked up.
+
+```
+(:action tray_done
+    :parameters (?op - operation ?tray - tray)
+    :precondition (and (start stop ?tray))
+    :effect (and (tray_completed ?tray) (not (start stop ?tray)))
+)
+```
+Action `tray_done`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` the operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure.
