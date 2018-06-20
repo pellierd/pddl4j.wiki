@@ -108,3 +108,20 @@ The new step is to define all the actions. For this domain, we will need 6 actio
   )
 ```
 Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided this tray has been processed, the robot is available and located at this unit. The effects are that the tray is no more on the unit, the tray is on the robot and the robot is not available to pickup another tray.
+
+```
+(:action drop_tray_on_conveyor
+    :parameters (?robot - robot ?conv - conveyor ?tray - tray ?piece - piece)
+    :precondition (and (conveyor_available ?conv)
+                       (robot_at ?robot ?conv)
+                       (tray_on_robot ?tray ?robot)
+                       (conveyor_accepted_piece ?piece ?conv)
+                       (piece_on ?piece ?tray)
+                  )
+    :effect (and (not (conveyor_available ?conv))
+                 (not (tray_on_robot ?tray ?robot))
+                 (tray_on_conv ?tray ?conv)
+                 (robot_available ?robot))
+  )
+```
+Action `drop_tray_on_conveyor`is the counterpart of `pickup_tray_on_unit`. It allows a robot to put a tray on a conveyor. The preconditions are that the robot and the conveyor are in the same place, the conveyor is available and it accepts the same type of pieces than the tray. The effects are that the conveyor is no more available, the tray is no more on the robot (it is on the conveyor) and the robot is now available.
