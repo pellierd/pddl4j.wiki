@@ -7,3 +7,4 @@
 * [A tutorial to develop your own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner)
 * [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
 * [Forum](https://github.com/pellierd/pddl4j/issues?utf8=✓&q=)
+* [Job Opportunities](http://lig-membres.imag.fr/PPerso/membres/pellier/phd_opportunities)
