@@ -11,7 +11,7 @@
 
 # The planning model
 
-![](http://pddl4j.imag.fr/repository/wiki/img/conceptual-planning-model.png =250x250)
+![](http://pddl4j.imag.fr/repository/wiki/img/conceptual-planning-model.png | width=100)
 
 The conceptual model of planning is made of three components:
 * [A state transition system] that models the evolution of the environment,
