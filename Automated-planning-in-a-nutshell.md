@@ -10,10 +10,10 @@
 ![Robot docker plan](http://pddl4j.imag.fr/repository/wiki/img/planning-example7.png "Robot docker plan")
 
 # The planning model
+
 <p align="right">
-![alt](http://pddl4j.imag.fr/repository/wiki/img/conceptual-planning-model.png "Planning model")
-</p>
 ![Planning model](http://pddl4j.imag.fr/repository/wiki/img/conceptual-planning-model.png "Planning model")
+</p>
 
 The conceptual model of planning is made of three components:
 * [A state transition system] that models the evolution of the environment,
