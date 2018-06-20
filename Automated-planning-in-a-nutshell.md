@@ -1,3 +1,5 @@
 # What is planning ?
 
 "Planning is a discipline of Artificial Intelligence that aims at the development of generic algorithms allowing **autonomous systems** to choose and organize their actions to achieve a goal by anticipating their effects (Ghallab, M. and al., 2004)"
+
+![Automated Planning](http://pddl4j.imag.fr/repository/wiki/img/planning.pdf "Automated Planning")
