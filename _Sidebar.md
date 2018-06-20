@@ -2,7 +2,7 @@
 * [Getting Started](https://github.com/pellierd/pddl4j/wiki/Getting-Started)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
 * [A tutorial to start with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
-  * [A simple running example](https://github.com/pellierd/pddl4j/wiki/A-simple-running-example)
+  * [Logistics: A simple running example](https://github.com/pellierd/pddl4j/wiki/Logistics:-a-simple-running-example)
   * [A real industrial use case](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
 * [A tutorial to develop your own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner)
 * [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
