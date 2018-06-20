@@ -8,3 +8,5 @@
 
 ![Robot docker problem](http://pddl4j.imag.fr/repository/wiki/img/planning-example.png "Robot docker problem")
 ![Robot docker plan](http://pddl4j.imag.fr/repository/wiki/img/planning-example7.png "Robot docker plan")
+
+![Planning model](http://pddl4j.imag.fr/repository/wiki/img/conceptual-planning-model.png "Planning model")
