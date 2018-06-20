@@ -177,4 +177,4 @@ Action `unit_execute_operation` applies the operation pending on top of the tray
     :effect (and (tray_completed ?tray) (not (start stop ?tray)))
 )
 ```
-Action `tray_done`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` the operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure.
+Action `tray_done`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure.
