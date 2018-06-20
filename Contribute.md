@@ -4,7 +4,7 @@
 
 ## Tools
 
-To keep a good readable code easily maintainable, a number of tools are integrated in the project and should be used by developers who contribute to PDDL4J project.
+Several tools are used in the PDDL4J to maintain high quality code.
 
 ### Checkstyle
 
@@ -12,7 +12,7 @@ To keep a good readable code easily maintainable, a number of tools are integrat
 
 The different programming rules are defined in the **checkstyle.xml** file located in the **./config/checkstyle/** folder. A task has also been added in the _build.gradle_ configuration file.
 
-Thus, when building PDDL4J, a report containing the various errors made will automatically be generated allowing the developer to correct his code before committing it. The generated report is located in **./build/report/checkstyle/** folder.
+Thus, when building PDDL4J, a report containing the various errors will automatically be generated allowing the developers to correct his/her code before committing it. The generated report is located in **./build/report/checkstyle/** folder.
 
 It is possible to disable code analysis with Checkstyle by passing the following parameter to Gradle:
 
@@ -22,9 +22,9 @@ It is possible to disable code analysis with Checkstyle by passing the following
 
 ### Findbugs
 
-> Findbugs is a static analysis tool to find bugs in java source code. It inspect simple case as Hashcode and equals method definition and usage, cyclic complexity, super class overriding, etc. It is a good tool to ensure developers to not fall into language philosophy trap.
+> Findbugs is a static analysis tool to find bugs in Java source code. It inspect simple cases as Hashcode and equals method definition and usage, cyclic complexity, super class overriding, etc. It is a good tool to ensure that developers do not fall into language philosophy trap.
 
-Findbugs can prevent any introduction of bugs or problems in the source code of PDDL4J. Findbugs is not enabled by default because an analysis may take a long time. To perform an analysis during a build, the following command must be used:
+Findbugs can prevent any introduction of bugs or problems in the source code of PDDL4J. Findbugs is not enabled by default because an analysis can be very long. To perform an analysis during a build, the following command must be used:
 
 ```bash
 ./gradlew build -Pfindbug
@@ -41,9 +41,9 @@ The reports containing the various errors and bugs raised by Findbugs are availa
 
 ### JUnit
 
-> JUnit is a unit testing framework for the Java programming language. JUnit has been important in the development of test-driven development, and is one of a family of unit testing frameworks.
+> JUnit is a unit testing framework for the Java programming language. JUnit has been important in the development of test-driven development, and is one of the unit testing frameworks.
 
-As a developer, it is important to include unit tests in your program to ensure that the functions/methods/algorithms return the expected results. In PDDL4J, unit tests are included to test parser, search strategies and planners across IPC benchmarks. To run all these tests, use the following command:
+As a developer, it is important to include unit tests in your program to ensure that the functions/methods/algorithms return the expected results. In PDDL4J, unit tests are included to test the parser, the search strategies and planners with IPC benchmarks. To run all these tests, use the following command:
 
 ```bash
 ./gradlew test
@@ -53,10 +53,10 @@ The reports containing the results of JUnit tests are available in **build/test-
 
 ## CI
 
-For development process purpose and automated testing we are using Jenkins.
+For development process purposes and automated testings we use Jenkins.
 You can find it at [http://pddl4j.imag.fr/jenkins/](http://pddl4j.imag.fr/jenkins/)
 
-In order to keep the code quality higher as possible we are using SonarQube quality gate.
+In order to keep the code quality as higher as possible we use SonarQube quality gate.
 You can find quality reports at [http://pddl4j.imag.fr/sonar/](http://pddl4j.imag.fr/sonar/)
 
 ## How to contribute
