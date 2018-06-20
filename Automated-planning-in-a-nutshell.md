@@ -5,7 +5,9 @@
 ![Automated Planning](http://pddl4j.imag.fr/repository/wiki/img/planning.png "Automated Planning")
 
 # An example: robot dockers
-
+<p align="right">
+![alt]()
+</p>
 ![Robot docker problem](http://pddl4j.imag.fr/repository/wiki/img/planning-example.png "Robot docker problem")
 ![Robot docker plan](http://pddl4j.imag.fr/repository/wiki/img/planning-example7.png "Robot docker plan")
 
