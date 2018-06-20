@@ -125,3 +125,28 @@ Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided 
   )
 ```
 Action `drop_tray_on_conveyor`is the counterpart of `pickup_tray_on_unit`. It allows a robot to put a tray on a conveyor. The preconditions are that the robot and the conveyor are in the same place, the conveyor is available and it accepts the same type of pieces than the tray. The effects are that the conveyor is no more available, the tray is no more on the robot (it is on the conveyor) and the robot is now available.
+
+```
+(:action robot_move
+    :parameters (?robot - robot ?from - location ?to - location)
+    :precondition (and (robot_at ?robot ?from))
+    :effect (and (robot_at ?robot ?to) (not (robot_at ?robot ?from)))
+)
+```
+Action `robot_move` is trivial: it moves a robot from location `?from`to location `?to`. Locations are either a conveyor or a unit (see `:types` keyword).
+
+```
+(:action conveyor_load_tray_in_unit
+    :parameters (?conv - conveyor ?unit - unit ?tray - tray ?piece - piece)
+    :precondition (and (unit_available ?unit)
+                       (conveyor_unit ?conv ?unit)
+                       (unit_accepted_piece ?piece ?unit)
+                       (piece_on ?piece ?tray)
+                       (tray_on_conv ?tray ?conv)
+                  )
+    :effect (and (not (tray_on_conv ?tray ?conv))
+                 (not (unit_available ?unit))
+                 (tray_on_unit ?tray ?unit))
+)
+```
+Action `conveyor_load_tray_in_unit`consumes a tray that is loaded on a conveyor linked to a unit provided the pieces of the tray are accepted by this unit. As a consequence, the tray is no more one the conveyor, the unit is not available and the tray is on the unit, ready for processing.
