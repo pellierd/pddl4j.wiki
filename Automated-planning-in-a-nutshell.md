@@ -7,4 +7,4 @@
 # An example: robot dockers
 
 ![Robot docker problem](http://pddl4j.imag.fr/repository/wiki/img/planning-example.png "Robot docker problem")
-![Robot docker plan](http://pddl4j.imag.fr/repository/wiki/img/planning-exeample7.png "Robot docker plan")
+![Robot docker plan](http://pddl4j.imag.fr/repository/wiki/img/planning-example7.png "Robot docker plan")
