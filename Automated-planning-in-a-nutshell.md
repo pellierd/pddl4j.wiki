@@ -12,6 +12,8 @@ Imagine a system where robots have to transport containers and store them. In th
 
 Another approach is to bet on autonomy technologies such as AI planning and let the robots make their own decisions according to their perceptions and the state of the world.
 
+In the situation above, the goal is to stack container
+
 # The planning model
 
 ![](http://pddl4j.imag.fr/repository/wiki/img/conceptual-planning-model.png)
