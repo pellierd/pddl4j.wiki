@@ -1,4 +1,10 @@
-# What is planning ?
+1. [What is planning ?](#what-is-planning?)
+1. [An example: robot dockers](#an-example:-robot-dockers)
+1. [The planning model](#the-planning-model)
+1. [Model Assumptions](#model-assumptions)
+1. [A set of techniques](#a-set-of-techniques)
+
+# What is planning?
 
 "Planning is a discipline of Artificial Intelligence that aims at the development of generic algorithms allowing **autonomous systems** to choose and organize their actions to achieve a goal by anticipating their effects (Ghallab, M. and al., 2004)"
 
