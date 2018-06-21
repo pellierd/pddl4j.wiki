@@ -1,5 +1,5 @@
-1. Industrial Problem Description[#Industrial-Problem-Description]
-2. Robotic Supply Chain Domain[#Robotic-Supply-Chain-Domain]
+1. [Industrial Problem Description](#Industrial-Problem-Description)
+2. [Robotic Supply Chain Domain](#Robotic-Supply-Chain-Domain)
 
 # Industrial Problem Description 
 
