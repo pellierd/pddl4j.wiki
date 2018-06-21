@@ -8,7 +8,7 @@ There are different kind of pieces at the beginning of the supply chain. A tray 
 
 > **TO DO.**
 > * Try to write your own domain file,
-> * Before reading the proposed solution below, write a simple problem file and test your domain. For instance, a simple problem
+> * Before reading the proposed solution below, write a simple problem file and test your domain. For instance, a simple problem is one type of pieces, a single tray, robot and conveyor; two units, a stocker storing this tray at the initial state and a processing unit. The goal is for the unit to perform three operations (op10 > op20 > op30) on the tray.
 
 ## Robotic Supply Chain Domain
 
