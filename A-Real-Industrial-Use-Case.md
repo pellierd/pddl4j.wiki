@@ -252,3 +252,7 @@ The goal is simply the completion of `tray1`:
               )
 )
 ```
+Complete files are here:
+* rsc_domain.pddl
+* rsc_problem_easy.pddl
+* rsc_problem_hard.pddl
