@@ -59,7 +59,7 @@ Here is the vocabulary ("predicates") that will be used by the actions:
 
     ;tray
     (tray_on_unit ?tray - tray ?unit - unit)
-    ;; the tray is in the unit ***
+    ;; the tray is in the unit
     (tray_on_conv ?tray - tray ?conv - conveyor)
     ;; the tray is input into the conveyor
     (tray_on_robot ?tray - tray ?robot - robot)
