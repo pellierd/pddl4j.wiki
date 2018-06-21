@@ -163,22 +163,24 @@ Action `conveyor_load_tray_in_unit`consumes a tray that is loaded on a conveyor 
                        (start ?top ?tray)
                        (todo ?top ?next ?tray)
                   )
-    :effect (and (unit_available ?unit)
+    :effect (and
                  (start ?next ?tray)
-                 (tray_available ?tray)
-                 (not (tray_on_unit ?tray ?unit))
                  (not (todo ?top ?next ?tray))
                  (not (start ?top ?tray))
             )
 )
 ```
-Action `unit_execute_operation` applies the operation pending on top of the tray's stack. The preconditions are that the unit is able to perform this operation, the tray is in the unit and this operation operation is on top of the stack. The effects are that the unit becomes available, the operation is pulled from the stack and the next operation becomes the top of the stack. The processed tray is now available to be picked up.
+Action `unit_execute_operation` applies the operation pending on top of the tray's stack. The preconditions are that the unit is able to perform this operation, the tray is in the unit and this operation operation is on top of the stack. The effects are that the operation is pulled from the stack and the next operation becomes the top of the stack.
 
 ```
-(:action tray_done
-    :parameters (?op - operation ?tray - tray)
-    :precondition (and (start stop ?tray))
-    :effect (and (tray_completed ?tray) (not (start stop ?tray)))
+(:action tray_completed
+    :parameters (?op - operation ?tray - tray ?unit - unit)
+    :precondition (and (start stop ?tray)
+                       (tray_on_unit ?tray ?unit)
+                  )
+    :effect (and (tray_completed ?tray)
+                 (unit_available ?unit)
+                 (not (tray_on_unit ?tray ?unit)))
 )
 ```
-Action `tray_done`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure.
+Action `tray_completed`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure for a given tray. Here we suppose that an operator picks up the tray once all the operations have been done and the unit becomes available to process another tray.
