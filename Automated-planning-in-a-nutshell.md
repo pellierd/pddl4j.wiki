@@ -12,7 +12,7 @@ Imagine a system where robots have to transport containers and store them. In th
 
 Another approach is to bet on autonomy technologies such as AI planning and let the robots make their own decisions according to their perceptions and the state of the world.
 
-In the situation above, the goal is to stack container c2 on container c1 at location p2. Automated planning allows to compute a sequence of actions (plan) that will allow the autonomous robots r1, achieve this task
+In the situation above, the goal is to stack container c2 on container c1 at location p2. Automated planning allows to compute a sequence of actions (plan) that will allow the autonomous robots r1, crane1, crane2 to achieve this task from the initial state (c1 is on c2 at p1). What is important to understand here is that if the initial state was different (due to an unexpected event or failure), the system would be able to compute another plan to fulfill the task.
 
 # The planning model
 
