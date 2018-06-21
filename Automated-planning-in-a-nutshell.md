@@ -12,7 +12,7 @@ Imagine a system where robots have to transport containers and store them. In th
 
 Another approach is to bet on autonomy technologies such as AI planning and let the robots make their own decisions according to their perceptions and the state of the world.
 
-In the situation above, the goal is to stack container
+In the situation above, the goal is to stack container c2 on container c1 at location p2
 
 # The planning model
 
