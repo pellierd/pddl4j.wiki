@@ -1,3 +1,6 @@
+1. Industrial Problem Description[#Industrial-Problem-Description]
+2. Robotic Supply Chain Domain[#Robotic-Supply-Chain-Domain]
+
 # Industrial Problem Description 
 
 This is a real case that we tackled for a manufacturing company. This company devises supply chains to make pieces of medical equipments. A supply chain consists of independent robotized units/cells, which realize specific operations on the pieces: cleaning, checking, marking, assembling etc. The pieces are put on trays, and mobile robots are programmed to take and to transport the trays between the different units. The image below illustrates this process:
@@ -10,7 +13,7 @@ There are different kind of pieces at the beginning of the supply chain. A tray 
 > * Try to write your own domain file,
 > * Before reading the proposed solution below, write a simple problem file and test your domain. For instance, a simple problem is one type of pieces, a single tray, robot and conveyor; two units, a stocker storing this tray at the initial state and a processing unit. The goal is for the unit to perform three operations (op10 > op20 > op30) on the tray.
 
-## Robotic Supply Chain Domain
+# Robotic Supply Chain Domain
 ## Domain file
 We start by defining the set of objects (types) that will be used in this domain. Quite obviously, we will have the types _robot_ (mobile robots), _conveyor_, _unit_, _piece_ etc.
 ```
