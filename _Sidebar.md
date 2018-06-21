@@ -1,6 +1,7 @@
 * [What Is PDDL4J?](https://github.com/pellierd/pddl4j/wiki/)
 * [Getting Started](https://github.com/pellierd/pddl4j/wiki/Getting-Started)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
+* [Automated planning in a nutshell](https://github.com/pellierd/pddl4j/wiki/Automated-planning-in-a-nutshell)
 * [A tutorial to start with PDDL](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-start-with-PDDL)
   * [Logistics: A simple running example](https://github.com/pellierd/pddl4j/wiki/Logistics:-a-simple-running-example)
   * [A real industrial use case](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
