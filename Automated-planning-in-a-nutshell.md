@@ -8,6 +8,9 @@
 
 ![Robot docker problem](http://pddl4j.imag.fr/repository/wiki/img/planning_example.gif "Robot docker problem")
 
+Imagine a system where robots have to transport containers and store them. In this system, every event and action could be predefined and hard-coded but this approach has many shortcomings: complexity, combinatory explosion of the possible scenarios, vulnerability to failures and unexpected events etc.
+
+Another approach is to bet on autonomy technologies such as AI planning and let the robots make their own decisions according to their perceptions and the state of the world.
 
 # The planning model
 
