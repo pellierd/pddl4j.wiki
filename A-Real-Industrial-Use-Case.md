@@ -11,7 +11,7 @@ There are different kind of pieces at the beginning of the supply chain. A tray 
 > * Before reading the proposed solution below, write a simple problem file and test your domain. For instance, a simple problem is one type of pieces, a single tray, robot and conveyor; two units, a stocker storing this tray at the initial state and a processing unit. The goal is for the unit to perform three operations (op10 > op20 > op30) on the tray.
 
 ## Robotic Supply Chain Domain
-
+## Domain file
 We start by defining the set of objects (types) that will be used in this domain. Quite obviously, we will have the types _robot_ (mobile robots), _conveyor_, _unit_, _piece_ etc.
 ```
 ;; Defining types
@@ -184,3 +184,5 @@ Action `unit_execute_operation` applies the operation pending on top of the tray
 )
 ```
 Action `tray_completed`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure for a given tray. Here we suppose that an operator picks up the tray once all the operations have been done and the unit becomes available to process another tray.
+
+## Problem file
