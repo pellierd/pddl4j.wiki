@@ -189,3 +189,66 @@ Action `unit_execute_operation` applies the operation pending on top of the tray
 Action `tray_completed`is a dummy action which purpose is to check that all the scheduled operations on a tray have been done (`stop` operation on top of the tray's stack). It is used to build a goal state and to terminate the planning procedure for a given tray. Here we suppose that an operator picks up the tray once all the operations have been done and the unit becomes available to process another tray.
 
 ## Problem file
+This problem file represents a simple problem with one type of pieces, a single tray, robot and conveyor; two units, a stocker storing this tray at the initial state and a processing unit. The goal is for the unit to perform three operations (op10 > op20 > op30) on the tray.
+
+Hence, the types and objects are as follows:
+```
+(:objects
+    unit1 stocker - unit
+    conv1 - conveyor
+    robot1 - robot
+
+    tray1 - tray
+    piece1 - piece
+
+    op10 op20 op30 - operation
+)
+```
+
+This snippet of code is the initial state:
+```
+(:init
+    ;;Operation schedule
+
+    (start op10 tray1)
+    (todo op10 op20 tray1)
+    (todo op20 op30 tray1)
+    (todo op30 stop tray1)
+
+    ;;Initiate pieces on tray
+    (piece_on piece1 tray1)
+
+    ;;At the beginning, tray1 is on the stocker
+    (tray_on_unit tray1 stocker)
+
+    ;;Initiate robot
+    (robot_at robot1 stocker)
+    (robot_available robot1)
+
+    ;;Initiate conveyor
+    (conveyor_unit conv1 unit1)
+
+    ;;Setup unit
+    (unit_accepted_piece piece1 unit1)
+    (unit_accepted_piece piece1 stocker)
+    (unit_operation op10 unit1)
+    (unit_operation op20 unit1)
+    (unit_operation op30 unit1)
+
+    ;;Unit1 is ready
+    (unit_available unit1)
+
+    ;;Setup conveyor
+    (conveyor_accepted_piece piece1 conv1)
+    (conveyor_available conv1)
+
+    ;;Setup robot
+    (robot_available robot1)
+  )
+```
+The goal is simply the completion of tray1:
+```
+(:goal (and (tray_completed tray1)
+              )
+)
+```
