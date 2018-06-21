@@ -43,7 +43,7 @@ Here is the vocabulary ("predicates") that will be used by the actions:
 
     ;conveyor
     (conveyor_accepted_piece ?piece - piece ?conv - conveyor)
-    ;; constraint on admissible pieces 
+    ;; constraint on admissible pieces
     (conveyor_available ?conv - conveyor)
     ;; is the conveyor available? capacity is one
     (conveyor_unit ?conv - conveyor ?unit - unit)
@@ -59,7 +59,7 @@ Here is the vocabulary ("predicates") that will be used by the actions:
 
     ;tray
     (tray_on_unit ?tray - tray ?unit - unit)
-    ;; the unit has output a tray
+    ;; the tray is in the unit ***
     (tray_on_conv ?tray - tray ?conv - conveyor)
     ;; the tray is input into the conveyor
     (tray_on_robot ?tray - tray ?robot - robot)
@@ -101,15 +101,17 @@ The new step is to define all the actions. For this domain, we will need 6 actio
 (:action pickup_tray_on_unit
     :parameters (?robot - robot ?unit - unit ?tray - tray)
     :precondition (and (robot_available ?robot)
-                       (robot_at ?robot ?unit) (tray_on_unit ?tray ?unit)
+                       (robot_at ?robot ?unit)
+                       (tray_on_unit ?tray ?unit)
                   )
     :effect (and (not (tray_on_unit ?tray ?unit))
                  (not (robot_available ?robot))
                  (tray_on_robot ?tray ?robot)
+                 (unit_available ?unit)
             )
-  )
+)
 ```
-Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided this tray has been processed, the robot is available and located at this unit. The effects are that the tray is no more on the unit, the tray is on the robot and the robot is not available to pickup another tray.
+Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided the robot is available and located at this unit. The effects are that the tray is no more on the unit, the tray is on the robot and the robot is not available to pickup another tray. The unit becomes available to process another tray.
 
 ```
 (:action drop_tray_on_conveyor
@@ -124,7 +126,7 @@ Action `pickup_tray_on_unit` allows a robot to pickup a tray on a unit provided 
                  (not (tray_on_robot ?tray ?robot))
                  (tray_on_conv ?tray ?conv)
                  (robot_available ?robot))
-  )
+)
 ```
 Action `drop_tray_on_conveyor`is the counterpart of `pickup_tray_on_unit`. It allows a robot to put a tray on a conveyor. The preconditions are that the robot and the conveyor are in the same place, the conveyor is available and it accepts the same type of pieces than the tray. The effects are that the conveyor is no more available, the tray is no more on the robot (it is on the conveyor) and the robot is now available.
 
