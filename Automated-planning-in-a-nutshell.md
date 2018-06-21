@@ -6,7 +6,7 @@
 
 # An example: robot dockers
 
-![Robot docker problem](http://pddl4j.imag.fr/repository/wiki/img/planning_example.png "Robot docker problem")
+![Robot docker problem](http://pddl4j.imag.fr/repository/wiki/img/planning_example.gif "Robot docker problem")
 
 
 # The planning model
