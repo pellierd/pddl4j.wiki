@@ -259,7 +259,7 @@ try {
 
 Both files (domain and problem) are passed in parameters of the ```parse()```. 
 
-> **Wanring.** This method can throw an IOException produced by failed or interrupted I/O operations. 
+> **Warning.** This method can throw an IOException produced by failed or interrupted I/O operations. 
 
 The PDDL parser in PDDL4J implements PDDL 3.1. It ensures the lexical, syntaxical and semantical analysis of the domain and problem files.
 
