@@ -1,5 +1,7 @@
-1. [Industrial Problem Description](#industrial-problem-description)
+1. [Industrial Problem Description](#industrial-problem-description) 
 2. [Robotic Supply Chain Domain](#robotic-supply-chain-domain)
+* [Domain file](#domain-file)
+* [Problem file](#problem-file)
 
 # Industrial Problem Description 
 
@@ -246,7 +248,7 @@ This snippet of code is the initial state:
     (robot_available robot1)
   )
 ```
-The goal is simply the completion of tray1:
+The goal is simply the completion of `tray1`:
 ```
 (:goal (and (tray_completed tray1)
               )
