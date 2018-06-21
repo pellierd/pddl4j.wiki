@@ -1,7 +1,5 @@
 1. [Industrial Problem Description](#industrial-problem-description) 
 2. [Robotic Supply Chain Domain](#robotic-supply-chain-domain)
-* [Domain file](#domain-file)
-* [Problem file](#problem-file)
 
 # Industrial Problem Description 
 
