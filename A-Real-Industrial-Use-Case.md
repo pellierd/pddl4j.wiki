@@ -252,7 +252,7 @@ The goal is simply the completion of `tray1`:
               )
 )
 ```
-Complete files are here:
-* rsc_domain.pddl
-* rsc_problem_easy.pddl
-* rsc_problem_hard.pddl
+Complete files can be downloaded here:
+* [rsc_domain.pddl](http://pddl4j.imag.fr/repository/wiki/rsc_domain.pddl)
+* [rsc_problem_easy.pddl](http://pddl4j.imag.fr/repository/wiki/rsc_problem_easy.pddl)
+* [rsc_problem_hard.pddl](http://pddl4j.imag.fr/repository/wiki/rsc_problem_hard.pddl)
