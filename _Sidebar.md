@@ -1,4 +1,4 @@
-* [What Is PDDL4J?](https://github.com/pellierd/pddl4j/wiki/)
+* [What Is PDDL4J?](https://github.com/pellierd/pddl4j/wiki/What-Is-PDDL4J)
 * [Getting Started](https://github.com/pellierd/pddl4j/wiki/Getting-Started)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
 * [Automated planning in a nutshell](https://github.com/pellierd/pddl4j/wiki/Automated-planning-in-a-nutshell)
