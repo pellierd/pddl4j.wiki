@@ -7,5 +7,5 @@
   * [Robotic Supply Chain](https://github.com/pellierd/pddl4j/wiki/A-Real-Industrial-Use-Case)
 * [How to implement your own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner)
 * [API](http://pddl4j.imag.fr/repository/pddl4j/api/current/)
-* [Forum](https://github.com/pellierd/pddl4j/issues?utf8=✓&q=)
+* [Forum](https://github.com/pellierd/pddl4j/issues)
 * [Job Opportunities](http://lig-membres.imag.fr/PPerso/membres/pellier/phd_opportunities)
