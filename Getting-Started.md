@@ -227,7 +227,8 @@ There are four search strategies implemented in PDDL4J (see the API [StateSpaceS
 * Greedy Best First Search
 * Enforced Hill Climbing
 * Hill Climbing
-* (more to come like Breadth First Search)
+* Breadth First Search
+* Depth First Search
 
 To directly use a search strategy or to use them in your [own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner), you need to create one instance of the chosen search strategy:
 
@@ -241,6 +242,12 @@ Then you can call the method that will return either a plan or a solution node t
 ```java
 astar.searchSolutionNode(codedProblem);
 astar.searchPlan(codedProblem);
+```
+
+For search strategies which do not require heuristics, the two constructors are:
+```java
+StateSpaceStrategy breadthFisrtSearch = new BreadthFirstSearch(timeout);
+StateSpaceStrategy breadthFisrtSearch = new BreadthFirstSearch(); //with default parameters.
 ```
 
 ### Launch your project
