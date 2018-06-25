@@ -37,8 +37,8 @@ Then, create the sub-directories of your project
 
 Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 ```
-> wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-3.6.0.jar
-> mv pddl4j-3.6.0.jar lib/pddl4j-3.6.0.jar
+> wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-3.7.0.jar
+> mv pddl4j-3.6.0.jar lib/pddl4j-3.7.0.jar
 ```
 
 You are now ready to write your own A* planner.
