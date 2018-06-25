@@ -38,7 +38,7 @@ Then, create the sub-directories of your project
 Finally, get the last binary of PDDL4J and save it in the ```lib``` directory
 ```
 > wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-3.7.0.jar
-> mv pddl4j-3.6.0.jar lib/pddl4j-3.7.0.jar
+> mv pddl4j-3.7.0.jar lib/pddl4j-3.7.0.jar
 ```
 
 You are now ready to write your own A* planner.
@@ -299,11 +299,11 @@ To check that everything works well I propose you to compile and run your planne
 ```
 Then, compile the code source of your planner:
 ```
-> javac -d classes -cp classes:lib/pddl4j-3.6.0.jar src/fr/uga/pddl4j/tutorial/asp/*.java
+> javac -d classes -cp classes:lib/pddl4j-3.7.0.jar src/fr/uga/pddl4j/tutorial/asp/*.java
 ```
 Finally, run your planner:
 ```
-> java -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
+> java -cp classes:lib/pddl4j-3.7.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
 
 > **TO DO.** To take the parser in hand, you can voluntarily add errors in the domain and/or the problem description to seen the errors reported. 
@@ -464,7 +464,7 @@ planner.getStatistics().setMemoryUsedForProblemRepresentation(MemoryAgent.getDee
 The class [MemoryAgent](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/util/MemoryAgent.html) computes an approximation of the size of any java object. To use it you have to set of new argument ```-javaagent``` to your JVM at runtime.  The command line to run you planner is now:
 
 ```
-> java -javaagent:lib/pddl4j-3.6.0.jar -cp classes:lib/pddl4j-3.6.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
+> java -javaagent:lib/pddl4j-3.7.0.jar -cp classes:lib/pddl4j-3.7.0.jar fr.uga.pddl4j.tutorial.asp.ASP -o logistics.pddl -f problem.pddl
 ```
 
 > **TO DO** 
