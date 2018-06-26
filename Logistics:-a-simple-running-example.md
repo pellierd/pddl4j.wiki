@@ -281,7 +281,7 @@ The result will be as follows:
    ```
    5. Download the binary:
    ```
-   > wget http://pddl4j.imag.fr/repository/pddl4j/binary/pddl4j-VERSION.jar
+   > wget http://pddl4j.imag.fr/repository/pddl4j/binaries/pddl4j-VERSION.jar
    ```
    6. Download the domain file: 
    ```
