@@ -66,7 +66,7 @@ If you don't want to use command lines, it is possible to use PDDL4GUI which is 
 
 ### PDD4J CLI
 
-A linux cli script is available in the repository. 
+If you don't want to use java or gradle command lines, a linux cli script is available in the repository. 
 
 `$ ./pddl4j.sh`
 
