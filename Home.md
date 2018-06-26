@@ -1,5 +1,9 @@
 Welcome to the pddl4j wiki!
 
+ICAPS Tutorial: AI Planning for Industrial Applications with PDDL4J
+
+Humbert Fiorino and Damien Pellier 
+
 * [What Is PDDL4J?](https://github.com/pellierd/pddl4j/wiki/What-Is-PDDL4J%3F)
 * [Getting Started](https://github.com/pellierd/pddl4j/wiki/Getting-Started)
 * [Contribute to PDDL4J](https://github.com/pellierd/pddl4j/wiki/Contribute)
