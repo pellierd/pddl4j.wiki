@@ -54,6 +54,8 @@ import fr.uga.pddl4j.encoding.CodedProblem;
 import fr.uga.pddl4j.planners.statespace.AbstractStateSpacePlanner;
 import fr.uga.pddl4j.util.Plan;
 
+import java.util.Properties;
+
 /**
  * This class implements a simple forward planner based on A* algorithm.
  *
