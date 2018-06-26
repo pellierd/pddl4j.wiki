@@ -40,7 +40,16 @@ Different planners are available in the "planners" package of the distribution. 
 `$ java -jar build/libs/pddl4j-3.7.0.jar -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Or use the gradle run command:
+
 `$ gradle run -PArgs=-o,pddl/blocksworld/domain.pddl,-f,pddl/blocksworld/p15.pddl`
+
+To launch another planner use:
+* `-p 0` for HSP (default planner)
+* `-p 1` for FF
+
+The command line become:
+
+`$ java -javaagent:build/libs/pddl4j-3.7.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Note: A set of planning problems is available in the website of the International Planning Competition: [IPC](http://ipc.icaps-conference.org).
 
@@ -54,6 +63,12 @@ This command removes the _build_ and _out_ folders as well as the generated pars
 ### PDD4J GUI
 
 If you don't want to use command lines, it is possible to use PDDL4GUI which is a graphical interface for PDDL4J available at: [PDDL4GUI](https://github.com/ehermellin/pddl4gui).
+
+### PDD4J CLI
+
+A linux cli script is available in the repository. 
+
+`$ ./pddl4j.sh`
 
 ## PDDL4J in library mode 
 
