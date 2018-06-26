@@ -70,7 +70,7 @@ public final class ASP extends AbstractStateSpacePlanner {
   private Properties arguments;
 	
   /**
-   * Creates a new HSP planner with the default parameters.
+   * Creates a new ASP planner with the default parameters.
    * 
    * @param arguments the arguments of the planner.
    */
