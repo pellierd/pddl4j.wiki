@@ -294,7 +294,8 @@ The result will be as follows:
    8. Test the example:
    ```
    > java -javaagent:build/libs/pddl4j-VERSION.jar -Xms2048m -Xmx2048m \\ 
-          -cp build/libs/pddl4j-VERSION.jar fr.uga.pddl4j.planners.statespace.hsp.HSP -o logistics.pddl -f problem.pddl
+          -cp build/libs/pddl4j-VERSION.jar fr.uga.pddl4j.planners.statespace.hsp.HSP \\
+          -o logistics.pddl -f problem.pddl
    ```
 
   * The JVM (Java Virtual Machine) arguments:
