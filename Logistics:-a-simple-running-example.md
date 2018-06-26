@@ -52,7 +52,7 @@ The requirements for this logistics example are:
 * strips : the actions will only use positive preconditions (predicates that must be true in the current state to trigger actions) and deterministic effects (effects that necessarily follow action triggering). Nothing else is allowed.
 * typing : we will use "types" like in OO programming to represent sets of objects in the world.
 
-In ```logistics_domain.pddl``` file, write :
+In ```logistics.pddl``` file, write :
 ```
 (:requirements :strips :typing)
 ```
