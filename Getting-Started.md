@@ -33,7 +33,7 @@ The different build stages are the following:
 
 ### Use PDDL4J
 
-Different planners are available in the "planners" package of the distribution. For instance, this archive contains a simple planner based on A* search called HSP. To launch this planner, use the following command line:
+Different planners are available in the "planners" package of the distribution. For instance, this archive contains a simple planner based on A* search called HSP. To launch this planner, use one of the two following command lines:
 
 `$ java -javaagent:build/libs/pddl4j-3.7.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
@@ -47,9 +47,11 @@ To launch another planner use:
 * `-p 0` for HSP (default planner)
 * `-p 1` for FF
 
-The command line become:
+The two command lines become:
 
 `$ java -javaagent:build/libs/pddl4j-3.7.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+
+`$ java -jar build/libs/pddl4j-3.7.0.jar -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Note: A set of planning problems is available in the website of the International Planning Competition: [IPC](http://ipc.icaps-conference.org).
 
