@@ -269,7 +269,7 @@ StateSpaceStrategy breadthFisrtSearch = new BreadthFirstSearch(); //with default
 
 ### Launch your project
 
-For the project to run properly with memory inspection, you must pass the following parameters to the JVM:
+To run properly with memory inspection (optional), it is necessary to pass the following parameters to the JVM:
 
 > -javaagent:path/to/pddl4j-VERSION.jar -server -Xms2048m -Xmx2048m
 
