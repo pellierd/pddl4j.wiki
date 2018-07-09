@@ -293,7 +293,7 @@ The result will be as follows:
    ```
    8. Test the example:
    ```
-   > java -javaagent:build/libs/pddl4j-3.7.0.jar -server -Xms2048m -Xmx2048m \\
+   > java -javaagent:build/libs/pddl4j-3.7.1.jar -server -Xms2048m -Xmx2048m \\
           fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory \\
           -o logistics.pddl -f problem.pddl
    ```
