@@ -35,9 +35,9 @@ The different build stages are the following:
 
 Different planners are available in the "planners" package of the distribution. For instance, this archive contains a simple planner based on A* search called HSP. To launch this planner, use one of the two following command lines:
 
-`$ java -javaagent:build/libs/pddl4j-3.7.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -javaagent:build/libs/pddl4j-3.7.1.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
-`$ java -jar build/libs/pddl4j-3.7.0.jar -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -jar build/libs/pddl4j-3.7.1.jar -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Or use the gradle run command:
 
@@ -49,9 +49,9 @@ To launch another planner use:
 
 The two command lines become:
 
-`$ java -javaagent:build/libs/pddl4j-3.7.0.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -javaagent:build/libs/pddl4j-3.7.1.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
-`$ java -jar build/libs/pddl4j-3.7.0.jar -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -jar build/libs/pddl4j-3.7.1.jar -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Note: A set of planning problems is available in the website of the International Planning Competition: [IPC](http://ipc.icaps-conference.org).
 
@@ -88,7 +88,7 @@ First add JitPack to your repositories
 And add pddl4j to your dependencies
 
     dependencies {
-        compile("com.github.pellierd:pddl4j:v3.7.0")
+        compile("com.github.pellierd:pddl4j:v3.7.1")
     }
 
 With **Maven**:
@@ -115,7 +115,7 @@ Also JitPack and PDDL4J dependencies
     <dependency>
        <groupId>com.github.pellierd</groupId>
        <artifactId>pddl4j</artifactId>
-       <version>v3.7.0</version>
+       <version>v3.7.1</version>
     </dependency>
 
 You can also add the PDDL4J jar to your project via the classpath or via your IDE.
