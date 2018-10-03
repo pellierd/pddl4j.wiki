@@ -285,8 +285,6 @@ When the domain and the problem are passed as arguments, it is necessary to add 
 
 ## PDDL4J in Saas mode
 
-**(Work in progress)**
-
 ### Simple Webapp Integration
 
 We have started to work on a simple web app to illustrate what pddl4j can do and how simple it is to use it.
@@ -305,6 +303,10 @@ Here is the API you can use for your requests:
        body params
           domain:  Stringify domain text description
           problem: Stringify problem text description
+          search: Stringify selected search strategy
+          heuristic: Stringify selected heuristic
+          weight: Stringify weight value
+          timeout: Stringify tiemout value
        return:
           id: the id of the corresponding computation use to get results
 
@@ -341,8 +343,8 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
           resolve: function(domain, problem) {
              $http({
                 method: 'POST',
-                url: 'http://pddl4j.imag.fr/remote/service/search',
-                data: JSON.stringify({domain:domain, problem:problem})
+                url: 'http://pddl4j-dev.imag.fr/pddl4j-service-1.0/search',
+                data: JSON.stringify({domain:domain, problem:problem, search:search.value, heuristic:heuristic.value, weight:weight, timeout:timeout})
              }).then(function successCallback(response) {
                 console.log(response.data);
              }, function errorCallback(response) {
@@ -352,7 +354,7 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
           getResult: function(id) {
              $http({
                 method: 'GET',
-                url: 'http://pddl4j.imag.fr/remote/service/search/'+id,
+                url: 'http://pddl4j-dev.imag.fr/pddl4j-service-1.0/search/'+id,
              }).then(function successCallback(response) {
                 if(response.data.startsWith('0:') || response.data.startsWith('00:')) {
                    console.log("plan: " + response.data);
@@ -366,7 +368,7 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
           getJSONResult: function(id) {
              $http({
                 method: 'GET',
-                url: 'http://pddl4j.imag.fr/remote/service/search/json/'+id,
+                url: 'http://pddl4j-dev.imag.fr/pddl4j-service-1.0/search/json/'+id,
              }).then(function successCallback(response) {
                 if(response.data.status != undefined) {
                    console.log(response.data.status);
@@ -380,7 +382,7 @@ Don't forget to replace the "APP_NAME_HERE" tag by your application name.
           delete: function(id) {
              $http({
                 method: 'DELETE',
-                url: 'http://pddl4j.imag.fr/remote/service/search/'+id,
+                url: 'http://pddl4j-dev.imag.fr/pddl4j-service-1.0/search/'+id,
              }).then(function successCallback(response) {
                 if(response.data === 'true') {
                    console.log("Searching n°" + id + " deleted");
