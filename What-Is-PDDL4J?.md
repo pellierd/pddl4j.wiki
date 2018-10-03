@@ -1,6 +1,6 @@
 PDDL4J is a software library embedding Artificial Intelligence algorithms to find solutions for planning problems, that is to say time organized actions to achieve a goal. Solutions to planning problems are "todo lists" named **plan** representing operational features of actions like **who, how, where, when and what to do**.
 
-PDDL4J uses a description language (Planning Domain Description language) to represent the initial state of the problem, the goal and the list of the available actions. A complete description of the PDDL syntax is available [here](http://pddl4j.imag.fr/repository/wiki/BNF-PDDL-3.1.pdf). 
+PDDL4J uses a description language (Planning Domain Description language) to represent the initial state of the problem, the goal and the list of the available actions. A complete description of the PDDL syntax is available [here](http://pddl4j.imag.fr/repository/wiki/BNF-PDDL-3.1.pdf). The complete description of the PDDL syntax implemented in PDDL4J is available [here](https://github.com/pellierd/pddl4j/raw/master/pddl/BNF.pdf).
 
 ## What Is PDDL4J For ?
 
