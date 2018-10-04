@@ -2,7 +2,7 @@ It is possible to use the PDDL4J library in three different ways depending on yo
 * [In user mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-user-mode): the user downloads the library and compiles it with Gradle.
 * [In library mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-library-mode): the user integrates PDDL4J in his/her own tools and adds planning functions to his/her code.
 * [In Saas mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-saas-mode).
-* In developer mode: contribute to the PDDL4J project and add new features (see the [Contribute](https://github.com/pellierd/pddl4j/wiki/Contribute) dedicated page).
+* As a developper, you can contribute to the PDDL4J project and add new features (see the [Contribute](https://github.com/pellierd/pddl4j/wiki/Contribute) dedicated page).
 
 ## PDDL4J in user mode  
 
