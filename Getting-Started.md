@@ -7,6 +7,8 @@ It is possible to use the PDDL4J library in three different ways depending on yo
 ## PDDL4J in user mode  
 
 ### Get PDDL4J
+You can download directly download the jar file [here](http://pddl4j.imag.fr/repository/pddl4j/binaries/), or you can use the sources to generate PDDL4J.
+
 Checkout the source from git repository:
 
     $ git clone https://github.com/pellierd/pddl4j.git
@@ -74,8 +76,29 @@ If you don't want to use java or gradle command lines, a linux cli script is ava
 
 ## PDDL4J in library mode 
 
-### Add the library
-The library is not available from maven repository. In order to include PDDL4J dependency to your project, use the [JitPack](https://jitpack.io/) package repository for Git.
+### Add the library from Maven Central
+
+[![Maven Central](https://img.shields.io/maven-central/v/com.github.pellierd/pddl4j.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.github.pellierd%22%20AND%20a:%22pddl4j%22)
+
+For **Gradle** project:
+
+```groovy
+compile 'com.github.pellierd:pddl4j:3.7.2'
+```
+
+For **Maven** project:
+
+```xml
+<dependency>
+  <groupId>com.github.pellierd</groupId>
+  <artifactId>pddl4j</artifactId>
+  <version>3.7.2</version>
+  <type>pom</type>
+</dependency>
+```
+
+### Add the library with Jitpack
+In order to include PDDL4J dependency to your project, use the [JitPack](https://jitpack.io/) package repository for Git.
 
 With **Gradle**:
 
