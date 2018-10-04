@@ -102,29 +102,36 @@ With **Gradle**:
 
 First add JitPack to your repositories
 
-    repositories {
-        maven { url "https://jitpack.io" }
-    }
+```groovy
+repositories {
+    maven { url "https://jitpack.io" }
+}
+```
 
 And add pddl4j to your dependencies
 
-    dependencies {
-        compile("com.github.pellierd:pddl4j:v3.7.2")
-    }
+```groovy
+dependencies {
+    compile("com.github.pellierd:pddl4j:v3.7.2")
+}
+```
 
 With **Maven**:
 
 First add JitPack to your repositories
 
+```xml
     <repositories>
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
     </repositories>
+```
 
 Also JitPack and PDDL4J dependencies 
 
+```xml
     <!--  JitPack dependency -->
     <dependency>
        <groupId>com.github.jitpack</groupId>
@@ -138,6 +145,7 @@ Also JitPack and PDDL4J dependencies
        <artifactId>pddl4j</artifactId>
        <version>v3.7.2</version>
     </dependency>
+```
 
 You can also add the PDDL4J jar to your project via the classpath or via your IDE.
 
@@ -257,7 +265,7 @@ The planner factory creates planners according to the set parameters:
 * ```stateSpacePlannerFactory.getPlanner(plannerName, statisticState, traceLevel);``` with default parameters for search strategy.
 * ```stateSpacePlannerFactory.getPlanner(plannerName, timeout, heuristicType, weight, statisticState, traceLevel);```
 
-Since PDDL4J v3.7.2, a [GenericPlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/GenericPlanner.html) is available. This planner can be created as follows: 
+Since PDDL4J v3.7.2, a [GenericPlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/generic/GenericPlanner.html) is available. This planner can be created as follows: 
 * ```GenericPlanner planner = new GenericPlanner(searchStrategy);``` where *searchStrategy* is the search strategy to use in the planner to solve the pddl problem.
 * ```GenericPlanner planner = new GenericPlanner(statisticState, traceLevel, searchStrategy);``` where *statisticState* is the boolean to generate statistics and *traceLevel* is the trace level of the planner.
 
@@ -270,7 +278,7 @@ There are six search strategies implemented in PDDL4J (see the API [StateSpaceSt
 * Breadth First Search
 * Depth First Search
 
-To directly use a search strategy or to use them in your [own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner) or in the [GenericPlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/GenericPlanner.html), you need to create one instance of the chosen search strategy:
+To directly use a search strategy or to use them in your [own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner) or in the [GenericPlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/generic/GenericPlanner.html), you need to create one instance of the chosen search strategy:
 
 ```java
 StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
