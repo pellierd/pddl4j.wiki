@@ -1,5 +1,5 @@
 It is possible to use the PDDL4J library in three different ways depending on your needs:
-* [In user mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-user-mode): the user downloads the library and compiles it with Gradle.
+* [In user mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-user-mode): the user downloads the library or generates it with Gradle.
 * [In library mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-library-mode): the user integrates PDDL4J in his/her own tools and adds planning functions to his/her code.
 * [In Saas mode](https://github.com/pellierd/pddl4j/wiki/Getting-Started#pddl4j-in-saas-mode).
 * As a developper, you can contribute to the PDDL4J project and add new features (see the [Contribute](https://github.com/pellierd/pddl4j/wiki/Contribute) dedicated page).
@@ -7,7 +7,7 @@ It is possible to use the PDDL4J library in three different ways depending on yo
 ## PDDL4J in user mode  
 
 ### Get PDDL4J
-You can download directly download the jar file [here](http://pddl4j.imag.fr/repository/pddl4j/binaries/), or you can use the sources to generate PDDL4J.
+You can directly download the jar file [here](http://pddl4j.imag.fr/repository/pddl4j/binaries/), or you can use the sources to generate PDDL4J.
 
 Checkout the source from git repository:
 
@@ -34,7 +34,6 @@ The different build stages are the following:
 8. Test (use JUnit testing framework to test PDDL4J functions), report in _build/test-results/test_
 
 ### Use PDDL4J
-
 Different planners are available in the "planners" package of the distribution. For instance, this archive contains a simple planner based on A* search called HSP. To launch this planner, use one of the two following command lines:
 
 `$ java -javaagent:build/libs/pddl4j-3.7.2.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
@@ -65,11 +64,9 @@ Clean the workspace with:
 This command removes the _build_ and _out_ folders as well as the generated parser in the source code.
 
 ### PDD4J GUI
-
 If you don't want to use command lines, it is possible to use PDDL4GUI which is a graphical interface for PDDL4J available at: [PDDL4GUI](https://github.com/ehermellin/pddl4gui).
 
 ### PDD4J CLI
-
 If you don't want to use java or gradle command lines, a linux cli script is available in the repository. 
 
 `$ ./pddl4j.sh`
@@ -144,7 +141,6 @@ Also JitPack and PDDL4J dependencies
 You can also add the PDDL4J jar to your project via the classpath or via your IDE.
 
 ### How to use the parser
-
 In order to parse and encode the PDDL domain and problem files, all preprocessing tasks that must be performed to find a solution plan are accessible via the [ProblemFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/index.html?fr/uga/pddl4j/planners/ProblemFactory.html) object. An instance of this class can be obtained with the following java instruction:
 
 ```java
@@ -242,9 +238,9 @@ Actually, two planner are implemented in PDDL4J:
 * FF (Fast Forward Planner) with Enforced Hill Climbing and Greedy Best First Search search strategies.
 
 Each planner can be created as follows:
-* ```HSP planner = new HSP()``` with default parameters.
-* ```HSP planner = new HSP(statisticState, traceLevel)``` where *statisticState* is the boolean to generate statistics and *traceLevel* is the trace level of the planner.
-* ```HSP planner = new HSP(timeout, heuristicType, weight, statisticState, traceLevel)``` where *timeout* is the time out of the planner, *heuristicType* is the heuristic used to help the search strategy to solve the planning problem and *weight* is the weight used by the heuristic.
+* ```HSP planner = new HSP();``` with default parameters.
+* ```HSP planner = new HSP(statisticState, traceLevel);``` where *statisticState* is the boolean to generate statistics and *traceLevel* is the trace level of the planner.
+* ```HSP planner = new HSP(timeout, heuristicType, weight, statisticState, traceLevel);``` where *timeout* is the time out of the planner, *heuristicType* is the heuristic used to help the search strategy to solve the planning problem and *weight* is the weight used by the heuristic.
 
 You can also use [PlannerFactory](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/StateSpacePlannerFactory.html) class which returns a [StateSpacePlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/StateSpacePlanner.html) according to the [Name](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/Planner.Name.html) given as parameter.
 
@@ -260,9 +256,12 @@ The planner factory creates planners according to the set parameters:
 * ```stateSpacePlannerFactory.getPlanner(plannerName, statisticState, traceLevel);``` with default parameters for search strategy.
 * ```stateSpacePlannerFactory.getPlanner(plannerName, timeout, heuristicType, weight, statisticState, traceLevel);```
 
-### How to use a search strategy
+Since PDDL4J v3.7.2, a [GenericPlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/GenericPlanner.html) is available. This planner can be created as follows: 
+* ```GenericPlanner planner = new GenericPlanner(searchStrategy);``` where *searchStrategy* is the search strategy to use in the planner to solve the pddl problem.
+* ```GenericPlanner planner = new GenericPlanner(statisticState, traceLevel, searchStrategy);``` where *statisticState* is the boolean to generate statistics and *traceLevel* is the trace level of the planner.
 
-There are four search strategies implemented in PDDL4J (see the API [StateSpaceStrategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/search/strategy/StateSpaceStrategy.html)):
+### How to use a search strategy
+There are six search strategies implemented in PDDL4J (see the API [StateSpaceStrategy](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/search/strategy/StateSpaceStrategy.html)):
 * AStar
 * Greedy Best First Search
 * Enforced Hill Climbing
@@ -270,7 +269,7 @@ There are four search strategies implemented in PDDL4J (see the API [StateSpaceS
 * Breadth First Search
 * Depth First Search
 
-To directly use a search strategy or to use them in your [own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner), you need to create one instance of the chosen search strategy:
+To directly use a search strategy or to use them in your [own planner](https://github.com/pellierd/pddl4j/wiki/A-tutorial-to-develop-your-own-planner) or in the [GenericPlanner](http://pddl4j.imag.fr/repository/pddl4j/api/current/fr/uga/pddl4j/planners/statespace/GenericPlanner.html), you need to create one instance of the chosen search strategy:
 
 ```java
 StateSpaceStrategy astar = new AStar(timeout, Heuristic.Type.FAST_FORWARD, weight);
