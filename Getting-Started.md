@@ -121,30 +121,30 @@ With **Maven**:
 First add JitPack to your repositories
 
 ```xml
-    <repositories>
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
-    </repositories>
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
 ```
 
 Also JitPack and PDDL4J dependencies 
 
 ```xml
-    <!--  JitPack dependency -->
-    <dependency>
-       <groupId>com.github.jitpack</groupId>
-       <artifactId>maven-simple</artifactId>
-       <version>1.1</version>
-    </dependency>
+<!--  JitPack dependency -->
+<dependency>
+  <groupId>com.github.jitpack</groupId>
+  <artifactId>maven-simple</artifactId>
+  <version>1.1</version>
+</dependency>
 
-    <!-- PDDL4J dependency -->
-    <dependency>
-       <groupId>com.github.pellierd</groupId>
-       <artifactId>pddl4j</artifactId>
-       <version>v3.7.2</version>
-    </dependency>
+<!-- PDDL4J dependency -->
+<dependency>
+  <groupId>com.github.pellierd</groupId>
+  <artifactId>pddl4j</artifactId>
+  <version>v3.7.2</version>
+</dependency>
 ```
 
 You can also add the PDDL4J jar to your project via the classpath or via your IDE.
