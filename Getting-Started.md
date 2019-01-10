@@ -298,6 +298,23 @@ StateSpaceStrategy breadthFisrtSearch = new BreadthFirstSearch(timeout);
 StateSpaceStrategy breadthFisrtSearch = new BreadthFirstSearch(); //with default parameters.
 ```
 
+### How to use SolutionEvent and SolutionListener (@since PDDL4J 3.7.3)
+
+Since PDDL4J v3.7.3, a SolutionEvent and a SolutionListener are implemented in the library. Each search strategy fire a SolutionEvent when a solution node is found.
+
+It is easy to create and fire a new SolutionEvent :
+```java
+fireSolution(new SolutionEvent(this, solutionNode, codedProblem));
+```
+
+It's also really simple to create, for a search strategy, a SolutionListener which listens SolutionEvent :
+```java
+SearchStrategy stateSpaceStrategy = new AStar(TIMEOUT * 1000, HEURISTIC_TYPE, HEURISTIC_WEIGHT);
+stateSpaceStrategy.addSolutionListener(e -> {//Your code: what to do when a SolutionEvent is fired});
+```
+
+It's also possible to implement the SolutionListener interface to create / extend your own SolutionListener.
+
 ### Launch your project
 
 To run properly with memory inspection (optional), it is necessary to pass the following parameters to the JVM:
