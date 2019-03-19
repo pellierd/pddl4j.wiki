@@ -37,9 +37,9 @@ The different build stages are the following:
 ### Use PDDL4J
 Different planners are available in the "planners" package of the distribution. For instance, this archive contains a simple planner based on A* search called HSP. To launch this planner, use one of the two following command lines:
 
-`$ java -javaagent:build/libs/pddl4j-3.8.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -javaagent:build/libs/pddl4j-3.x.x.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
-`$ java -jar build/libs/pddl4j-3.8.jar -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -jar build/libs/pddl4j-3.x.x.jar -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Or use the gradle run command:
 
@@ -51,9 +51,9 @@ To launch another planner use:
 
 The two command lines become:
 
-`$ java -javaagent:build/libs/pddl4j-3.8.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -javaagent:build/libs/pddl4j-3.x.x.jar -server -Xms2048m -Xmx2048m fr.uga.pddl4j.planners.statespace.StateSpacePlannerFactory -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
-`$ java -jar build/libs/pddl4j-3.8.jar -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
+`$ java -jar build/libs/pddl4j-3.x.x.jar -p 1 -o pddl/blocksworld/domain.pddl -f pddl/blocksworld/p15.pddl`
 
 Note: A set of planning problems is available in the website of the International Planning Competition: [IPC](http://ipc.icaps-conference.org).
 
