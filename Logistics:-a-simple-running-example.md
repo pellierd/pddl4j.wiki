@@ -243,16 +243,6 @@ A complete description of the PDDL BNF is available there:  [BNF-PDDL-3.1.pddl](
 
 ***
 
-#### TODO: Test this example with the PDDL4J web application:
-
- 1. Click to [PDDL4J web application](http://pddl4j.imag.fr/remote/app/):
- 2. Upload your ``logistics.pddl`` file by clicking on button _Add a domain_
- 3. Upload your ``problem.pddl`` file by clicking on button _Add a problem_
- 4. Click on the button _Find solution_
- 
-The result will be as follows:
-
-![PDDL4J Web App](http://pddl4j.imag.fr/repository/wiki/img/pddl4j-web.png)
 
 
 **NOTE:** The domain and problem files of this logistics running example are available here:
