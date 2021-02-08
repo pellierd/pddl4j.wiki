@@ -42,7 +42,7 @@ Different planners are available in the "planners" package of the distribution. 
 
 Or use the gradle run command:
 
-`$ gradle run -PArgs=-o,pddl/blocksworld/domain.pddl,-f,pddl/blocksworld/p15.pddl`
+`$ gradlew run -PArgs=-o,pddl/blocksworld/domain.pddl,-f,pddl/blocksworld/p15.pddl -PnoTest`
 
 To launch another planner use:
 * `-p 0` for HSP (default planner)
