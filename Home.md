@@ -1,4 +1,4 @@
-Welcome to the pddl4j wiki!
+## Welcome to the pddl4j wiki!
 
 PDDL4J is a software library embedding Artificial Intelligence algorithms to find solutions for planning problems, that is to say time organized actions to achieve a goal. Solutions to planning problems are "todo lists" named **plan** representing operational features of actions like **who, how, where, when and what to do**.
 
